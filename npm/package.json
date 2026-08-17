@@ -1,0 +1,22 @@
+{
+  "name": "genname",
+  "version": "0.1.0",
+  "description": "真实风格中文姓名生成器（PyTorch 小模型，通过 JSON-RPC over stdio 调用）",
+  "main": "index.js",
+  "bin": {
+    "genname": "bin/genname.js"
+  },
+  "files": [
+    "index.js",
+    "bin",
+    "python"
+  ],
+  "scripts": {
+    "sync": "node scripts/sync.js",
+    "test": "node test.js"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "license": "MIT"
+}

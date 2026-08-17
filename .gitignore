@@ -1,0 +1,26 @@
+# 训练数据（版权原因不入库）
+raw.csv
+clean.csv
+
+# 临时/可再生成文件
+*.spec
+build/
+dist/
+checkpoints/
+npm/python/
+topk_raw.csv
+单姓四字名.csv
+剔除名单.csv
+
+# Python
+__pycache__/
+*.pyc
+venv/
+*.egg-info/
+
+# Node
+node_modules/
+
+# IDE
+.idea/
+.vscode/
