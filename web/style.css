@@ -215,36 +215,16 @@ button.ghost:hover { border-color: var(--accent); color: var(--accent); }
   to { margin-left: 60%; }
 }
 
-/* ---------- 打分页入口卡片 ---------- */
+/* ---------- 打分页入口链接 ---------- */
 
-.teaser {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 18px;
-  flex-wrap: wrap;
-}
-.teaser .panel-title { margin: 0 0 6px; }
-.teaser .panel-sub { margin: 0; }
-.teaser code, .foot code {
+.foot code {
   background: #f0e9db;
   border-radius: 5px;
   padding: 1px 6px;
   font-size: 11px;
 }
-.teaser-btn {
-  flex-shrink: 0;
-  display: inline-block;
-  border: 1.5px solid var(--accent);
-  color: var(--accent);
-  font-size: 14px;
-  letter-spacing: 1px;
-  padding: 10px 22px;
-  border-radius: 999px;
-  text-decoration: none;
-  transition: background 0.15s, color 0.15s;
-}
-.teaser-btn:hover { background: var(--accent); color: #fff7ef; }
+.foot a { color: var(--ink-2); text-decoration: underline; text-underline-offset: 3px; }
+.foot a:hover { color: var(--accent); }
 
 .results-wrap { margin-top: 30px; }
 .results {

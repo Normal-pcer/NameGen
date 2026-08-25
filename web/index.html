@@ -127,25 +127,15 @@
       <p class="status" id="rateStatus" aria-live="polite"></p>
     </section>
 
-    <section class="panel teaser" aria-label="名字打分">
-      <div class="teaser-text">
-        <h2 class="panel-title">测一测：你的名字多像「训练集」？</h2>
-        <p class="panel-sub">
-          GRU 似然打分（0~100）+ 双性别置信度 · 支持自定义主题文案
-          <code>?corpus=影视明星</code> 或换语料模型 <code>?assets=celeb</code>
-        </p>
-      </div>
-      <a class="teaser-btn" href="rate.html">打开打分页 →</a>
-    </section>
-
     <section class="results-wrap" aria-label="生成结果">
       <ul class="results" id="results"></ul>
       <p class="empty" id="emptyHint">设定参数后点击「生成」——结果将逐个出现在这里</p>
     </section>
 
     <footer class="foot">
+      <p><a href="rate.html">测一测：你的名字多像「训练集」？→</a></p>
       <p>采样逻辑（top-k + 温度 + 去重）与 Python/CLI 版一致 · 批内去重不含历史名库</p>
-      <p><a href="https://github.com/" target="_blank" rel="noopener">GitHub 仓库</a> · MIT License</p>
+      <p><a href="https://github.com/Normal-pcer/NameGen" target="_blank" rel="noopener">GitHub 仓库</a> · MIT License</p>
     </footer>
   </main>
 
