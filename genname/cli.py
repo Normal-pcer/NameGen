@@ -13,6 +13,8 @@ def cmd_generate(args):
         temp=args.temp,
         topk=args.topk,
         seed=args.seed,
+        given_len=args.given_len,
+        top_surnames=args.top_surnames,
     )
     if args.json:
         print(json.dumps({"names": names}, ensure_ascii=False))
@@ -42,6 +44,8 @@ def main():
     p.add_argument("--temp", type=float, default=1.2)
     p.add_argument("--topk", type=int, default=50)
     p.add_argument("--seed", type=int, default=None)
+    p.add_argument("--given-len", type=int, default=2, help="名字固定字数（默认 2，即 姓+2字名）")
+    p.add_argument("--top-surnames", type=int, default=100, help="只从前 N 个高频姓氏中采样，0 表示不限制")
     p.add_argument("--json", action="store_true")
     p.set_defaults(fn=cmd_generate)
 

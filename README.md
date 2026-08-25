@@ -32,7 +32,7 @@ await tool.close();
 ## 命令行
 
 ```
-genname generate [--gender 男|女|male|female|m|f] [--count N] [--temp 1.2] [--topk 50] [--seed N] [--json]
+genname generate [--gender 男|女|male|female|m|f] [--count N] [--temp 1.2] [--topk 50] [--seed N] [--given-len 2] [--top-surnames 100] [--json]
 genname info [--json]
 genname serve-stdio [--model path]   # JSON-RPC over stdio，供其他语言调用
 ```

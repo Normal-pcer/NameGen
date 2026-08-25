@@ -16,15 +16,21 @@ def sample_surname(surnames, rng):
     return rng.choices(pairs, weights=weights, k=1)[0]
 
 
-def generate_given(model, char2idx, idx2char, gid, rng, temp=1.2, top_k=50, max_len=3):
+def generate_given(
+    model, char2idx, idx2char, gid, rng, temp=1.2, top_k=50, max_len=3, given_len=None
+):
     with torch.no_grad():
         h = None
         x = torch.tensor([[char2idx[BOS]]])
         gt = torch.tensor([gid])
         chars = []
         for _ in range(max_len):
+            if given_len is not None and len(chars) >= given_len:
+                break
             logits, h = model.step(x, gt, h)
             logits = logits / temp
+            if given_len is not None:
+                logits[0, char2idx[EOS]] = float("-inf")
             k = min(top_k, logits.size(-1))
             topv, _ = torch.topk(logits, k)
             logits[logits < topv[:, -1].unsqueeze(-1)] = float("-inf")
@@ -97,18 +103,31 @@ class GenName:
         dedup=True,
         seed=None,
         retry=5,
+        given_len=2,
+        top_surnames=100,
     ):
         gender = normalize_gender(gender)
         rng = random.Random(seed)
         torch.manual_seed(seed if seed is not None else random.randint(0, 2**31))
         gid = GENDER_ID[gender]
+        surnames = self.surnames
+        if top_surnames:
+            surnames = sorted(surnames, key=lambda x: -x[1])[:top_surnames]
         seen = set(self._seen_names) if dedup else set()
         names = []
         for _ in range(max(count * retry, 1)):
-            surname = sample_surname(self.surnames, rng)
+            surname = sample_surname(surnames, rng)
             for _ in range(50):
                 given = generate_given(
-                    self.model, self.char2idx, self.idx2char, gid, rng, temp, topk
+                    self.model,
+                    self.char2idx,
+                    self.idx2char,
+                    gid,
+                    rng,
+                    temp,
+                    topk,
+                    max_len=given_len + 1,
+                    given_len=given_len,
                 )
                 if not given:
                     break

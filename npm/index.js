@@ -129,8 +129,26 @@ class GenName {
   }
 
   async generate(options = {}) {
-    const { gender = "男", count = 20, temp = 1.2, topk = 50, seed = null, dedup = true } = options;
-    const r = await this._call("generate", { gender, count, temp, topk, seed, dedup });
+    const {
+      gender = "男",
+      count = 20,
+      temp = 1.2,
+      topk = 50,
+      seed = null,
+      dedup = true,
+      givenLen = 2,
+      topSurnames = 100,
+    } = options;
+    const r = await this._call("generate", {
+      gender,
+      count,
+      temp,
+      topk,
+      seed,
+      dedup,
+      given_len: givenLen,
+      top_surnames: topSurnames,
+    });
     return r.names;
   }
 
