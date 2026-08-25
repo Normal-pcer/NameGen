@@ -194,7 +194,7 @@ function pickSurname(rand, limit) {
 async function sampleGiven(gid, opts, rand) {
   const V = state.core.meta.vocab_size;
   const H = state.core.meta.hidden;
-  const { eosId, bosId } = state.core.meta;
+  const { eos_id: eosId, bos_id: bosId } = state.core.meta;
 
   let hBuf = new Float32Array(H);
   let cur = bosId;
