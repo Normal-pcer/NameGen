@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GenName · 中文名生成</title>
+  <meta name="description" content="基于字符级 GRU 小模型的中文姓名生成，纯浏览器端推理，无需服务器。" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="page">
+    <header class="hero">
+      <h1>GenName<span class="dot">·</span>中文名生成</h1>
+      <p class="sub">
+        字符级 GRU 小模型（约 55 万参数）· 全部推理在你的浏览器内完成
+        <br />权重与词表为静态资源，页面可托管于任意静态站点 / GitHub Pages
+      </p>
+    </header>
+
+    <section class="panel controls" aria-label="生成参数">
+      <div class="row">
+        <div class="field">
+          <span class="label">性别</span>
+          <div class="segmented" id="gender" role="radiogroup">
+            <button type="button" data-v="男" class="on">男</button>
+            <button type="button" data-v="女">女</button>
+          </div>
+        </div>
+        <div class="field">
+          <label class="label" for="count">数量</label>
+          <input id="count" type="number" min="1" max="200" value="20" />
+        </div>
+        <div class="field">
+          <span class="label">名字长度</span>
+          <div class="segmented" id="lenMode" role="radiogroup">
+            <button type="button" data-v="fixed2" class="on">双字名</button>
+            <button type="button" data-v="auto">自动 1~2 字</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="row sliders">
+        <div class="field grow">
+          <label class="label" for="temp">
+            温度 <output id="tempVal">1.20</output><small class="hint">低→保守，高→多样</small>
+          </label>
+          <input id="temp" type="range" min="0.5" max="2" step="0.05" value="1.2" />
+        </div>
+        <div class="field grow">
+          <label class="label" for="topk">
+            top-k <output id="topkVal">50</output><small class="hint">每步候选字数</small>
+          </label>
+          <input id="topk" type="range" min="10" max="200" step="5" value="50" />
+        </div>
+      </div>
+
+      <div class="row">
+        <div class="field">
+          <span class="label">姓氏范围</span>
+          <div class="segmented" id="surnameScope" role="radiogroup">
+            <button type="button" data-v="100" class="on">常见前 100</button>
+            <button type="button" data-v="0">全部 806 姓（含复姓）</button>
+          </div>
+        </div>
+        <div class="field grow">
+          <label class="label" for="seed">随机种子<small class="hint">留空则随机</small></label>
+          <input id="seed" type="text" inputmode="numeric" placeholder="如 42" autocomplete="off" />
+        </div>
+      </div>
+
+      <div class="actions">
+        <button id="generate" class="primary" disabled>加载模型中…</button>
+        <button id="copyAll" class="ghost" hidden>复制全部</button>
+      </div>
+
+      <p class="status" id="status" aria-live="polite">正在初始化…</p>
+    </section>
+
+    <section class="panel rate-panel" aria-label="名字流行度打分">
+      <h2 class="panel-title">你的名字多像「训练集」？</h2>
+      <p class="panel-sub">
+        输入完整姓名即可打分——姓氏仅用于切分、不参与分析；分数由 GRU 模型在浏览器内计算，
+        对样本外的名字同样有效。
+      </p>
+      <div class="row">
+        <div class="field grow">
+          <label class="label" for="rateInput">姓名<small class="hint">2~4 个汉字</small></label>
+          <input id="rateInput" type="text" placeholder="如 王思远 / 欧阳梓萱" maxlength="4"
+                 autocomplete="off" />
+        </div>
+        <div class="field">
+          <button id="rateBtn" class="primary" disabled>测 一 测</button>
+        </div>
+      </div>
+
+      <div class="rate-result" id="rateResult" hidden>
+        <div class="score-row">
+          <div class="score-big">
+            <span class="num" id="scoreNum">0</span>
+            <span class="unit">分</span>
+          </div>
+          <div class="score-side">
+            <div class="band" id="scoreBand"></div>
+            <div class="gender-bars">
+              <div class="gbar">
+                <span class="g-label">男</span>
+                <div class="track"><div class="fill male" id="barM"></div></div>
+                <output class="g-pct" id="pctM">--%</output>
+              </div>
+              <div class="gbar">
+                <span class="g-label">女</span>
+                <div class="track"><div class="fill female" id="barF"></div></div>
+                <output class="g-pct" id="pctF">--%</output>
+              </div>
+            </div>
+          </div>
+        </div>
+        <p class="fineprint">
+          分数是风格典型度的相对值：越高表示用字组合越贴近语料主流，越低越独特——低分不等于名字不好；
+          性别条为模型对两种性别的倾向置信度。
+        </p>
+      </div>
+      <p class="status" id="rateStatus" aria-live="polite"></p>
+    </section>
+
+    <section class="results-wrap" aria-label="生成结果">
+      <ul class="results" id="results"></ul>
+      <p class="empty" id="emptyHint">设定参数后点击「生成」——结果将逐个出现在这里</p>
+    </section>
+
+    <footer class="foot">
+      <p>采样逻辑（top-k + 温度 + 去重）与 Python/CLI 版一致 · 批内去重不含历史名库</p>
+      <p><a href="https://github.com/" target="_blank" rel="noopener">GitHub 仓库</a> · MIT License</p>
+    </footer>
+  </main>
+
+  <div class="toast" id="toast" hidden></div>
+  <script type="module" src="app.js"></script>
+</body>
+</html>
