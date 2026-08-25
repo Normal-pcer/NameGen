@@ -83,6 +83,17 @@ python -m http.server 8000 -d web
 单调但无绝对语义；性别置信度由两性别似然 softmax 得到（语料内自评约 87%）。
 分数对样本外的名字同样有效——由模型泛化，不依赖词表查表。
 
+页面结构：`index.html` 为生成页，`rate.html` 为独立打分页。打分页支持 URL 参数：
+
+- `?corpus=影视明星`——仅改文案主题（标题/提示语），底层仍是同一语料模型
+- `?assets=celeb`——换用其他语料模型（目录 `web/assets-celeb/`，需含
+  model.onnx / vocab.json / meta.json / calibration.json）。对另一份姓名数据
+  执行 `export_web_model.py --out web/assets-celeb` 与
+  `export_score_calibration.py --model ... --csv ... --out web/assets-celeb`
+  即可获得真正意义上的「多像某群体」
+
+两个页面的基础结构加载完成后，模型权重等大文件以流式下载并显示进度条。
+
 部署到 GitHub Pages：仓库已含 `.github/workflows/pages.yml`，push 到 `main` 后在
 Settings → Pages 中将 Source 设为 **GitHub Actions** 即可自动发布 `web/`。
 也可把任意静态托管指向 `web/` 目录（Netlify / Vercel / 对象存储均可）。

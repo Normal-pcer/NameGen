@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>名字打分 · GenName</title>
+  <meta name="description" content="测测你的名字多像训练集：GRU 模型流行度打分 + 性别倾向，纯浏览器端推理。" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="page">
+    <header class="hero">
+      <h1>你的名字多像<span class="quote">「</span><span id="corpusName">训练集</span><span class="quote">」</span>？</h1>
+      <p class="sub">
+        GRU 模型计算名字的似然分数与双性别置信度 · 姓氏仅用于切分、不参与分析
+        <br />对样本外的名字同样有效（模型泛化，非词表查表）· 全部推理在浏览器内完成
+      </p>
+    </header>
+
+    <section class="panel" aria-label="打分输入">
+      <div class="loadwrap" id="loadwrap">
+        <div class="loadtrack"><div class="loadfill indeterminate" id="loadfill"></div></div>
+      </div>
+
+      <div class="row">
+        <div class="field grow">
+          <label class="label" for="rateInput">姓名<small class="hint">2~4 个汉字，如 王思远 / 欧阳梓萱</small></label>
+          <input id="rateInput" type="text" placeholder="输入完整姓名" maxlength="4" autocomplete="off" />
+        </div>
+        <div class="field">
+          <button id="rateBtn" class="primary" disabled>加载中…</button>
+        </div>
+      </div>
+
+      <div class="rate-result" id="rateResult" hidden>
+        <div class="score-row">
+          <div class="score-big">
+            <span class="num" id="scoreNum">0</span>
+            <span class="unit">分</span>
+          </div>
+          <div class="score-side">
+            <div class="band" id="scoreBand"></div>
+            <div class="gender-bars">
+              <div class="gbar">
+                <span class="g-label">男</span>
+                <div class="track"><div class="fill male" id="barM"></div></div>
+                <output class="g-pct" id="pctM">--%</output>
+              </div>
+              <div class="gbar">
+                <span class="g-label">女</span>
+                <div class="track"><div class="fill female" id="barF"></div></div>
+                <output class="g-pct" id="pctF">--%</output>
+              </div>
+            </div>
+          </div>
+        </div>
+        <p class="fineprint" id="fineprint">
+          分数是风格典型度的相对值：越高表示用字组合越贴近语料主流，越低越独特——低分不等于名字不好；
+          性别条为模型对两种性别的倾向置信度。
+        </p>
+      </div>
+      <p class="status" id="status" aria-live="polite"></p>
+    </section>
+
+    <footer class="foot">
+      <p>想生成名字？<a href="index.html">前往生成页 →</a></p>
+      <p>自定义主题：<code>?corpus=影视明星</code>（仅改文案）· <code>?assets=celeb</code>（换语料模型，对应目录 assets-celeb/）· MIT License</p>
+    </footer>
+  </main>
+
+  <script type="module" src="rate.js"></script>
+</body>
+</html>

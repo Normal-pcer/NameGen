@@ -18,6 +18,10 @@
     </header>
 
     <section class="panel controls" aria-label="生成参数">
+      <div class="loadwrap" id="loadwrap">
+        <div class="loadtrack"><div class="loadfill indeterminate" id="loadfill"></div></div>
+      </div>
+
       <div class="row">
         <div class="field">
           <span class="label">性别</span>
@@ -121,6 +125,17 @@
         </p>
       </div>
       <p class="status" id="rateStatus" aria-live="polite"></p>
+    </section>
+
+    <section class="panel teaser" aria-label="名字打分">
+      <div class="teaser-text">
+        <h2 class="panel-title">测一测：你的名字多像「训练集」？</h2>
+        <p class="panel-sub">
+          GRU 似然打分（0~100）+ 双性别置信度 · 支持自定义主题文案
+          <code>?corpus=影视明星</code> 或换语料模型 <code>?assets=celeb</code>
+        </p>
+      </div>
+      <a class="teaser-btn" href="rate.html">打开打分页 →</a>
     </section>
 
     <section class="results-wrap" aria-label="生成结果">

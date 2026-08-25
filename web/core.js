@@ -1,0 +1,110 @@
+/*
+ * 共享核心：资源加载（含进度回调）与单步推理封装。
+ *
+ * 大文件（model.onnx）通过 fetch 流式读取以获得真实下载进度，
+ * 再把 ArrayBuffer 交给 InferenceSession.create，避免二次请求。
+ * 注意：若服务器开启 gzip/brotli，Content-Length 是压缩后大小，
+ * 解码字节数可能超过它——进度按 min(99%, r/t) 显示直至完成。
+ */
+
+const ORT_URL =
+  "https://cdn.jsdelivr.net/npm/onnxruntime-web@1.29.0/dist/ort.wasm.bundle.min.mjs";
+
+async function fetchWithProgress(path, onProgress) {
+  const res = await fetch(path);
+  if (!res.ok) throw new Error(`${path}: HTTP ${res.status}`);
+  const total = +res.headers.get("Content-Length") || 0;
+
+  if (!res.body) {
+    const buf = await res.arrayBuffer();
+    onProgress?.(buf.byteLength, total);
+    return buf;
+  }
+
+  const reader = res.body.getReader();
+  const chunks = [];
+  let received = 0;
+  for (;;) {
+    const { done, value } = await reader.read();
+    if (done) break;
+    chunks.push(value);
+    received += value.length;
+    onProgress?.(received, total);
+  }
+  const buf = new Uint8Array(received);
+  let off = 0;
+  for (const c of chunks) {
+    buf.set(c, off);
+    off += c.length;
+  }
+  return buf.buffer;
+}
+
+/**
+ * 加载模型相关静态资源。
+ *   assets          资源目录前缀（默认 "assets"，可传其他语料目录）
+ *   withSurnames    是否加载姓氏分布（打分页不需要）
+ *   withCalibration 是否加载打分校准参数（生成页不需要）
+ *   onStage(msg)    阶段文案
+ *   onProgress(name, received, total) 当前文件字节进度
+ */
+export async function loadCore({
+  assets = "assets",
+  withSurnames = true,
+  withCalibration = false,
+  onStage,
+  onProgress,
+}) {
+  const stage = (m) => onStage?.(m);
+
+  stage("正在加载推理运行时…");
+  const ort = await import(/* @vite-ignore */ ORT_URL);
+  ort.env.logLevel = "error";
+
+  const wanted = ["meta.json", "vocab.json"];
+  if (withSurnames) wanted.push("surnames.json");
+  if (withCalibration) wanted.push("calibration.json");
+
+  const jsons = {};
+  for (const name of wanted) {
+    stage(`正在加载 ${name}`);
+    const buf = await fetchWithProgress(
+      `${assets}/${name}`,
+      (r, t) => onProgress?.(name, r, t)
+    );
+    jsons[name] = JSON.parse(new TextDecoder("utf-8").decode(buf));
+  }
+
+  stage("正在下载模型权重…");
+  const modelBuf = await fetchWithProgress(
+    `${assets}/model.onnx`,
+    (r, t) => onProgress?.("model.onnx", r, t)
+  );
+
+  stage("正在初始化推理会话…");
+  const session = await ort.InferenceSession.create(modelBuf, {
+    executionProviders: ["wasm"],
+  });
+
+  return {
+    ort,
+    session,
+    meta: jsons["meta.json"],
+    vocab: jsons["vocab.json"].chars,
+    surnames: jsons["surnames.json"]?.surnames ?? null,
+    calibration: jsons["calibration.json"] ?? null,
+    charIndex: new Map(jsons["vocab.json"].chars.map((c, i) => [c, i])),
+  };
+}
+
+/** 单步推理：x(int64 [1,1]) / g(int64 [1]) / h(f32 [1,1,H]) -> logits + h_new */
+export function makeStepper(core) {
+  return function step(gid, x, hBuf) {
+    const { Tensor } = core.ort;
+    return core.session.run({
+      x: new Tensor("int64", BigInt64Array.from([BigInt(x)]), [1, 1]),
+      g: new Tensor("int64", BigInt64Array.from([BigInt(gid)]), [1]),
+      h: new Tensor("float32", hBuf, [1, 1, core.meta.hidden]),
+    });
+  };
+}

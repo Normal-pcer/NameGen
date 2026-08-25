@@ -189,6 +189,63 @@ button.ghost:hover { border-color: var(--accent); color: var(--accent); }
   line-height: 1.7;
 }
 
+/* ---------- 加载进度条 ---------- */
+
+.loadwrap { margin-bottom: 18px; }
+.loadwrap[hidden] { display: none; }
+.loadtrack {
+  height: 6px;
+  background: #efe9dc;
+  border-radius: 999px;
+  overflow: hidden;
+}
+.loadfill {
+  height: 100%;
+  width: 0;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #d97706, var(--accent));
+  transition: width 0.2s ease-out;
+}
+.loadfill.indeterminate {
+  width: 40%;
+  animation: slide 1.1s ease-in-out infinite alternate;
+}
+@keyframes slide {
+  from { margin-left: 0; }
+  to { margin-left: 60%; }
+}
+
+/* ---------- 打分页入口卡片 ---------- */
+
+.teaser {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  flex-wrap: wrap;
+}
+.teaser .panel-title { margin: 0 0 6px; }
+.teaser .panel-sub { margin: 0; }
+.teaser code, .foot code {
+  background: #f0e9db;
+  border-radius: 5px;
+  padding: 1px 6px;
+  font-size: 11px;
+}
+.teaser-btn {
+  flex-shrink: 0;
+  display: inline-block;
+  border: 1.5px solid var(--accent);
+  color: var(--accent);
+  font-size: 14px;
+  letter-spacing: 1px;
+  padding: 10px 22px;
+  border-radius: 999px;
+  text-decoration: none;
+  transition: background 0.15s, color 0.15s;
+}
+.teaser-btn:hover { background: var(--accent); color: #fff7ef; }
+
 .results-wrap { margin-top: 30px; }
 .results {
   list-style: none;

@@ -70,9 +70,16 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--model", default="name_model.pt")
     parser.add_argument("--csv", default="clean.csv")
+    parser.add_argument(
+        "--out",
+        default=None,
+        help="输出目录（默认 web/assets；自定义语料可用 web/assets-xxx 配合 ?assets=xxx）",
+    )
     args = parser.parse_args()
 
     root = os.path.dirname(os.path.abspath(__file__))
+    out_dir = args.out or os.path.join(root, "web", "assets")
+    os.makedirs(out_dir, exist_ok=True)
     art = torch.load(args.model, weights_only=False, map_location="cpu")
     cfg = art["config"]
     model = NameModel(len(art["char2idx"]), **cfg)
@@ -119,11 +126,11 @@ def main():
         "genderAccuracyInSample": round(acc, 4),
         "compoundSurnames": COMPOUND,
     }
-    out_path = os.path.join(root, "web", "assets", "calibration.json")
+    out_path = os.path.join(out_dir, "calibration.json")
     with open(out_path, "w", encoding="utf-8") as f:
         json.dump(payload, f, ensure_ascii=False, indent=1)
     size_kb = os.path.getsize(out_path) / 1024
-    print(f"\n已写入 web/assets/calibration.json ({size_kb:.1f} KB)")
+    print(f"\n已写入 {os.path.relpath(out_path, root)} ({size_kb:.1f} KB)")
 
 
 if __name__ == "__main__":

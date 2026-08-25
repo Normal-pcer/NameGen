@@ -1,16 +1,14 @@
 /*
- * GenName 网页版 —— 浏览器端推理。
+ * GenName 网页版 —— 名字生成页。
  *
  * 模型：web/assets/model.onnx（单步 GRU 图，x/g/h -> logits/h_new）
  * 采样逻辑与 genname/tool.py 保持一致：温度缩放 -> EOS 屏蔽（双字名模式）->
  * top-k 截断 -> softmax -> 多项式采样；姓氏按频次加权采样，批内去重。
  *
- * 运行时：onnxruntime-web（WASM 后端，wasm 已内联进 js，无需额外配置）。
- * 如需切换 CDN，改 ORT_URL 与 ASSETS 前缀即可。
+ * 打分功能在独立的 rate.html（支持 ?corpus= 自定义主题文案）。
  */
 
-const ORT_URL =
-  "https://cdn.jsdelivr.net/npm/onnxruntime-web@1.29.0/dist/ort.wasm.bundle.min.mjs";
+import { loadCore, makeStepper } from "./core.js";
 
 const $ = (id) => document.getElementById(id);
 const els = {
@@ -29,26 +27,13 @@ const els = {
   emptyHint: $("emptyHint"),
   status: $("status"),
   toast: $("toast"),
-  rateInput: $("rateInput"),
-  rateBtn: $("rateBtn"),
-  rateResult: $("rateResult"),
-  rateStatus: $("rateStatus"),
-  scoreNum: $("scoreNum"),
-  scoreBand: $("scoreBand"),
-  barM: $("barM"),
-  barF: $("barF"),
-  pctM: $("pctM"),
-  pctF: $("pctF"),
+  loadwrap: $("loadwrap"),
+  loadfill: $("loadfill"),
 };
 
 const state = {
-  ort: null,
-  session: null,
-  vocab: null,
-  surnames: null,
-  meta: null,
-  calibration: null,
-  charIndex: null,
+  core: null,
+  step: null,
   running: false,
 };
 
@@ -129,45 +114,50 @@ for (const group of [els.gender, els.lenMode, els.scope]) {
 
 /* ---------- 资源加载 ---------- */
 
-async function fetchJson(path) {
-  const res = await fetch(path);
-  if (!res.ok) throw new Error(`${path}: HTTP ${res.status}`);
-  return res.json();
+function onFileProgress(name, received, total) {
+  const mb = (n) => (n / 1048576).toFixed(1) + " MB";
+  if (total > 0) {
+    const pct = Math.min(99, (received / total) * 100);
+    els.loadfill.style.width = pct + "%";
+    els.loadfill.classList.remove("indeterminate");
+    setStatus(`正在加载 ${name} ${pct.toFixed(0)}%（${mb(received)} / ${mb(total)}）`);
+  } else {
+    els.loadfill.style.width = "100%";
+    els.loadfill.classList.add("indeterminate");
+    setStatus(`正在加载 ${name} ${mb(received)}`);
+  }
 }
 
 async function loadAll() {
-  setStatus("正在加载模型与词表…");
-  const ort = await import(/* @vite-ignore */ ORT_URL);
-  ort.env.logLevel = "error";
-  state.ort = ort;
+  try {
+    state.core = await loadCore({
+      onStage: setStatus,
+      onProgress: onFileProgress,
+    });
+    state.step = makeStepper(state.core);
 
-  const [meta, vocab, surnames, calibration] = await Promise.all([
-    fetchJson("assets/meta.json"),
-    fetchJson("assets/vocab.json"),
-    fetchJson("assets/surnames.json"),
-    fetchJson("assets/calibration.json"),
-  ]);
-  state.meta = meta;
-  state.vocab = vocab.chars;
-  state.surnames = surnames.surnames;
-  state.calibration = calibration;
-  state.charIndex = new Map(vocab.chars.map((c, i) => [c, i]));
+    els.loadfill.style.width = "100%";
+    els.loadfill.classList.remove("indeterminate");
+    setTimeout(() => (els.loadwrap.hidden = true), 400);
 
-  setStatus("正在初始化推理会话…");
-  state.session = await ort.InferenceSession.create("assets/model.onnx", {
-    executionProviders: ["wasm"],
-  });
-
-  const nParams = meta.vocab_size * (meta.embed + 1) +
-    3 * (meta.hidden * (meta.embed * 2 + meta.hidden + 2));
-  setStatus(
-    `模型已就绪 · 词表 ${meta.vocab_size} 字 · 姓氏 ${state.surnames.length} 个 · ` +
-      `参数约 ${(nParams / 1e4).toFixed(0)} 万`,
-    "ok"
-  );
-  els.generate.disabled = false;
-  els.generate.textContent = "生 成";
-  els.rateBtn.disabled = false;
+    const { meta, surnames } = state.core;
+    const nParams =
+      meta.vocab_size * (meta.embed + 1) +
+      3 * meta.hidden * (meta.embed * 2 + meta.hidden + 2);
+    setStatus(
+      `模型已就绪 · 词表 ${meta.vocab_size} 字 · 姓氏 ${surnames.length} 个 · ` +
+        `参数约 ${(nParams / 1e4).toFixed(0)} 万`,
+      "ok"
+    );
+    els.generate.disabled = false;
+    els.generate.textContent = "生 成";
+  } catch (err) {
+    console.error(err);
+    setStatus(`初始化失败：${err.message}（请通过 http 服务访问，勿直接打开文件）`, "err");
+    els.loadfill.classList.remove("indeterminate");
+    els.loadfill.style.width = "0";
+    els.generate.textContent = "不可用";
+  }
 }
 
 /* ---------- 采样（对齐 tool.py） ---------- */
@@ -178,8 +168,8 @@ function surnameTable(limit) {
   const key = String(limit);
   if (surnameCache.has(key)) return surnameCache.get(key);
   const pool = limit
-    ? [...state.surnames].sort((a, b) => b[1] - a[1]).slice(0, limit)
-    : state.surnames;
+    ? [...state.core.surnames].sort((a, b) => b[1] - a[1]).slice(0, limit)
+    : state.core.surnames;
   const total = pool.reduce((s, [, c]) => s + c, 0);
   const table = { pool, total };
   surnameCache.set(key, table);
@@ -196,25 +186,15 @@ function pickSurname(rand, limit) {
   return pool[pool.length - 1][0];
 }
 
-async function stepModel(gid, x, hBuf) {
-  const { Tensor } = state.ort;
-  const feeds = {
-    x: new Tensor("int64", BigInt64Array.from([BigInt(x)]), [1, 1]),
-    g: new Tensor("int64", BigInt64Array.from([BigInt(gid)]), [1]),
-    h: new Tensor("float32", hBuf, [1, 1, state.meta.hidden]),
-  };
-  return state.session.run(feeds);
-}
-
 /**
  * 生成一个名（不含姓氏）。
  * fixedLen=2 时完全复刻 tool.py 的 given_len=2 行为：屏蔽 EOS、恰好输出 2 字；
  * fixedLen=null 时允许提前结束（自动 1~2 字）。
  */
 async function sampleGiven(gid, opts, rand) {
-  const V = state.meta.vocab_size;
-  const H = state.meta.hidden;
-  const { eosId, bosId } = state.meta;
+  const V = state.core.meta.vocab_size;
+  const H = state.core.meta.hidden;
+  const { eosId, bosId } = state.core.meta;
 
   let hBuf = new Float32Array(H);
   let cur = bosId;
@@ -224,7 +204,7 @@ async function sampleGiven(gid, opts, rand) {
   for (let i = 0; i < maxSteps; i++) {
     if (opts.fixedLen != null && chars.length >= opts.fixedLen) break;
 
-    const out = await stepModel(gid, cur, hBuf);
+    const out = await state.step(gid, cur, hBuf);
     hBuf = out.h_new.data; // 新隐状态（Float32Array）
     const logits = out.logits.data.slice(); // [1,1,V]
 
@@ -255,7 +235,7 @@ async function sampleGiven(gid, opts, rand) {
     }
 
     if (idx === eosId) break;
-    chars.push(state.vocab[idx]);
+    chars.push(state.core.vocab[idx]);
     cur = idx;
   }
   return chars.join("");
@@ -275,7 +255,7 @@ function readParams() {
 }
 
 async function generate() {
-  if (!state.session || state.running) return;
+  if (!state.core || state.running) return;
   state.running = true;
   els.generate.disabled = true;
   els.generate.textContent = "生成中…";
@@ -333,105 +313,6 @@ async function generate() {
   }
 }
 
-/* ---------- 名字流行度打分 ---------- */
-
-function splitName(raw) {
-  const s = raw.trim();
-  if (!/^[\u4e00-\u9fff]{2,4}$/.test(s)) return { error: "请输入 2~4 个汉字" };
-  const compound = state.calibration.compoundSurnames.find(
-    (c) => s.startsWith(c) && s.length > c.length
-  );
-  const surname = compound ?? s[0];
-  const given = s.slice(surname.length);
-  const oov = [...given].filter((ch) => !state.charIndex.has(ch));
-  if (oov.length)
-    return { error: `用字「${oov.join("」「")}」不在训练词表中，无法评估` };
-  return { surname, given };
-}
-
-/** 给定名在指定性别下的总对数似然与平均 NLL（教师强制，含 EOS 步）。 */
-async function totalLogProb(given, gid) {
-  const H = state.meta.hidden;
-  const ids = [...given].map((ch) => state.charIndex.get(ch));
-  let hBuf = new Float32Array(H);
-  let cur = state.meta.bos_id;
-  let total = 0;
-
-  for (const nxt of [...ids, state.meta.eos_id]) {
-    const out = await stepModel(gid, cur, hBuf);
-    const logits = out.logits.data;
-    let maxL = -Infinity;
-    for (let j = 0; j < logits.length; j++) if (logits[j] > maxL) maxL = logits[j];
-    // 目标字符的 log_softmax：logp(t) = logit[t] - max - log(Σ exp(logit-max))
-    let z = 0;
-    for (let j = 0; j < logits.length; j++) z += Math.exp(logits[j] - maxL);
-    total += logits[nxt] - maxL - Math.log(z);
-    hBuf = out.h_new.data;
-    cur = nxt;
-  }
-  return { total, avgNll: -total / (ids.length + 1) };
-}
-
-function scoreBand(score) {
-  if (score >= 80) return ["大众流行", "用字组合高度贴合语料主流"];
-  if (score >= 60) return ["偏流行", "比较常见的风格"];
-  if (score >= 40) return ["均衡区间", "常见与独特之间"];
-  if (score >= 20) return ["偏独特", "相对少见的组合方式"];
-  return ["独特少见", "语料中罕见的风格"];
-}
-
-async function rateName() {
-  if (!state.session || state.running) return;
-  const { surname, given, error } = splitName(els.rateInput.value);
-  els.rateStatus.className = "status";
-  if (error) {
-    els.rateResult.hidden = true;
-    els.rateStatus.textContent = error;
-    return;
-  }
-
-  state.running = true;
-  els.rateBtn.disabled = true;
-  try {
-    const [m, f] = await Promise.all([totalLogProb(given, 0), totalLogProb(given, 1)]);
-    const score = Math.max(0, Math.round(state.calibration.A - state.calibration.B * m.avgNll));
-    // P(g|name) ∝ P(name|g)，均匀先验；softmax 前减最大值防溢出
-    const mx = Math.max(m.total, f.total);
-    const pM = Math.exp(m.total - mx) / (Math.exp(m.total - mx) + Math.exp(f.total - mx));
-
-    els.rateResult.hidden = false;
-    els.rateStatus.textContent = `姓氏「${surname}」不参与打分 · 仅评估名字「${given}」`;
-    animateScore(score);
-    const [band, desc] = scoreBand(score);
-    els.scoreBand.innerHTML = `${band}<small>${desc}</small>`;
-    requestAnimationFrame(() => {
-      els.barM.style.width = (pM * 100).toFixed(1) + "%";
-      els.barF.style.width = ((1 - pM) * 100).toFixed(1) + "%";
-      els.pctM.value = (pM * 100).toFixed(0) + "%";
-      els.pctF.value = ((1 - pM) * 100).toFixed(0) + "%";
-    });
-  } catch (err) {
-    console.error(err);
-    els.rateStatus.textContent = `评估失败：${err.message}`;
-  } finally {
-    state.running = false;
-    els.rateBtn.disabled = false;
-  }
-}
-
-function animateScore(target) {
-  const start = performance.now();
-  const from = 0;
-  const dur = 600;
-  function tick(now) {
-    const t = Math.min(1, (now - start) / dur);
-    const eased = 1 - Math.pow(1 - t, 3);
-    els.scoreNum.textContent = Math.round(from + (target - from) * eased);
-    if (t < 1) requestAnimationFrame(tick);
-  }
-  requestAnimationFrame(tick);
-}
-
 /* ---------- 事件绑定 ---------- */
 
 els.temp.addEventListener("input", () => (els.tempVal.value = (+els.temp.value).toFixed(2)));
@@ -442,11 +323,5 @@ els.copyAll.addEventListener("click", () => {
   if (all.length) copyText(all.join("\n"));
 });
 els.seed.addEventListener("keydown", (ev) => ev.key === "Enter" && generate());
-els.rateBtn.addEventListener("click", rateName);
-els.rateInput.addEventListener("keydown", (ev) => ev.key === "Enter" && rateName());
 
-loadAll().catch((err) => {
-  console.error(err);
-  setStatus(`初始化失败：${err.message}（请通过 http 服务访问，勿直接打开文件）`, "err");
-  els.generate.textContent = "不可用";
-});
+loadAll();
