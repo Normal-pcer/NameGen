@@ -80,53 +80,6 @@
       <p class="status" id="status" aria-live="polite">正在初始化…</p>
     </section>
 
-    <section class="panel rate-panel" aria-label="名字流行度打分">
-      <h2 class="panel-title">你的名字多像「训练集」？</h2>
-      <p class="panel-sub">
-        输入完整姓名即可打分——姓氏仅用于切分、不参与分析；分数由 GRU 模型在浏览器内计算，
-        对样本外的名字同样有效。
-      </p>
-      <div class="row">
-        <div class="field grow">
-          <label class="label" for="rateInput">姓名<small class="hint">2~4 个汉字</small></label>
-          <input id="rateInput" type="text" placeholder="如 王思远 / 欧阳梓萱" maxlength="4"
-                 autocomplete="off" />
-        </div>
-        <div class="field">
-          <button id="rateBtn" class="primary" disabled>测 一 测</button>
-        </div>
-      </div>
-
-      <div class="rate-result" id="rateResult" hidden>
-        <div class="score-row">
-          <div class="score-big">
-            <span class="num" id="scoreNum">0</span>
-            <span class="unit">分</span>
-          </div>
-          <div class="score-side">
-            <div class="band" id="scoreBand"></div>
-            <div class="gender-bars">
-              <div class="gbar">
-                <span class="g-label">男</span>
-                <div class="track"><div class="fill male" id="barM"></div></div>
-                <output class="g-pct" id="pctM">--%</output>
-              </div>
-              <div class="gbar">
-                <span class="g-label">女</span>
-                <div class="track"><div class="fill female" id="barF"></div></div>
-                <output class="g-pct" id="pctF">--%</output>
-              </div>
-            </div>
-          </div>
-        </div>
-        <p class="fineprint">
-          分数是风格典型度的相对值：越高表示用字组合越贴近语料主流，越低越独特——低分不等于名字不好；
-          性别条为模型对两种性别的倾向置信度。
-        </p>
-      </div>
-      <p class="status" id="rateStatus" aria-live="polite"></p>
-    </section>
-
     <section class="results-wrap" aria-label="生成结果">
       <ul class="results" id="results"></ul>
       <p class="empty" id="emptyHint">设定参数后点击「生成」——结果将逐个出现在这里</p>
