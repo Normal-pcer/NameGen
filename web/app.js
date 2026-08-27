@@ -379,20 +379,7 @@ async function generate() {
       names.push(full);
 
       const li = document.createElement("li");
-      const nameEl = document.createElement("span");
-      nameEl.className = "rname";
-      nameEl.textContent = full;
-      const copyBtn = document.createElement("button");
-      copyBtn.type = "button";
-      copyBtn.className = "copybtn";
-      copyBtn.textContent = "复制";
-      copyBtn.title = "一键复制这个名字";
-      copyBtn.addEventListener("click", (ev) => {
-        ev.stopPropagation();
-        copyText(full);
-      });
-      li.appendChild(nameEl);
-      li.appendChild(copyBtn);
+      li.textContent = full;
       li.title = "点击复制";
       li.addEventListener("click", () => copyText(full));
       els.results.appendChild(li);
