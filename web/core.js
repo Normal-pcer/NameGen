@@ -123,10 +123,9 @@ export async function loadCore({
   const ort = await import(/* @vite-ignore */ ORT_URL);
   ort.env.logLevel = "error";
 
-  const wanted = ["meta.json", "vocab.json", "tones.json"];
+  const wanted = ["meta.json", "vocab.json"];
   if (withSurnames) wanted.push("surnames.json");
   if (withCalibration) wanted.push("calibration.json");
-  if (core.meta.kind === "pinyin") wanted.push("pinyin_table.json");
 
   const jsons = {};
   for (const name of wanted) {
@@ -157,11 +156,6 @@ export async function loadCore({
     surnames: jsons["surnames.json"]?.surnames ?? null,
     calibration: jsons["calibration.json"] ?? null,
     charIndex: new Map(jsons["vocab.json"].chars.map((c, i) => [c, i])),
-    tones: new Map(Object.entries(jsons["tones.json"].tones)),
-    pinyinTable:
-      jsons["pinyin_table.json"] != null
-        ? new Map(Object.entries(jsons["pinyin_table.json"].table))
-        : null,
   };
 
   coreCache.set(assets, core);

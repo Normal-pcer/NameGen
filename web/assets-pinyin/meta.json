@@ -1,1 +1,1 @@
-{"generated_at":"2026-08-27T20:36:13","source":"name_model_pinyin.pt","vocab_size":3314,"embed":128,"hidden":128,"n_genders":2,"bos_id":0,"eos_id":1,"val_ppl":80.83049318682032,"kind":"pinyin"}
+{"generated_at":"2026-08-27T18:00:36","source":"name_model_pinyin.pt","vocab_size":3314,"embed":128,"hidden":128,"n_genders":2,"bos_id":0,"eos_id":1,"val_ppl":80.83049318682032,"kind":"pinyin"}
