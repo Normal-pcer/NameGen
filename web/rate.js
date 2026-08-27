@@ -8,7 +8,7 @@
  *                      其他数据集产出），实现真正的“多像某群体”
  */
 
-import { loadCore, makeStepper } from "./core.js";
+import { loadCore, makeStepper, clearModelCache } from "./core.js";
 
 const $ = (id) => document.getElementById(id);
 const els = {
@@ -253,7 +253,15 @@ if (els.modelVer) {
     if (dir !== state.assets) {
       state.assets = dir;
       els.rateResult.hidden = true;
-      loadAll();
+const cacheRefresh = document.getElementById("cacheRefresh");
+if (cacheRefresh) {
+  cacheRefresh.addEventListener("click", async (ev) => {
+    ev.preventDefault();
+    await clearModelCache();
+  });
+}
+
+loadAll();
     }
   });
 }

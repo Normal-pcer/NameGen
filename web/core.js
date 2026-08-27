@@ -10,20 +10,39 @@
 const ORT_URL =
   "https://cdn.jsdelivr.net/npm/onnxruntime-web@1.29.0/dist/ort.wasm.bundle.min.mjs";
 
-// 按资源目录缓存已加载的模型，切换版本时直接复用，避免重复下载/初始化导致的不稳定。
+// 按资源目录缓存已加载的“模型实例”（会话内复用，避免重复初始化）。
 const coreCache = new Map();
 
-async function fetchWithProgress(path, onProgress) {
-  const res = await fetch(path);
-  if (!res.ok) throw new Error(`${path}: HTTP ${res.status}`);
-  const total = +res.headers.get("Content-Length") || 0;
+// 分层缓存（惰性，按文件 URL 命中）：
+//   1) 内存 memCache        —— 会话内瞬发，无进度
+//   2) Cache Storage        —— 跨刷新持久，尽量不触发远端下载
+//   3) 网络（带进度）       —— 仅在缓存缺失或显式刷新时
+// 显式“刷新缓存”会清空 1)+2) 并强制一次性重下。
+const CACHE_NAME = "genname-models-v1";
+const memCache = new Map();
 
+// 本次会话是否强制绕过缓存（由“刷新缓存”链接触发，reload 后仅生效一次）。
+const FORCE_BUST = (() => {
+  try {
+    const v = sessionStorage.getItem("genname-nocache") === "1";
+    if (v) sessionStorage.removeItem("genname-nocache");
+    return v;
+  } catch {
+    return false;
+  }
+})();
+
+function appendBust(path) {
+  return `${path}?_=${Date.now()}`;
+}
+
+async function readWithProgress(res, onProgress) {
+  const total = +res.headers.get("Content-Length") || 0;
   if (!res.body) {
     const buf = await res.arrayBuffer();
     onProgress?.(buf.byteLength, total);
     return buf;
   }
-
   const reader = res.body.getReader();
   const chunks = [];
   let received = 0;
@@ -41,6 +60,44 @@ async function fetchWithProgress(path, onProgress) {
     off += c.length;
   }
   return buf.buffer;
+}
+
+async function fetchAsset(path, onProgress) {
+  if (!FORCE_BUST && memCache.has(path)) return memCache.get(path);
+
+  const canCacheStorage = typeof caches !== "undefined";
+  const url = FORCE_BUST ? appendBust(path) : path;
+
+  if (canCacheStorage) {
+    const cache = await caches.open(CACHE_NAME);
+    if (!FORCE_BUST) {
+      const hit = await cache.match(path);
+      if (hit) {
+        const buf = new Uint8Array(await hit.arrayBuffer());
+        memCache.set(path, buf);
+        return buf;
+      }
+    }
+    const res = await fetch(url);
+    if (!res.ok) throw new Error(`${path}: HTTP ${res.status}`);
+    const buf = await readWithProgress(res, onProgress);
+    try {
+      await cache.put(path, new Response(buf, { headers: res.headers }));
+    } catch {
+      /* 缓存写入失败不影响本次加载 */
+    }
+    const u8 = new Uint8Array(buf);
+    memCache.set(path, u8);
+    return u8;
+  }
+
+  // 回退：直接 fetch（依赖浏览器 HTTP 缓存）；强制刷新靠 url 上的 _= 戳命中新请求。
+  const res = await fetch(url);
+  if (!res.ok) throw new Error(`${path}: HTTP ${res.status}`);
+  const buf = await readWithProgress(res, onProgress);
+  const u8 = new Uint8Array(buf);
+  memCache.set(path, u8);
+  return u8;
 }
 
 /**
@@ -73,7 +130,7 @@ export async function loadCore({
   const jsons = {};
   for (const name of wanted) {
     stage(`正在加载 ${name}`);
-    const buf = await fetchWithProgress(
+    const buf = await fetchAsset(
       `${assets}/${name}`,
       (r, t) => onProgress?.(name, r, t)
     );
@@ -81,7 +138,7 @@ export async function loadCore({
   }
 
   stage("正在下载模型权重…");
-  const modelBuf = await fetchWithProgress(
+  const modelBuf = await fetchAsset(
     `${assets}/model.onnx`,
     (r, t) => onProgress?.("model.onnx", r, t)
   );
@@ -103,6 +160,26 @@ export async function loadCore({
 
   coreCache.set(assets, core);
   return core;
+}
+
+/**
+ * 显式刷新缓存：清空内存与 Cache Storage 中的全部模型文件，
+ * 并标记本次 reload 强制绕过缓存一次性重新下载（用于模型文件更新后）。
+ */
+export async function clearModelCache() {
+  try {
+    if (typeof caches !== "undefined") await caches.delete(CACHE_NAME);
+  } catch {
+    /* 忽略 */
+  }
+  memCache.clear();
+  coreCache.clear();
+  try {
+    sessionStorage.setItem("genname-nocache", "1");
+  } catch {
+    /* 忽略 */
+  }
+  location.reload();
 }
 
 /** 单步推理封装，按 meta.kind 自动选择签名。

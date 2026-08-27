@@ -8,7 +8,7 @@
  * 打分功能在独立的 rate.html（支持 ?corpus= 自定义主题文案）。
  */
 
-import { loadCore, makeStepper } from "./core.js";
+import { loadCore, makeStepper, clearModelCache } from "./core.js";
 
 const $ = (id) => document.getElementById(id);
 const els = {
@@ -123,7 +123,15 @@ for (const group of [els.gender, els.lenMode, els.scope, els.modelVer]) {
         els.results.innerHTML = "";
         els.emptyHint.classList.remove("hide");
         els.copyAll.hidden = true;
-        loadAll();
+const cacheRefresh = document.getElementById("cacheRefresh");
+if (cacheRefresh) {
+  cacheRefresh.addEventListener("click", async (ev) => {
+    ev.preventDefault();
+    await clearModelCache();
+  });
+}
+
+loadAll();
       }
     }
   });
