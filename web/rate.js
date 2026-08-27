@@ -216,7 +216,6 @@ async function totalLogProbPinyinV21(full, surname, gid) {
 
   for (let i = 0; i < ids.length; i++) {
     if (i >= sLen) accumulate(ids[i]);  // 仅名用字计入惊讶度
-    if (i === ids.length - 1) break;
     out = await state.step(gid, ids[i], hBuf, npx, npt, 1.0, Math.min(i + 1, posMax), hBuf);
     hBuf = out.h_new.data;
     npx = argmax(out.syl.data);
