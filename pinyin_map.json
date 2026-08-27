@@ -2220,8 +2220,8 @@
   "n": 248
  },
  "朝": {
-  "reading": "chao2",
-  "d": 0.8435,
+  "reading": "zhao1",
+  "d": 1.0,
   "heteronym": true,
   "n": 115
  },
@@ -2508,8 +2508,8 @@
   "n": 398
  },
  "更": {
-  "reading": "geng4",
-  "d": 0.6667,
+  "reading": "geng1",
+  "d": 1.0,
   "heteronym": true,
   "n": 3
  },
@@ -4429,7 +4429,7 @@
  },
  "翘": {
   "reading": "qiao2",
-  "d": 0.8182,
+  "d": 1.0,
   "heteronym": true,
   "n": 11
  },
@@ -6558,8 +6558,8 @@
   "n": 32
  },
  "汗": {
-  "reading": "han4",
-  "d": 0.7778,
+  "reading": "han2",
+  "d": 1.0,
   "heteronym": true,
   "n": 9
  },
@@ -7254,8 +7254,8 @@
   "n": 38
  },
  "长": {
-  "reading": "zhang3",
-  "d": 0.88,
+  "reading": "chang2",
+  "d": 1.0,
   "heteronym": true,
   "n": 75
  },
@@ -9126,8 +9126,8 @@
   "n": 2
  },
  "率": {
-  "reading": "lv4",
-  "d": 0.8571,
+  "reading": "shuai4",
+  "d": 1.0,
   "heteronym": true,
   "n": 7
  },
@@ -11904,8 +11904,8 @@
   "n": 11
  },
  "葛": {
-  "reading": "ge2",
-  "d": 0.8571,
+  "reading": "ge3",
+  "d": 1.0,
   "heteronym": true,
   "n": 7
  },

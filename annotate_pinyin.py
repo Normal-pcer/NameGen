@@ -74,6 +74,25 @@ def main():
             else:
                 m["d"] = 0.0  # 纯轻声字，不提供读音
 
+    # 人工注音覆盖：语料统计与姓名真实读音不符时，以母语者语感为准（d 视为确定）。
+    # 依据：评审人对低 d 字的逐字判断。
+    OVERRIDES = {
+        "更": "geng1",   # 倾向 geng1 而非 geng4
+        "汗": "han2",    # 多为少数民族名(可汗/思汗=hán)，仅「汗青」为 hàn 例外
+        "朝": "zhao1",   # 姓名多读 zhao1(朝阳/王朝)，chao2 为次
+        "率": "shuai4",  # 姓名读 shuai4(率真)，lv4 为次
+        "葛": "ge3",     # 姓名读 ge3(葛涵)，ge2 为次
+        "长": "chang2",  # 姓名多读 chang2(长乐/长城)，zhang3 为次
+        "了": "liao3",   # 轻声修正已覆盖，显式保留更稳妥
+        # 佛: fo/fu 读音极近，沿用 fo2
+        # 翘: qiao2 与语感一致，消去残差
+        "翘": "qiao2",
+    }
+    for ch, rd in OVERRIDES.items():
+        if ch in pinyin_map:
+            pinyin_map[ch]["reading"] = rd
+            pinyin_map[ch]["d"] = 1.0
+
     json.dump(pinyin_map, open(OUT, "w", encoding="utf-8"),
               ensure_ascii=False, indent=1)
 
