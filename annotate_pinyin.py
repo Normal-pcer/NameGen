@@ -18,7 +18,7 @@ OUT = "pinyin_map.json"
 
 def main():
     rows = list(csv.reader(open(SRC, encoding="utf-8-sig")))[1:]
-    names = [r[2] for r in rows if r and r[0] and r[2]]
+    names = [r[0] for r in rows if r and r[0]]  # 全名（姓+名）一起注音
 
     # 逐名标注（上下文消歧），按字聚合各读音出现次数
     per_char = defaultdict(Counter)  # char -> Counter(reading)
@@ -96,7 +96,7 @@ def main():
     ds = [pinyin_map[c]["d"] for c in chars]
     band = lambda lo, hi: sum(1 for x in ds if lo <= x < hi)
     print("注音完成 -> %s" % OUT)
-    print("名用字去重数: %d   总标注字次: %d" % (len(chars), total_chars))
+    print("姓名用字去重数: %d   总标注字次: %d" % (len(chars), total_chars))
     print("其中多音字(候选>1): %d (%.1f%%)" % (n_het, 100 * n_het / len(chars)))
     print("置信度 d 分布:")
     print("  d>=0.999 (近乎确定): %d" % band(0.999, 1.01))

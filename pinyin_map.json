@@ -1,9 +1,21 @@
 {
+ "莫": {
+  "reading": "mo4",
+  "d": 1.0,
+  "heteronym": true,
+  "n": 208
+ },
  "涛": {
   "reading": "tao1",
   "d": 1.0,
   "heteronym": false,
   "n": 487
+ },
+ "李": {
+  "reading": "li3",
+  "d": 1.0,
+  "heteronym": false,
+  "n": 5868
  },
  "新": {
   "reading": "xin1",
@@ -17,6 +29,12 @@
   "heteronym": true,
   "n": 37
  },
+ "陈": {
+  "reading": "chen2",
+  "d": 1.0,
+  "heteronym": false,
+  "n": 4780
+ },
  "可": {
   "reading": "ke3",
   "d": 0.9949,
@@ -27,19 +45,31 @@
   "reading": "qing1",
   "d": 1.0,
   "heteronym": false,
-  "n": 116
+  "n": 139
+ },
+ "赖": {
+  "reading": "lai4",
+  "d": 1.0,
+  "heteronym": false,
+  "n": 190
  },
  "陆": {
   "reading": "lu4",
   "d": 1.0,
   "heteronym": true,
-  "n": 29
+  "n": 426
  },
  "航": {
   "reading": "hang2",
   "d": 1.0,
   "heteronym": false,
   "n": 1007
+ },
+ "吴": {
+  "reading": "wu2",
+  "d": 1.0,
+  "heteronym": true,
+  "n": 2161
  },
  "翼": {
   "reading": "yi4",
@@ -59,11 +89,17 @@
   "heteronym": true,
   "n": 1498
  },
+ "潘": {
+  "reading": "pan1",
+  "d": 1.0,
+  "heteronym": true,
+  "n": 642
+ },
  "宇": {
   "reading": "yu3",
   "d": 1.0,
   "heteronym": false,
-  "n": 4000
+  "n": 4003
  },
  "超": {
   "reading": "chao1",
@@ -87,13 +123,19 @@
   "reading": "gao1",
   "d": 1.0,
   "heteronym": true,
-  "n": 108
+  "n": 1085
  },
  "远": {
   "reading": "yuan3",
   "d": 1.0,
   "heteronym": false,
-  "n": 860
+  "n": 863
+ },
+ "汪": {
+  "reading": "wang1",
+  "d": 1.0,
+  "heteronym": true,
+  "n": 528
  },
  "一": {
   "reading": "yi1",
@@ -103,15 +145,21 @@
  },
  "宁": {
   "reading": "ning2",
-  "d": 1.0,
+  "d": 0.9986,
   "heteronym": true,
-  "n": 658
+  "n": 731
  },
  "亮": {
   "reading": "liang4",
   "d": 1.0,
   "heteronym": true,
   "n": 206
+ },
+ "张": {
+  "reading": "zhang1",
+  "d": 1.0,
+  "heteronym": false,
+  "n": 5746
  },
  "放": {
   "reading": "fang4",
@@ -129,19 +177,31 @@
   "reading": "wei1",
   "d": 1.0,
   "heteronym": false,
-  "n": 188
+  "n": 189
+ },
+ "宋": {
+  "reading": "song4",
+  "d": 1.0,
+  "heteronym": false,
+  "n": 757
  },
  "文": {
   "reading": "wen2",
   "d": 1.0,
   "heteronym": false,
-  "n": 2232
+  "n": 2414
  },
  "杰": {
   "reading": "jie2",
   "d": 1.0,
   "heteronym": false,
   "n": 1457
+ },
+ "吕": {
+  "reading": "lv3",
+  "d": 1.0,
+  "heteronym": false,
+  "n": 486
  },
  "伟": {
   "reading": "wei3",
@@ -155,6 +215,12 @@
   "heteronym": false,
   "n": 185
  },
+ "林": {
+  "reading": "lin2",
+  "d": 1.0,
+  "heteronym": false,
+  "n": 2385
+ },
  "衍": {
   "reading": "yan3",
   "d": 1.0,
@@ -167,6 +233,12 @@
   "heteronym": false,
   "n": 825
  },
+ "郭": {
+  "reading": "guo1",
+  "d": 1.0,
+  "heteronym": true,
+  "n": 1122
+ },
  "家": {
   "reading": "jia1",
   "d": 1.0,
@@ -177,7 +249,7 @@
   "reading": "bao3",
   "d": 1.0,
   "heteronym": false,
-  "n": 151
+  "n": 152
  },
  "键": {
   "reading": "jian4",
@@ -191,11 +263,17 @@
   "heteronym": false,
   "n": 431
  },
+ "冯": {
+  "reading": "feng2",
+  "d": 1.0,
+  "heteronym": true,
+  "n": 618
+ },
  "齐": {
   "reading": "qi2",
   "d": 1.0,
   "heteronym": true,
-  "n": 360
+  "n": 518
  },
  "纬": {
   "reading": "wei3",
@@ -203,11 +281,18 @@
   "heteronym": false,
   "n": 35
  },
- "朴": {
-  "reading": "pu3",
-  "d": 0.9615,
+ "何": {
+  "reading": "he2",
+  "d": 1.0,
   "heteronym": true,
-  "n": 52
+  "n": 1180
+ },
+ "朴": {
+  "reading": "piao2",
+  "d": 1.0,
+  "heteronym": true,
+  "n": 69,
+  "overridden": true
  },
  "藩": {
   "reading": "fan1",
@@ -219,13 +304,25 @@
   "reading": "shang4",
   "d": 1.0,
   "heteronym": true,
-  "n": 211
+  "n": 292
+ },
+ "刘": {
+  "reading": "liu2",
+  "d": 1.0,
+  "heteronym": false,
+  "n": 4656
  },
  "艺": {
   "reading": "yi4",
   "d": 1.0,
   "heteronym": false,
   "n": 382
+ },
+ "范": {
+  "reading": "fan4",
+  "d": 1.0,
+  "heteronym": false,
+  "n": 477
  },
  "浩": {
   "reading": "hao4",
@@ -237,7 +334,13 @@
   "reading": "qiang2",
   "d": 1.0,
   "heteronym": true,
-  "n": 123
+  "n": 138
+ },
+ "周": {
+  "reading": "zhou1",
+  "d": 1.0,
+  "heteronym": false,
+  "n": 2218
  },
  "逸": {
   "reading": "yi4",
@@ -249,7 +352,13 @@
   "reading": "song1",
   "d": 1.0,
   "heteronym": false,
-  "n": 268
+  "n": 269
+ },
+ "倪": {
+  "reading": "ni2",
+  "d": 1.0,
+  "heteronym": true,
+  "n": 209
  },
  "际": {
   "reading": "ji4",
@@ -262,6 +371,12 @@
   "d": 1.0,
   "heteronym": false,
   "n": 289
+ },
+ "王": {
+  "reading": "wang2",
+  "d": 1.0,
+  "heteronym": true,
+  "n": 6106
  },
  "正": {
   "reading": "zheng4",
@@ -281,17 +396,35 @@
   "heteronym": false,
   "n": 1034
  },
+ "傅": {
+  "reading": "fu4",
+  "d": 1.0,
+  "heteronym": true,
+  "n": 255
+ },
+ "邓": {
+  "reading": "deng4",
+  "d": 1.0,
+  "heteronym": true,
+  "n": 621
+ },
  "永": {
   "reading": "yong3",
   "d": 1.0,
   "heteronym": false,
-  "n": 284
+  "n": 285
  },
  "行": {
   "reading": "xing2",
-  "d": 0.9869,
+  "d": 0.987,
   "heteronym": true,
-  "n": 306
+  "n": 308
+ },
+ "魏": {
+  "reading": "wei4",
+  "d": 1.0,
+  "heteronym": true,
+  "n": 509
  },
  "铭": {
   "reading": "ming2",
@@ -299,11 +432,23 @@
   "heteronym": false,
   "n": 1567
  },
+ "杨": {
+  "reading": "yang2",
+  "d": 1.0,
+  "heteronym": false,
+  "n": 2927
+ },
  "欢": {
   "reading": "huan1",
   "d": 1.0,
   "heteronym": false,
   "n": 74
+ },
+ "孙": {
+  "reading": "sun1",
+  "d": 1.0,
+  "heteronym": false,
+  "n": 1482
  },
  "祥": {
   "reading": "xiang2",
@@ -315,7 +460,7 @@
   "reading": "yan4",
   "d": 1.0,
   "heteronym": true,
-  "n": 773
+  "n": 774
  },
  "坤": {
   "reading": "kun1",
@@ -323,11 +468,17 @@
   "heteronym": false,
   "n": 453
  },
+ "严": {
+  "reading": "yan2",
+  "d": 1.0,
+  "heteronym": false,
+  "n": 333
+ },
  "柏": {
   "reading": "bai3",
-  "d": 0.9852,
+  "d": 0.9868,
   "heteronym": true,
-  "n": 338
+  "n": 378
  },
  "哲": {
   "reading": "zhe2",
@@ -335,17 +486,29 @@
   "heteronym": false,
   "n": 1338
  },
+ "舒": {
+  "reading": "shu1",
+  "d": 1.0,
+  "heteronym": true,
+  "n": 311
+ },
  "睿": {
   "reading": "rui4",
   "d": 1.0,
   "heteronym": false,
   "n": 2305
  },
+ "向": {
+  "reading": "xiang4",
+  "d": 1.0,
+  "heteronym": false,
+  "n": 215
+ },
  "上": {
   "reading": "shang4",
   "d": 1.0,
   "heteronym": true,
-  "n": 50
+  "n": 64
  },
  "奕": {
   "reading": "yi4",
@@ -353,11 +516,17 @@
   "heteronym": false,
   "n": 1209
  },
- "林": {
-  "reading": "lin2",
+ "蒋": {
+  "reading": "jiang3",
   "d": 1.0,
   "heteronym": false,
-  "n": 764
+  "n": 645
+ },
+ "黄": {
+  "reading": "huang2",
+  "d": 1.0,
+  "heteronym": false,
+  "n": 2579
  },
  "偲": {
   "reading": "cai1",
@@ -365,23 +534,35 @@
   "heteronym": true,
   "n": 20
  },
+ "胡": {
+  "reading": "hu2",
+  "d": 1.0,
+  "heteronym": false,
+  "n": 1326
+ },
  "广": {
   "reading": "guang3",
   "d": 1.0,
   "heteronym": true,
-  "n": 129
+  "n": 130
  },
  "达": {
   "reading": "da2",
   "d": 1.0,
   "heteronym": true,
-  "n": 296
+  "n": 298
  },
  "峰": {
   "reading": "feng1",
   "d": 1.0,
   "heteronym": false,
   "n": 446
+ },
+ "马": {
+  "reading": "ma3",
+  "d": 1.0,
+  "heteronym": false,
+  "n": 1007
  },
  "冠": {
   "reading": "guan4",
@@ -396,11 +577,23 @@
   "heteronym": false,
   "n": 178
  },
+ "白": {
+  "reading": "bai2",
+  "d": 1.0,
+  "heteronym": true,
+  "n": 263
+ },
  "博": {
   "reading": "bo2",
   "d": 1.0,
   "heteronym": false,
-  "n": 2065
+  "n": 2069
+ },
+ "任": {
+  "reading": "ren4",
+  "d": 1.0,
+  "heteronym": true,
+  "n": 505
  },
  "春": {
   "reading": "chun1",
@@ -413,6 +606,12 @@
   "d": 1.0,
   "heteronym": false,
   "n": 670
+ },
+ "钱": {
+  "reading": "qian2",
+  "d": 1.0,
+  "heteronym": false,
+  "n": 289
  },
  "桥": {
   "reading": "qiao2",
@@ -450,17 +649,41 @@
   "heteronym": false,
   "n": 321
  },
+ "安": {
+  "reading": "an1",
+  "d": 1.0,
+  "heteronym": false,
+  "n": 642
+ },
+ "程": {
+  "reading": "cheng2",
+  "d": 1.0,
+  "heteronym": false,
+  "n": 1079
+ },
  "龙": {
   "reading": "long2",
   "d": 1.0,
   "heteronym": false,
-  "n": 467
+  "n": 672
  },
  "举": {
   "reading": "ju3",
   "d": 1.0,
   "heteronym": false,
   "n": 25
+ },
+ "辛": {
+  "reading": "xin1",
+  "d": 1.0,
+  "heteronym": false,
+  "n": 110
+ },
+ "缪": {
+  "reading": "mou2",
+  "d": 1.0,
+  "heteronym": true,
+  "n": 61
  },
  "沛": {
   "reading": "pei4",
@@ -490,19 +713,31 @@
   "reading": "xue3",
   "d": 1.0,
   "heteronym": false,
-  "n": 126
+  "n": 127
+ },
+ "叶": {
+  "reading": "ye4",
+  "d": 1.0,
+  "heteronym": true,
+  "n": 750
  },
  "丹": {
   "reading": "dan1",
   "d": 1.0,
   "heteronym": false,
-  "n": 77
+  "n": 78
+ },
+ "谢": {
+  "reading": "xie4",
+  "d": 1.0,
+  "heteronym": false,
+  "n": 938
  },
  "路": {
   "reading": "lu4",
   "d": 1.0,
   "heteronym": true,
-  "n": 77
+  "n": 138
  },
  "昱": {
   "reading": "yu4",
@@ -510,17 +745,29 @@
   "heteronym": false,
   "n": 577
  },
+ "梁": {
+  "reading": "liang2",
+  "d": 1.0,
+  "heteronym": false,
+  "n": 866
+ },
  "景": {
   "reading": "jing3",
   "d": 1.0,
   "heteronym": true,
-  "n": 549
+  "n": 595
  },
  "元": {
   "reading": "yuan2",
   "d": 1.0,
   "heteronym": false,
-  "n": 627
+  "n": 632
+ },
+ "樊": {
+  "reading": "fan2",
+  "d": 1.0,
+  "heteronym": true,
+  "n": 161
  },
  "润": {
   "reading": "run4",
@@ -532,7 +779,13 @@
   "reading": "dong1",
   "d": 1.0,
   "heteronym": false,
-  "n": 73
+  "n": 74
+ },
+ "朱": {
+  "reading": "zhu1",
+  "d": 1.0,
+  "heteronym": true,
+  "n": 1446
  },
  "炳": {
   "reading": "bing3",
@@ -550,13 +803,25 @@
   "reading": "dong1",
   "d": 1.0,
   "heteronym": false,
-  "n": 635
+  "n": 638
+ },
+ "邹": {
+  "reading": "zou1",
+  "d": 1.0,
+  "heteronym": false,
+  "n": 375
  },
  "逊": {
   "reading": "xun4",
   "d": 1.0,
   "heteronym": false,
   "n": 10
+ },
+ "徐": {
+  "reading": "xu2",
+  "d": 1.0,
+  "heteronym": false,
+  "n": 1722
  },
  "苒": {
   "reading": "ran3",
@@ -570,6 +835,12 @@
   "heteronym": false,
   "n": 2
  },
+ "钟": {
+  "reading": "zhong1",
+  "d": 1.0,
+  "heteronym": false,
+  "n": 531
+ },
  "音": {
   "reading": "yin1",
   "d": 1.0,
@@ -582,11 +853,17 @@
   "heteronym": false,
   "n": 395
  },
+ "饶": {
+  "reading": "rao2",
+  "d": 1.0,
+  "heteronym": false,
+  "n": 73
+ },
  "国": {
   "reading": "guo2",
   "d": 1.0,
   "heteronym": false,
-  "n": 272
+  "n": 290
  },
  "腾": {
   "reading": "teng2",
@@ -600,6 +877,12 @@
   "heteronym": true,
   "n": 35
  },
+ "蔡": {
+  "reading": "cai4",
+  "d": 1.0,
+  "heteronym": true,
+  "n": 671
+ },
  "凝": {
   "reading": "ning2",
   "d": 1.0,
@@ -612,11 +895,11 @@
   "heteronym": false,
   "n": 389
  },
- "舒": {
-  "reading": "shu1",
+ "易": {
+  "reading": "yi4",
   "d": 1.0,
-  "heteronym": true,
-  "n": 207
+  "heteronym": false,
+  "n": 454
  },
  "茜": {
   "reading": "qian4",
@@ -624,17 +907,29 @@
   "heteronym": true,
   "n": 42
  },
+ "彭": {
+  "reading": "peng2",
+  "d": 1.0,
+  "heteronym": true,
+  "n": 671
+ },
  "禹": {
   "reading": "yu3",
   "d": 1.0,
   "heteronym": false,
-  "n": 538
+  "n": 559
  },
  "涵": {
   "reading": "han2",
   "d": 1.0,
   "heteronym": true,
   "n": 1906
+ },
+ "沙": {
+  "reading": "sha1",
+  "d": 1.0,
+  "heteronym": true,
+  "n": 40
  },
  "漠": {
   "reading": "mo4",
@@ -654,6 +949,12 @@
   "heteronym": true,
   "n": 1
  },
+ "侯": {
+  "reading": "hou2",
+  "d": 1.0,
+  "heteronym": true,
+  "n": 297
+ },
  "鸿": {
   "reading": "hong2",
   "d": 1.0,
@@ -666,15 +967,39 @@
   "heteronym": false,
   "n": 27
  },
+ "邢": {
+  "reading": "xing2",
+  "d": 1.0,
+  "heteronym": true,
+  "n": 157
+ },
+ "董": {
+  "reading": "dong3",
+  "d": 1.0,
+  "heteronym": true,
+  "n": 595
+ },
+ "许": {
+  "reading": "xu3",
+  "d": 1.0,
+  "heteronym": true,
+  "n": 894
+ },
  "伦": {
   "reading": "lun2",
   "d": 1.0,
   "heteronym": false,
-  "n": 144
+  "n": 158
+ },
+ "谭": {
+  "reading": "tan2",
+  "d": 1.0,
+  "heteronym": false,
+  "n": 418
  },
  "传": {
   "reading": "chuan2",
-  "d": 1.0,
+  "d": 0.9911,
   "heteronym": true,
   "n": 112
  },
@@ -698,15 +1023,27 @@
  },
  "思": {
   "reading": "si1",
-  "d": 0.9993,
+  "d": 0.9985,
   "heteronym": true,
   "n": 1336
+ },
+ "金": {
+  "reading": "jin1",
+  "d": 1.0,
+  "heteronym": true,
+  "n": 839
  },
  "凌": {
   "reading": "ling2",
   "d": 1.0,
   "heteronym": true,
-  "n": 285
+  "n": 387
+ },
+ "申": {
+  "reading": "shen1",
+  "d": 1.0,
+  "heteronym": false,
+  "n": 146
  },
  "皓": {
   "reading": "hao4",
@@ -718,19 +1055,37 @@
   "reading": "quan2",
   "d": 1.0,
   "heteronym": false,
-  "n": 66
+  "n": 101
+ },
+ "赵": {
+  "reading": "zhao4",
+  "d": 1.0,
+  "heteronym": false,
+  "n": 1834
  },
  "志": {
   "reading": "zhi4",
   "d": 1.0,
   "heteronym": false,
-  "n": 684
+  "n": 690
  },
  "恒": {
   "reading": "heng2",
   "d": 1.0,
   "heteronym": false,
   "n": 814
+ },
+ "闫": {
+  "reading": "yan2",
+  "d": 1.0,
+  "heteronym": false,
+  "n": 245
+ },
+ "颜": {
+  "reading": "yan2",
+  "d": 1.0,
+  "heteronym": false,
+  "n": 245
  },
  "立": {
   "reading": "li4",
@@ -774,17 +1129,35 @@
   "heteronym": false,
   "n": 38
  },
+ "鲁": {
+  "reading": "lu3",
+  "d": 1.0,
+  "heteronym": false,
+  "n": 156
+ },
  "沁": {
   "reading": "qin4",
   "d": 1.0,
   "heteronym": false,
   "n": 84
  },
+ "贾": {
+  "reading": "jia3",
+  "d": 1.0,
+  "heteronym": true,
+  "n": 309
+ },
  "鹏": {
   "reading": "peng2",
   "d": 1.0,
   "heteronym": false,
   "n": 633
+ },
+ "陶": {
+  "reading": "tao2",
+  "d": 1.0,
+  "heteronym": true,
+  "n": 322
  },
  "健": {
   "reading": "jian4",
@@ -802,14 +1175,8 @@
   "reading": "le4",
   "d": 0.5,
   "heteronym": true,
-  "n": 957,
+  "n": 996,
   "overridden": true
- },
- "许": {
-  "reading": "xu3",
-  "d": 1.0,
-  "heteronym": true,
-  "n": 33
  },
  "旻": {
   "reading": "min2",
@@ -833,7 +1200,7 @@
   "reading": "fang1",
   "d": 1.0,
   "heteronym": true,
-  "n": 189
+  "n": 674
  },
  "启": {
   "reading": "qi3",
@@ -871,6 +1238,12 @@
   "heteronym": true,
   "n": 46
  },
+ "廖": {
+  "reading": "liao4",
+  "d": 1.0,
+  "heteronym": true,
+  "n": 382
+ },
  "岚": {
   "reading": "lan2",
   "d": 1.0,
@@ -883,11 +1256,17 @@
   "heteronym": false,
   "n": 1
  },
+ "巫": {
+  "reading": "wu1",
+  "d": 1.0,
+  "heteronym": false,
+  "n": 33
+ },
  "凡": {
   "reading": "fan2",
   "d": 1.0,
   "heteronym": false,
-  "n": 729
+  "n": 734
  },
  "诗": {
   "reading": "shi1",
@@ -895,23 +1274,11 @@
   "heteronym": false,
   "n": 268
  },
- "安": {
-  "reading": "an1",
-  "d": 1.0,
-  "heteronym": false,
-  "n": 507
- },
  "祎": {
   "reading": "yi1",
   "d": 1.0,
   "heteronym": false,
   "n": 144
- },
- "程": {
-  "reading": "cheng2",
-  "d": 1.0,
-  "heteronym": false,
-  "n": 542
  },
  "灏": {
   "reading": "hao4",
@@ -929,7 +1296,13 @@
   "reading": "yang2",
   "d": 1.0,
   "heteronym": false,
-  "n": 647
+  "n": 648
+ },
+ "艾": {
+  "reading": "ai4",
+  "d": 1.0,
+  "heteronym": true,
+  "n": 91
  },
  "雨": {
   "reading": "yu3",
@@ -941,19 +1314,25 @@
   "reading": "qing1",
   "d": 1.0,
   "heteronym": true,
-  "n": 145
+  "n": 148
+ },
+ "孔": {
+  "reading": "kong3",
+  "d": 1.0,
+  "heteronym": false,
+  "n": 209
  },
  "令": {
   "reading": "ling4",
-  "d": 1.0,
+  "d": 0.9865,
   "heteronym": true,
-  "n": 70
+  "n": 74
  },
- "陶": {
-  "reading": "tao2",
+ "项": {
+  "reading": "xiang4",
   "d": 1.0,
-  "heteronym": true,
-  "n": 60
+  "heteronym": false,
+  "n": 80
  },
  "亦": {
   "reading": "yi4",
@@ -973,17 +1352,35 @@
   "heteronym": true,
   "n": 82
  },
+ "佘": {
+  "reading": "she2",
+  "d": 1.0,
+  "heteronym": false,
+  "n": 32
+ },
  "锴": {
   "reading": "kai3",
   "d": 1.0,
   "heteronym": false,
   "n": 155
  },
+ "窦": {
+  "reading": "dou4",
+  "d": 1.0,
+  "heteronym": false,
+  "n": 50
+ },
  "芃": {
   "reading": "peng2",
   "d": 1.0,
   "heteronym": false,
   "n": 112
+ },
+ "郑": {
+  "reading": "zheng4",
+  "d": 1.0,
+  "heteronym": false,
+  "n": 1212
  },
  "毅": {
   "reading": "yi4",
@@ -995,7 +1392,7 @@
   "reading": "yuan2",
   "d": 1.0,
   "heteronym": false,
-  "n": 128
+  "n": 158
  },
  "争": {
   "reading": "zheng1",
@@ -1007,7 +1404,7 @@
   "reading": "shou3",
   "d": 1.0,
   "heteronym": false,
-  "n": 22
+  "n": 23
  },
  "昕": {
   "reading": "xin1",
@@ -1051,11 +1448,23 @@
   "heteronym": false,
   "n": 512
  },
+ "苏": {
+  "reading": "su1",
+  "d": 1.0,
+  "heteronym": false,
+  "n": 593
+ },
  "蕉": {
   "reading": "jiao1",
   "d": 1.0,
   "heteronym": true,
   "n": 1
+ },
+ "游": {
+  "reading": "you2",
+  "d": 1.0,
+  "heteronym": true,
+  "n": 134
  },
  "榕": {
   "reading": "rong2",
@@ -1069,6 +1478,12 @@
   "heteronym": false,
   "n": 120
  },
+ "贺": {
+  "reading": "he4",
+  "d": 1.0,
+  "heteronym": false,
+  "n": 335
+ },
  "昭": {
   "reading": "zhao1",
   "d": 1.0,
@@ -1081,11 +1496,17 @@
   "heteronym": false,
   "n": 258
  },
+ "毛": {
+  "reading": "mao2",
+  "d": 1.0,
+  "heteronym": true,
+  "n": 302
+ },
  "树": {
   "reading": "shu4",
   "d": 1.0,
   "heteronym": false,
-  "n": 115
+  "n": 116
  },
  "舜": {
   "reading": "shun4",
@@ -1103,19 +1524,19 @@
   "reading": "rui4",
   "d": 1.0,
   "heteronym": false,
-  "n": 1311
+  "n": 1314
+ },
+ "常": {
+  "reading": "chang2",
+  "d": 1.0,
+  "heteronym": false,
+  "n": 201
  },
  "阳": {
   "reading": "yang2",
   "d": 1.0,
   "heteronym": false,
-  "n": 1321
- },
- "杨": {
-  "reading": "yang2",
-  "d": 1.0,
-  "heteronym": false,
-  "n": 247
+  "n": 1523
  },
  "圣": {
   "reading": "sheng4",
@@ -1140,6 +1561,12 @@
   "d": 1.0,
   "heteronym": false,
   "n": 7
+ },
+ "余": {
+  "reading": "yu2",
+  "d": 1.0,
+  "heteronym": true,
+  "n": 601
  },
  "廷": {
   "reading": "ting2",
@@ -1169,13 +1596,13 @@
   "reading": "xing1",
   "d": 1.0,
   "heteronym": false,
-  "n": 502
+  "n": 506
  },
  "延": {
   "reading": "yan2",
   "d": 1.0,
   "heteronym": false,
-  "n": 148
+  "n": 153
  },
  "敏": {
   "reading": "min3",
@@ -1205,7 +1632,13 @@
   "reading": "nan2",
   "d": 1.0,
   "heteronym": true,
-  "n": 144
+  "n": 167
+ },
+ "肖": {
+  "reading": "xiao4",
+  "d": 1.0,
+  "heteronym": true,
+  "n": 646
  },
  "寰": {
   "reading": "huan2",
@@ -1224,6 +1657,12 @@
   "d": 1.0,
   "heteronym": true,
   "n": 381
+ },
+ "卢": {
+  "reading": "lu2",
+  "d": 1.0,
+  "heteronym": false,
+  "n": 435
  },
  "轶": {
   "reading": "yi4",
@@ -1247,19 +1686,26 @@
   "reading": "xuan1",
   "d": 1.0,
   "heteronym": false,
-  "n": 2533
+  "n": 2535
  },
  "海": {
   "reading": "hai3",
   "d": 1.0,
   "heteronym": false,
-  "n": 524
+  "n": 532
  },
- "梁": {
-  "reading": "liang2",
+ "解": {
+  "reading": "xie4",
+  "d": 1.0,
+  "heteronym": true,
+  "n": 79,
+  "overridden": true
+ },
+ "韩": {
+  "reading": "han2",
   "d": 1.0,
   "heteronym": false,
-  "n": 100
+  "n": 683
  },
  "鉴": {
   "reading": "jian4",
@@ -1277,19 +1723,31 @@
   "reading": "ming2",
   "d": 1.0,
   "heteronym": true,
-  "n": 1013
+  "n": 1053
+ },
+ "熊": {
+  "reading": "xiong2",
+  "d": 1.0,
+  "heteronym": false,
+  "n": 344
  },
  "英": {
   "reading": "ying1",
   "d": 1.0,
   "heteronym": true,
-  "n": 153
+  "n": 156
  },
  "晨": {
   "reading": "chen2",
   "d": 1.0,
   "heteronym": false,
   "n": 1315
+ },
+ "罗": {
+  "reading": "luo2",
+  "d": 1.0,
+  "heteronym": true,
+  "n": 932
  },
  "建": {
   "reading": "jian4",
@@ -1313,7 +1771,7 @@
   "reading": "jiang1",
   "d": 1.0,
   "heteronym": false,
-  "n": 179
+  "n": 537
  },
  "翀": {
   "reading": "chong1",
@@ -1321,11 +1779,23 @@
   "heteronym": false,
   "n": 67
  },
+ "华": {
+  "reading": "hua2",
+  "d": 1.0,
+  "heteronym": true,
+  "n": 492
+ },
  "君": {
   "reading": "jun1",
   "d": 1.0,
   "heteronym": false,
   "n": 397
+ },
+ "束": {
+  "reading": "shu4",
+  "d": 1.0,
+  "heteronym": false,
+  "n": 15
  },
  "清": {
   "reading": "qing1",
@@ -1343,7 +1813,7 @@
   "reading": "lan2",
   "d": 1.0,
   "heteronym": false,
-  "n": 28
+  "n": 122
  },
  "璋": {
   "reading": "zhang1",
@@ -1357,47 +1827,67 @@
   "heteronym": false,
   "n": 89
  },
+ "滕": {
+  "reading": "teng2",
+  "d": 1.0,
+  "heteronym": false,
+  "n": 93
+ },
  "依": {
   "reading": "yi1",
   "d": 1.0,
   "heteronym": true,
   "n": 135
  },
+ "祝": {
+  "reading": "zhu4",
+  "d": 1.0,
+  "heteronym": true,
+  "n": 106
+ },
  "靖": {
   "reading": "jing4",
   "d": 1.0,
   "heteronym": false,
-  "n": 443
+  "n": 446
  },
  "斯": {
   "reading": "si1",
   "d": 1.0,
   "heteronym": true,
-  "n": 135
+  "n": 146
  },
  "瀚": {
   "reading": "han4",
   "d": 1.0,
   "heteronym": false,
-  "n": 578
+  "n": 579
  },
  "纪": {
-  "reading": "ji4",
+  "reading": "ji3",
   "d": 1.0,
   "heteronym": true,
-  "n": 61
+  "n": 165,
+  "overridden": true
  },
  "智": {
   "reading": "zhi4",
   "d": 1.0,
   "heteronym": true,
-  "n": 772
+  "n": 778
  },
  "磊": {
   "reading": "lei3",
   "d": 1.0,
   "heteronym": false,
   "n": 145
+ },
+ "葛": {
+  "reading": "ge3",
+  "d": 1.0,
+  "heteronym": true,
+  "n": 208,
+  "overridden": true
  },
  "煜": {
   "reading": "yu4",
@@ -1411,6 +1901,12 @@
   "heteronym": false,
   "n": 163
  },
+ "戴": {
+  "reading": "dai4",
+  "d": 1.0,
+  "heteronym": false,
+  "n": 344
+ },
  "洵": {
   "reading": "xun2",
   "d": 1.0,
@@ -1423,6 +1919,12 @@
   "heteronym": true,
   "n": 4
  },
+ "占": {
+  "reading": "zhan4",
+  "d": 1.0,
+  "heteronym": true,
+  "n": 35
+ },
  "玮": {
   "reading": "wei3",
   "d": 1.0,
@@ -1434,6 +1936,12 @@
   "d": 1.0,
   "heteronym": true,
   "n": 117
+ },
+ "龚": {
+  "reading": "gong1",
+  "d": 1.0,
+  "heteronym": false,
+  "n": 230
  },
  "巍": {
   "reading": "wei1",
@@ -1451,13 +1959,13 @@
   "reading": "kuang4",
   "d": 1.0,
   "heteronym": false,
-  "n": 14
+  "n": 22
  },
  "铁": {
   "reading": "tie3",
   "d": 1.0,
   "heteronym": false,
-  "n": 25
+  "n": 26
  },
  "峥": {
   "reading": "zheng1",
@@ -1481,13 +1989,19 @@
   "reading": "yuan2",
   "d": 1.0,
   "heteronym": false,
-  "n": 20
+  "n": 593
+ },
+ "岳": {
+  "reading": "yue4",
+  "d": 1.0,
+  "heteronym": false,
+  "n": 362
  },
  "玉": {
   "reading": "yu4",
   "d": 1.0,
   "heteronym": false,
-  "n": 253
+  "n": 260
  },
  "治": {
   "reading": "zhi4",
@@ -1519,11 +2033,23 @@
   "heteronym": false,
   "n": 213
  },
+ "顾": {
+  "reading": "gu4",
+  "d": 1.0,
+  "heteronym": false,
+  "n": 328
+ },
  "洲": {
   "reading": "zhou1",
   "d": 1.0,
   "heteronym": false,
   "n": 213
+ },
+ "沈": {
+  "reading": "shen3",
+  "d": 1.0,
+  "heteronym": true,
+  "n": 631
  },
  "添": {
   "reading": "tian1",
@@ -1541,7 +2067,7 @@
   "reading": "yong3",
   "d": 1.0,
   "heteronym": false,
-  "n": 86
+  "n": 90
  },
  "堃": {
   "reading": "kun1",
@@ -1559,25 +2085,37 @@
   "reading": "qin1",
   "d": 1.0,
   "heteronym": false,
-  "n": 256
+  "n": 259
  },
  "石": {
   "reading": "shi2",
   "d": 1.0,
   "heteronym": true,
-  "n": 77
+  "n": 400
  },
  "隋": {
   "reading": "sui2",
   "d": 1.0,
   "heteronym": true,
-  "n": 1
+  "n": 37
+ },
+ "喻": {
+  "reading": "yu4",
+  "d": 1.0,
+  "heteronym": true,
+  "n": 114
  },
  "展": {
   "reading": "zhan3",
   "d": 1.0,
   "heteronym": false,
-  "n": 214
+  "n": 219
+ },
+ "厉": {
+  "reading": "li4",
+  "d": 1.0,
+  "heteronym": false,
+  "n": 29
  },
  "昊": {
   "reading": "hao4",
@@ -1595,7 +2133,7 @@
   "reading": "dao4",
   "d": 1.0,
   "heteronym": true,
-  "n": 78
+  "n": 80
  },
  "男": {
   "reading": "nan2",
@@ -1615,11 +2153,23 @@
   "heteronym": false,
   "n": 126
  },
+ "关": {
+  "reading": "guan1",
+  "d": 1.0,
+  "heteronym": false,
+  "n": 104
+ },
+ "秦": {
+  "reading": "qin2",
+  "d": 1.0,
+  "heteronym": false,
+  "n": 351
+ },
  "政": {
   "reading": "zheng4",
   "d": 1.0,
   "heteronym": true,
-  "n": 403
+  "n": 404
  },
  "均": {
   "reading": "jun1",
@@ -1627,11 +2177,23 @@
   "heteronym": true,
   "n": 95
  },
+ "夷": {
+  "reading": "yi2",
+  "d": 1.0,
+  "heteronym": false,
+  "n": 13
+ },
  "寒": {
   "reading": "han2",
   "d": 1.0,
   "heteronym": false,
-  "n": 126
+  "n": 127
+ },
+ "欧": {
+  "reading": "ou1",
+  "d": 1.0,
+  "heteronym": false,
+  "n": 256
  },
  "典": {
   "reading": "dian3",
@@ -1645,11 +2207,17 @@
   "heteronym": false,
   "n": 85
  },
+ "段": {
+  "reading": "duan4",
+  "d": 1.0,
+  "heteronym": false,
+  "n": 253
+ },
  "岩": {
   "reading": "yan2",
   "d": 1.0,
   "heteronym": false,
-  "n": 177
+  "n": 179
  },
  "百": {
   "reading": "bai3",
@@ -1661,13 +2229,19 @@
   "reading": "xian2",
   "d": 1.0,
   "heteronym": false,
-  "n": 283
+  "n": 285
  },
  "彬": {
   "reading": "bin1",
   "d": 1.0,
   "heteronym": true,
   "n": 324
+ },
+ "柳": {
+  "reading": "liu3",
+  "d": 1.0,
+  "heteronym": false,
+  "n": 141
  },
  "嘉": {
   "reading": "jia1",
@@ -1679,7 +2253,7 @@
   "reading": "xin4",
   "d": 1.0,
   "heteronym": true,
-  "n": 135
+  "n": 143
  },
  "攸": {
   "reading": "you1",
@@ -1697,19 +2271,25 @@
   "reading": "wei4",
   "d": 1.0,
   "heteronym": true,
-  "n": 78
+  "n": 82
  },
  "畅": {
   "reading": "chang4",
   "d": 1.0,
   "heteronym": false,
-  "n": 256
+  "n": 262
+ },
+ "万": {
+  "reading": "wan4",
+  "d": 1.0,
+  "heteronym": true,
+  "n": 321
  },
  "山": {
   "reading": "shan1",
   "d": 1.0,
   "heteronym": false,
-  "n": 115
+  "n": 124
  },
  "川": {
   "reading": "chuan1",
@@ -1717,17 +2297,42 @@
   "heteronym": false,
   "n": 288
  },
- "华": {
-  "reading": "hua2",
+ "曾": {
+  "reading": "zeng1",
   "d": 1.0,
   "heteronym": true,
-  "n": 413
+  "n": 687,
+  "overridden": true
+ },
+ "裘": {
+  "reading": "qiu2",
+  "d": 1.0,
+  "heteronym": false,
+  "n": 30
+ },
+ "卓": {
+  "reading": "zhuo2",
+  "d": 1.0,
+  "heteronym": true,
+  "n": 683
  },
  "若": {
   "reading": "ruo4",
-  "d": 0.9951,
+  "d": 0.9903,
   "heteronym": true,
   "n": 411
+ },
+ "杜": {
+  "reading": "du4",
+  "d": 1.0,
+  "heteronym": true,
+  "n": 501
+ },
+ "鄢": {
+  "reading": "yan1",
+  "d": 1.0,
+  "heteronym": false,
+  "n": 26
  },
  "声": {
   "reading": "sheng1",
@@ -1763,7 +2368,7 @@
   "reading": "shuai4",
   "d": 1.0,
   "heteronym": false,
-  "n": 146
+  "n": 165
  },
  "希": {
   "reading": "xi1",
@@ -1777,29 +2382,36 @@
   "heteronym": true,
   "n": 423
  },
- "繁": {
-  "reading": "fan2",
-  "d": 1.0,
-  "heteronym": true,
-  "n": 45
- },
- "岳": {
-  "reading": "yue4",
+ "孟": {
+  "reading": "meng4",
   "d": 1.0,
   "heteronym": false,
-  "n": 228
+  "n": 439
+ },
+ "繁": {
+  "reading": "po2",
+  "d": 1.0,
+  "heteronym": true,
+  "n": 45,
+  "overridden": true
+ },
+ "薛": {
+  "reading": "xue1",
+  "d": 1.0,
+  "heteronym": false,
+  "n": 300
  },
  "益": {
   "reading": "yi4",
   "d": 1.0,
   "heteronym": false,
-  "n": 200
+  "n": 201
  },
- "钟": {
-  "reading": "zhong1",
+ "章": {
+  "reading": "zhang1",
   "d": 1.0,
-  "heteronym": false,
-  "n": 59
+  "heteronym": true,
+  "n": 320
  },
  "迭": {
   "reading": "die2",
@@ -1811,7 +2423,7 @@
   "reading": "qiao2",
   "d": 1.0,
   "heteronym": false,
-  "n": 124
+  "n": 255
  },
  "邦": {
   "reading": "bang1",
@@ -1829,7 +2441,7 @@
   "reading": "xue2",
   "d": 1.0,
   "heteronym": false,
-  "n": 158
+  "n": 160
  },
  "灿": {
   "reading": "can4",
@@ -1837,11 +2449,17 @@
   "heteronym": false,
   "n": 164
  },
+ "田": {
+  "reading": "tian2",
+  "d": 1.0,
+  "heteronym": false,
+  "n": 510
+ },
  "业": {
   "reading": "ye4",
   "d": 1.0,
   "heteronym": false,
-  "n": 121
+  "n": 123
  },
  "基": {
   "reading": "ji1",
@@ -1862,23 +2480,23 @@
   "heteronym": false,
   "n": 95
  },
- "黄": {
-  "reading": "huang2",
-  "d": 1.0,
-  "heteronym": false,
-  "n": 26
- },
  "炫": {
   "reading": "xuan4",
   "d": 1.0,
   "heteronym": false,
   "n": 161
  },
+ "古": {
+  "reading": "gu3",
+  "d": 1.0,
+  "heteronym": true,
+  "n": 51
+ },
  "裔": {
   "reading": "yi4",
   "d": 1.0,
   "heteronym": false,
-  "n": 13
+  "n": 14
  },
  "钧": {
   "reading": "jun1",
@@ -1903,12 +2521,6 @@
   "d": 1.0,
   "heteronym": false,
   "n": 5
- },
- "金": {
-  "reading": "jin1",
-  "d": 1.0,
-  "heteronym": true,
-  "n": 325
  },
  "棋": {
   "reading": "qi2",
@@ -1950,7 +2562,13 @@
   "reading": "hong2",
   "d": 1.0,
   "heteronym": false,
-  "n": 158
+  "n": 451
+ },
+ "曹": {
+  "reading": "cao2",
+  "d": 1.0,
+  "heteronym": false,
+  "n": 692
  },
  "铎": {
   "reading": "duo2",
@@ -1976,6 +2594,12 @@
   "heteronym": false,
   "n": 4
  },
+ "伍": {
+  "reading": "wu3",
+  "d": 1.0,
+  "heteronym": false,
+  "n": 176
+ },
  "鑫": {
   "reading": "xin1",
   "d": 1.0,
@@ -1994,11 +2618,17 @@
   "heteronym": false,
   "n": 157
  },
+ "符": {
+  "reading": "fu2",
+  "d": 1.0,
+  "heteronym": false,
+  "n": 70
+ },
  "汉": {
   "reading": "han4",
   "d": 1.0,
   "heteronym": false,
-  "n": 124
+  "n": 126
  },
  "显": {
   "reading": "xian3",
@@ -2024,6 +2654,12 @@
   "heteronym": false,
   "n": 1753
  },
+ "盛": {
+  "reading": "sheng4",
+  "d": 1.0,
+  "heteronym": true,
+  "n": 291
+ },
  "曦": {
   "reading": "xi1",
   "d": 1.0,
@@ -2034,7 +2670,7 @@
   "reading": "shi1",
   "d": 1.0,
   "heteronym": false,
-  "n": 31
+  "n": 57
  },
  "与": {
   "reading": "yu3",
@@ -2048,6 +2684,12 @@
   "heteronym": true,
   "n": 299
  },
+ "汤": {
+  "reading": "tang1",
+  "d": 1.0,
+  "heteronym": true,
+  "n": 260
+ },
  "栋": {
   "reading": "dong4",
   "d": 1.0,
@@ -2060,11 +2702,17 @@
   "heteronym": false,
   "n": 28
  },
+ "康": {
+  "reading": "kang1",
+  "d": 1.0,
+  "heteronym": true,
+  "n": 557
+ },
  "望": {
   "reading": "wang4",
   "d": 1.0,
   "heteronym": false,
-  "n": 32
+  "n": 34
  },
  "震": {
   "reading": "zhen4",
@@ -2094,7 +2742,7 @@
   "reading": "yun2",
   "d": 1.0,
   "heteronym": false,
-  "n": 626
+  "n": 639
  },
  "乃": {
   "reading": "nai3",
@@ -2106,7 +2754,7 @@
   "reading": "chang1",
   "d": 1.0,
   "heteronym": true,
-  "n": 145
+  "n": 154
  },
  "灵": {
   "reading": "ling2",
@@ -2118,13 +2766,19 @@
   "reading": "yi1",
   "d": 1.0,
   "heteronym": false,
-  "n": 128
+  "n": 136
  },
  "日": {
   "reading": "ri4",
   "d": 1.0,
   "heteronym": false,
   "n": 27
+ },
+ "史": {
+  "reading": "shi3",
+  "d": 1.0,
+  "heteronym": false,
+  "n": 251
  },
  "琛": {
   "reading": "chen1",
@@ -2148,13 +2802,7 @@
   "reading": "bo2",
   "d": 1.0,
   "heteronym": true,
-  "n": 128
- },
- "盛": {
-  "reading": "sheng4",
-  "d": 1.0,
-  "heteronym": true,
-  "n": 181
+  "n": 129
  },
  "稷": {
   "reading": "ji4",
@@ -2166,13 +2814,13 @@
   "reading": "lei2",
   "d": 1.0,
   "heteronym": true,
-  "n": 63
+  "n": 299
  },
  "昂": {
   "reading": "ang2",
   "d": 1.0,
   "heteronym": true,
-  "n": 135
+  "n": 139
  },
  "步": {
   "reading": "bu4",
@@ -2184,25 +2832,31 @@
   "reading": "qian1",
   "d": 1.0,
   "heteronym": false,
-  "n": 108
+  "n": 109
+ },
+ "尹": {
+  "reading": "yin3",
+  "d": 1.0,
+  "heteronym": true,
+  "n": 342
  },
  "权": {
   "reading": "quan2",
   "d": 1.0,
   "heteronym": false,
-  "n": 118
+  "n": 134
  },
  "秋": {
   "reading": "qiu1",
   "d": 1.0,
   "heteronym": false,
-  "n": 195
+  "n": 197
  },
  "胜": {
   "reading": "sheng4",
   "d": 1.0,
   "heteronym": true,
-  "n": 86
+  "n": 87
  },
  "麒": {
   "reading": "qi2",
@@ -2215,6 +2869,13 @@
   "d": 1.0,
   "heteronym": false,
   "n": 123
+ },
+ "单": {
+  "reading": "shan4",
+  "d": 1.0,
+  "heteronym": true,
+  "n": 108,
+  "overridden": true
  },
  "小": {
   "reading": "xiao3",
@@ -2234,12 +2895,6 @@
   "d": 1.0,
   "heteronym": false,
   "n": 430
- },
- "康": {
-  "reading": "kang1",
-  "d": 1.0,
-  "heteronym": true,
-  "n": 402
  },
  "心": {
   "reading": "xin1",
@@ -2263,13 +2918,19 @@
   "reading": "de2",
   "d": 1.0,
   "heteronym": false,
-  "n": 327
+  "n": 330
  },
  "铮": {
   "reading": "zheng1",
   "d": 1.0,
   "heteronym": true,
   "n": 118
+ },
+ "施": {
+  "reading": "shi1",
+  "d": 1.0,
+  "heteronym": true,
+  "n": 289
  },
  "求": {
   "reading": "qiu2",
@@ -2281,13 +2942,13 @@
   "reading": "wei4",
   "d": 1.0,
   "heteronym": false,
-  "n": 33
+  "n": 35
  },
  "成": {
   "reading": "cheng2",
   "d": 1.0,
   "heteronym": false,
-  "n": 885
+  "n": 985
  },
  "娴": {
   "reading": "xian2",
@@ -2305,37 +2966,56 @@
   "reading": "ren2",
   "d": 1.0,
   "heteronym": false,
-  "n": 59
+  "n": 62
+ },
+ "邱": {
+  "reading": "qiu1",
+  "d": 1.0,
+  "heteronym": false,
+  "n": 386
+ },
+ "阴": {
+  "reading": "yin1",
+  "d": 1.0,
+  "heteronym": false,
+  "n": 10
  },
  "燕": {
-  "reading": "yan4",
+  "reading": "yan1",
   "d": 1.0,
   "heteronym": true,
-  "n": 27
+  "n": 46,
+  "overridden": true
  },
  "庆": {
   "reading": "qing4",
   "d": 1.0,
   "heteronym": false,
-  "n": 205
+  "n": 210
  },
  "光": {
   "reading": "guang1",
   "d": 1.0,
   "heteronym": true,
-  "n": 157
+  "n": 159
  },
  "银": {
   "reading": "yin2",
   "d": 1.0,
   "heteronym": false,
-  "n": 21
+  "n": 26
  },
  "夏": {
   "reading": "xia4",
   "d": 1.0,
   "heteronym": true,
-  "n": 88
+  "n": 499
+ },
+ "于": {
+  "reading": "yu2",
+  "d": 1.0,
+  "heteronym": true,
+  "n": 512
  },
  "溟": {
   "reading": "ming2",
@@ -2361,12 +3041,6 @@
   "heteronym": false,
   "n": 294
  },
- "周": {
-  "reading": "zhou1",
-  "d": 1.0,
-  "heteronym": false,
-  "n": 120
- },
  "鼎": {
   "reading": "ding3",
   "d": 1.0,
@@ -2378,6 +3052,18 @@
   "d": 1.0,
   "heteronym": false,
   "n": 6
+ },
+ "姚": {
+  "reading": "yao2",
+  "d": 1.0,
+  "heteronym": true,
+  "n": 487
+ },
+ "丁": {
+  "reading": "ding1",
+  "d": 1.0,
+  "heteronym": true,
+  "n": 630
  },
  "戍": {
   "reading": "shu4",
@@ -2397,6 +3083,12 @@
   "heteronym": false,
   "n": 525
  },
+ "牟": {
+  "reading": "mou2",
+  "d": 1.0,
+  "heteronym": true,
+  "n": 54
+ },
  "玥": {
   "reading": "yue4",
   "d": 1.0,
@@ -2413,13 +3105,13 @@
   "reading": "yan2",
   "d": 1.0,
   "heteronym": true,
-  "n": 342
+  "n": 343
  },
  "京": {
   "reading": "jing1",
   "d": 1.0,
   "heteronym": false,
-  "n": 67
+  "n": 68
  },
  "筱": {
   "reading": "xiao3",
@@ -2433,17 +3125,17 @@
   "heteronym": true,
   "n": 31
  },
+ "俞": {
+  "reading": "yu2",
+  "d": 1.0,
+  "heteronym": true,
+  "n": 260
+ },
  "则": {
   "reading": "ze2",
   "d": 1.0,
   "heteronym": false,
   "n": 95
- },
- "丁": {
-  "reading": "ding1",
-  "d": 1.0,
-  "heteronym": true,
-  "n": 99
  },
  "焕": {
   "reading": "huan4",
@@ -2473,7 +3165,7 @@
   "reading": "heng2",
   "d": 1.0,
   "heteronym": false,
-  "n": 192
+  "n": 196
  },
  "飙": {
   "reading": "biao1",
@@ -2509,7 +3201,7 @@
   "reading": "yao2",
   "d": 1.0,
   "heteronym": false,
-  "n": 398
+  "n": 402
  },
  "更": {
   "reading": "geng1",
@@ -2522,7 +3214,7 @@
   "reading": "sheng1",
   "d": 1.0,
   "heteronym": false,
-  "n": 72
+  "n": 74
  },
  "孝": {
   "reading": "xiao4",
@@ -2534,13 +3226,19 @@
   "reading": "gan4",
   "d": 1.0,
   "heteronym": true,
-  "n": 3
+  "n": 14
+ },
+ "毕": {
+  "reading": "bi4",
+  "d": 1.0,
+  "heteronym": false,
+  "n": 96
  },
  "克": {
   "reading": "ke4",
   "d": 1.0,
   "heteronym": false,
-  "n": 74
+  "n": 76
  },
  "羽": {
   "reading": "yu3",
@@ -2552,7 +3250,13 @@
   "reading": "feng1",
   "d": 1.0,
   "heteronym": false,
-  "n": 194
+  "n": 209
+ },
+ "黎": {
+  "reading": "li2",
+  "d": 1.0,
+  "heteronym": false,
+  "n": 208
  },
  "泰": {
   "reading": "tai4",
@@ -2582,13 +3286,13 @@
   "reading": "wen2",
   "d": 1.0,
   "heteronym": false,
-  "n": 151
+  "n": 176
  },
  "冉": {
   "reading": "ran3",
   "d": 1.0,
   "heteronym": true,
-  "n": 120
+  "n": 160
  },
  "至": {
   "reading": "zhi4",
@@ -2626,29 +3330,29 @@
   "heteronym": true,
   "n": 1
  },
+ "温": {
+  "reading": "wen1",
+  "d": 1.0,
+  "heteronym": true,
+  "n": 168
+ },
  "和": {
   "reading": "he2",
   "d": 1.0,
   "heteronym": true,
-  "n": 195
+  "n": 211
  },
  "力": {
   "reading": "li4",
   "d": 1.0,
   "heteronym": false,
-  "n": 246
+  "n": 248
  },
  "垒": {
   "reading": "lei3",
   "d": 1.0,
   "heteronym": false,
   "n": 11
- },
- "严": {
-  "reading": "yan2",
-  "d": 1.0,
-  "heteronym": false,
-  "n": 58
  },
  "培": {
   "reading": "pei2",
@@ -2682,15 +3386,9 @@
  },
  "同": {
   "reading": "tong2",
-  "d": 1.0,
+  "d": 0.9845,
   "heteronym": true,
   "n": 194
- },
- "施": {
-  "reading": "shi1",
-  "d": 1.0,
-  "heteronym": true,
-  "n": 22
  },
  "霖": {
   "reading": "lin2",
@@ -2722,17 +3420,29 @@
   "heteronym": true,
   "n": 31
  },
+ "包": {
+  "reading": "bao1",
+  "d": 1.0,
+  "heteronym": true,
+  "n": 94
+ },
  "甫": {
   "reading": "fu3",
   "d": 1.0,
   "heteronym": true,
-  "n": 35
+  "n": 41
+ },
+ "邵": {
+  "reading": "shao4",
+  "d": 1.0,
+  "heteronym": false,
+  "n": 274
  },
  "匡": {
   "reading": "kuang1",
   "d": 1.0,
   "heteronym": true,
-  "n": 12
+  "n": 50
  },
  "济": {
   "reading": "ji4",
@@ -2758,11 +3468,17 @@
   "heteronym": false,
   "n": 47
  },
+ "司": {
+  "reading": "si1",
+  "d": 1.0,
+  "heteronym": true,
+  "n": 89
+ },
  "念": {
   "reading": "nian4",
   "d": 1.0,
   "heteronym": false,
-  "n": 39
+  "n": 42
  },
  "煦": {
   "reading": "xu4",
@@ -2782,11 +3498,29 @@
   "heteronym": false,
   "n": 31
  },
+ "辜": {
+  "reading": "gu1",
+  "d": 1.0,
+  "heteronym": false,
+  "n": 10
+ },
  "宏": {
   "reading": "hong2",
   "d": 1.0,
   "heteronym": false,
   "n": 378
+ },
+ "牛": {
+  "reading": "niu2",
+  "d": 1.0,
+  "heteronym": false,
+  "n": 150
+ },
+ "胥": {
+  "reading": "xu1",
+  "d": 1.0,
+  "heteronym": true,
+  "n": 37
  },
  "世": {
   "reading": "shi4",
@@ -2798,7 +3532,19 @@
   "reading": "cheng2",
   "d": 1.0,
   "heteronym": true,
-  "n": 570
+  "n": 580
+ },
+ "姜": {
+  "reading": "jiang1",
+  "d": 1.0,
+  "heteronym": false,
+  "n": 491
+ },
+ "崔": {
+  "reading": "cui1",
+  "d": 1.0,
+  "heteronym": false,
+  "n": 392
  },
  "州": {
   "reading": "zhou1",
@@ -2810,7 +3556,7 @@
   "reading": "ping2",
   "d": 1.0,
   "heteronym": true,
-  "n": 239
+  "n": 253
  },
  "魁": {
   "reading": "kui2",
@@ -2822,7 +3568,7 @@
   "reading": "ji2",
   "d": 1.0,
   "heteronym": false,
-  "n": 108
+  "n": 147
  },
  "茗": {
   "reading": "ming2",
@@ -2838,15 +3584,15 @@
  },
  "兴": {
   "reading": "xing1",
-  "d": 0.9954,
+  "d": 0.9955,
   "heteronym": true,
-  "n": 219
+  "n": 221
  },
  "端": {
   "reading": "duan1",
   "d": 1.0,
   "heteronym": false,
-  "n": 30
+  "n": 32
  },
  "臻": {
   "reading": "zhen1",
@@ -2854,29 +3600,60 @@
   "heteronym": false,
   "n": 199
  },
+ "门": {
+  "reading": "men2",
+  "d": 1.0,
+  "heteronym": false,
+  "n": 13
+ },
  "馨": {
   "reading": "xin1",
   "d": 1.0,
   "heteronym": false,
   "n": 206
  },
+ "茅": {
+  "reading": "mao2",
+  "d": 1.0,
+  "heteronym": false,
+  "n": 18
+ },
  "源": {
   "reading": "yuan2",
   "d": 1.0,
   "heteronym": false,
-  "n": 849
+  "n": 850
+ },
+ "冼": {
+  "reading": "xian3",
+  "d": 1.0,
+  "heteronym": true,
+  "n": 22,
+  "overridden": true
  },
  "钊": {
   "reading": "zhao1",
   "d": 1.0,
   "heteronym": false,
-  "n": 180
+  "n": 181
+ },
+ "翁": {
+  "reading": "weng1",
+  "d": 1.0,
+  "heteronym": true,
+  "n": 130
  },
  "戌": {
   "reading": "xu1",
   "d": 1.0,
   "heteronym": true,
   "n": 2
+ },
+ "韦": {
+  "reading": "wei2",
+  "d": 1.0,
+  "heteronym": false,
+  "n": 241
  },
  "勃": {
   "reading": "bo2",
@@ -2888,7 +3665,7 @@
   "reading": "long2",
   "d": 1.0,
   "heteronym": true,
-  "n": 96
+  "n": 106
  },
  "弼": {
   "reading": "bi4",
@@ -2908,11 +3685,29 @@
   "heteronym": true,
   "n": 41
  },
+ "由": {
+  "reading": "you2",
+  "d": 1.0,
+  "heteronym": true,
+  "n": 12
+ },
+ "付": {
+  "reading": "fu4",
+  "d": 1.0,
+  "heteronym": false,
+  "n": 274
+ },
+ "靳": {
+  "reading": "jin4",
+  "d": 1.0,
+  "heteronym": false,
+  "n": 83
+ },
  "奥": {
   "reading": "ao4",
   "d": 1.0,
   "heteronym": true,
-  "n": 163
+  "n": 165
  },
  "裕": {
   "reading": "yu4",
@@ -2956,6 +3751,12 @@
   "heteronym": false,
   "n": 56
  },
+ "岑": {
+  "reading": "cen2",
+  "d": 1.0,
+  "heteronym": false,
+  "n": 95
+ },
  "虚": {
   "reading": "xu1",
   "d": 1.0,
@@ -2972,25 +3773,19 @@
   "reading": "xuan2",
   "d": 1.0,
   "heteronym": true,
-  "n": 60
+  "n": 65
  },
  "予": {
   "reading": "yu3",
   "d": 1.0,
   "heteronym": true,
-  "n": 360
+  "n": 362
  },
  "烨": {
   "reading": "ye4",
   "d": 1.0,
   "heteronym": false,
   "n": 531
- },
- "易": {
-  "reading": "yi4",
-  "d": 1.0,
-  "heteronym": false,
-  "n": 283
  },
  "焰": {
   "reading": "yan4",
@@ -3008,13 +3803,13 @@
   "reading": "kuo4",
   "d": 1.0,
   "heteronym": false,
-  "n": 26
+  "n": 27
  },
  "才": {
   "reading": "cai2",
   "d": 1.0,
   "heteronym": true,
-  "n": 46
+  "n": 53
  },
  "羿": {
   "reading": "yi4",
@@ -3076,6 +3871,12 @@
   "heteronym": false,
   "n": 3
  },
+ "唐": {
+  "reading": "tang2",
+  "d": 1.0,
+  "heteronym": false,
+  "n": 778
+ },
  "昉": {
   "reading": "fang3",
   "d": 1.0,
@@ -3087,6 +3888,12 @@
   "d": 1.0,
   "heteronym": false,
   "n": 13
+ },
+ "柯": {
+  "reading": "ke1",
+  "d": 1.0,
+  "heteronym": false,
+  "n": 281
  },
  "嵩": {
   "reading": "song1",
@@ -3112,6 +3919,12 @@
   "heteronym": false,
   "n": 758
  },
+ "蒲": {
+  "reading": "pu2",
+  "d": 1.0,
+  "heteronym": true,
+  "n": 63
+ },
  "得": {
   "reading": "de2",
   "d": 0.9412,
@@ -3128,7 +3941,7 @@
   "reading": "yuan2",
   "d": 1.0,
   "heteronym": false,
-  "n": 7
+  "n": 9
  },
  "枭": {
   "reading": "xiao1",
@@ -3148,17 +3961,23 @@
   "heteronym": false,
   "n": 1562
  },
- "万": {
-  "reading": "wan4",
+ "郁": {
+  "reading": "yu4",
   "d": 1.0,
-  "heteronym": true,
-  "n": 67
+  "heteronym": false,
+  "n": 56
  },
  "檀": {
   "reading": "tan2",
   "d": 1.0,
   "heteronym": true,
-  "n": 7
+  "n": 20
+ },
+ "栗": {
+  "reading": "li4",
+  "d": 1.0,
+  "heteronym": true,
+  "n": 26
  },
  "懿": {
   "reading": "yi4",
@@ -3190,6 +4009,13 @@
   "heteronym": false,
   "n": 132
  },
+ "仇": {
+  "reading": "qiu2",
+  "d": 1.0,
+  "heteronym": true,
+  "n": 44,
+  "overridden": true
+ },
  "观": {
   "reading": "guan1",
   "d": 0.9375,
@@ -3200,13 +4026,19 @@
   "reading": "shi2",
   "d": 1.0,
   "heteronym": false,
-  "n": 73
+  "n": 125
  },
  "北": {
   "reading": "bei3",
   "d": 1.0,
   "heteronym": true,
   "n": 43
+ },
+ "詹": {
+  "reading": "zhan1",
+  "d": 1.0,
+  "heteronym": true,
+  "n": 133
  },
  "勤": {
   "reading": "qin2",
@@ -3225,6 +4057,12 @@
   "d": 1.0,
   "heteronym": false,
   "n": 71
+ },
+ "梅": {
+  "reading": "mei2",
+  "d": 1.0,
+  "heteronym": false,
+  "n": 101
  },
  "珂": {
   "reading": "ke1",
@@ -3262,17 +4100,29 @@
   "heteronym": false,
   "n": 4
  },
+ "季": {
+  "reading": "ji4",
+  "d": 1.0,
+  "heteronym": false,
+  "n": 137
+ },
  "胤": {
   "reading": "yin4",
   "d": 1.0,
   "heteronym": false,
   "n": 143
  },
+ "寇": {
+  "reading": "kou4",
+  "d": 1.0,
+  "heteronym": false,
+  "n": 21
+ },
  "义": {
   "reading": "yi4",
   "d": 1.0,
   "heteronym": false,
-  "n": 173
+  "n": 174
  },
  "杉": {
   "reading": "shan1",
@@ -3284,7 +4134,7 @@
   "reading": "mu4",
   "d": 1.0,
   "heteronym": false,
-  "n": 154
+  "n": 158
  },
  "聿": {
   "reading": "yu4",
@@ -3292,11 +4142,17 @@
   "heteronym": false,
   "n": 57
  },
+ "祖": {
+  "reading": "zu3",
+  "d": 1.0,
+  "heteronym": true,
+  "n": 133
+ },
  "赫": {
   "reading": "he4",
   "d": 1.0,
   "heteronym": true,
-  "n": 348
+  "n": 360
  },
  "忠": {
   "reading": "zhong1",
@@ -3338,13 +4194,13 @@
   "reading": "fu4",
   "d": 1.0,
   "heteronym": false,
-  "n": 54
+  "n": 62
  },
  "庸": {
   "reading": "yong1",
   "d": 1.0,
   "heteronym": true,
-  "n": 5
+  "n": 7
  },
  "名": {
   "reading": "ming2",
@@ -3352,17 +4208,11 @@
   "heteronym": true,
   "n": 120
  },
- "秦": {
-  "reading": "qin2",
+ "仝": {
+  "reading": "tong2",
   "d": 1.0,
   "heteronym": false,
-  "n": 40
- },
- "卓": {
-  "reading": "zhuo2",
-  "d": 1.0,
-  "heteronym": true,
-  "n": 628
+  "n": 10
  },
  "适": {
   "reading": "shi4",
@@ -3376,11 +4226,11 @@
   "heteronym": true,
   "n": 20
  },
- "肖": {
-  "reading": "xiao4",
+ "尤": {
+  "reading": "you2",
   "d": 1.0,
-  "heteronym": true,
-  "n": 36
+  "heteronym": false,
+  "n": 92
  },
  "绩": {
   "reading": "ji4",
@@ -3398,19 +4248,19 @@
   "reading": "rong2",
   "d": 1.0,
   "heteronym": false,
-  "n": 46
+  "n": 47
  },
  "傲": {
   "reading": "ao4",
   "d": 1.0,
   "heteronym": true,
-  "n": 100
+  "n": 103
  },
  "修": {
   "reading": "xiu1",
   "d": 1.0,
   "heteronym": false,
-  "n": 157
+  "n": 172
  },
  "炜": {
   "reading": "wei3",
@@ -3435,12 +4285,6 @@
   "d": 1.0,
   "heteronym": false,
   "n": 38
- },
- "姜": {
-  "reading": "jiang1",
-  "d": 1.0,
-  "heteronym": false,
-  "n": 17
  },
  "慧": {
   "reading": "hui4",
@@ -3472,6 +4316,12 @@
   "heteronym": false,
   "n": 77
  },
+ "封": {
+  "reading": "feng1",
+  "d": 1.0,
+  "heteronym": true,
+  "n": 32
+ },
  "真": {
   "reading": "zhen1",
   "d": 1.0,
@@ -3484,11 +4334,17 @@
   "heteronym": true,
   "n": 152
  },
+ "焦": {
+  "reading": "jiao1",
+  "d": 1.0,
+  "heteronym": true,
+  "n": 88
+ },
  "经": {
   "reading": "jing1",
   "d": 1.0,
   "heteronym": true,
-  "n": 21
+  "n": 24
  },
  "歌": {
   "reading": "ge1",
@@ -3506,7 +4362,7 @@
   "reading": "xuan1",
   "d": 1.0,
   "heteronym": false,
-  "n": 155
+  "n": 181
  },
  "绎": {
   "reading": "yi4",
@@ -3519,6 +4375,12 @@
   "d": 1.0,
   "heteronym": true,
   "n": 97
+ },
+ "骆": {
+  "reading": "luo4",
+  "d": 1.0,
+  "heteronym": false,
+  "n": 100
  },
  "滨": {
   "reading": "bin1",
@@ -3554,19 +4416,13 @@
   "reading": "hui4",
   "d": 1.0,
   "heteronym": false,
-  "n": 65
+  "n": 88
  },
  "桦": {
   "reading": "hua4",
   "d": 1.0,
   "heteronym": false,
   "n": 46
- },
- "蒲": {
-  "reading": "pu2",
-  "d": 1.0,
-  "heteronym": true,
-  "n": 5
  },
  "如": {
   "reading": "ru2",
@@ -3578,7 +4434,7 @@
   "reading": "zong1",
   "d": 1.0,
   "heteronym": false,
-  "n": 218
+  "n": 266
  },
  "屹": {
   "reading": "yi4",
@@ -3602,7 +4458,7 @@
   "reading": "zhi2",
   "d": 1.0,
   "heteronym": false,
-  "n": 35
+  "n": 39
  },
  "勐": {
   "reading": "meng3",
@@ -3620,31 +4476,37 @@
   "reading": "bei4",
   "d": 1.0,
   "heteronym": false,
-  "n": 59
- },
- "白": {
-  "reading": "bai2",
-  "d": 1.0,
-  "heteronym": true,
-  "n": 38
+  "n": 64
  },
  "敬": {
   "reading": "jing4",
   "d": 1.0,
   "heteronym": false,
-  "n": 190
+  "n": 204
+ },
+ "娄": {
+  "reading": "lou2",
+  "d": 1.0,
+  "heteronym": false,
+  "n": 41
  },
  "晋": {
   "reading": "jin4",
   "d": 1.0,
   "heteronym": false,
-  "n": 218
+  "n": 227
  },
- "饶": {
-  "reading": "rao2",
+ "荆": {
+  "reading": "jing1",
   "d": 1.0,
   "heteronym": false,
-  "n": 3
+  "n": 39
+ },
+ "代": {
+  "reading": "dai4",
+  "d": 1.0,
+  "heteronym": false,
+  "n": 95
  },
  "劢": {
   "reading": "mai4",
@@ -3656,13 +4518,13 @@
   "reading": "juan4",
   "d": 1.0,
   "heteronym": true,
-  "n": 142
+  "n": 143
  },
- "古": {
-  "reading": "gu3",
+ "特": {
+  "reading": "te4",
   "d": 1.0,
-  "heteronym": true,
-  "n": 4
+  "heteronym": false,
+  "n": 49
  },
  "翊": {
   "reading": "yi4",
@@ -3670,17 +4532,17 @@
   "heteronym": false,
   "n": 248
  },
+ "穆": {
+  "reading": "mu4",
+  "d": 1.0,
+  "heteronym": false,
+  "n": 70
+ },
  "想": {
   "reading": "xiang3",
   "d": 1.0,
   "heteronym": false,
   "n": 25
- },
- "特": {
-  "reading": "te4",
-  "d": 1.0,
-  "heteronym": false,
-  "n": 48
  },
  "森": {
   "reading": "sen1",
@@ -3688,11 +4550,23 @@
   "heteronym": false,
   "n": 333
  },
+ "耿": {
+  "reading": "geng3",
+  "d": 1.0,
+  "heteronym": false,
+  "n": 133
+ },
  "临": {
   "reading": "lin2",
   "d": 1.0,
   "heteronym": false,
   "n": 49
+ },
+ "黃": {
+  "reading": "huang2",
+  "d": 1.0,
+  "heteronym": false,
+  "n": 42
  },
  "駿": {
   "reading": "jun4",
@@ -3716,7 +4590,7 @@
   "reading": "nong2",
   "d": 1.0,
   "heteronym": false,
-  "n": 8
+  "n": 17
  },
  "侃": {
   "reading": "kan3",
@@ -3736,23 +4610,29 @@
   "heteronym": false,
   "n": 109
  },
- "代": {
-  "reading": "dai4",
-  "d": 1.0,
-  "heteronym": false,
-  "n": 12
- },
  "拿": {
   "reading": "na2",
   "d": 1.0,
   "heteronym": false,
   "n": 1
  },
+ "谷": {
+  "reading": "gu3",
+  "d": 1.0,
+  "heteronym": true,
+  "n": 108
+ },
  "格": {
   "reading": "ge2",
   "d": 1.0,
   "heteronym": true,
   "n": 74
+ },
+ "羊": {
+  "reading": "yang2",
+  "d": 1.0,
+  "heteronym": false,
+  "n": 14
  },
  "作": {
   "reading": "zuo4",
@@ -3788,19 +4668,19 @@
   "reading": "dun1",
   "d": 1.0,
   "heteronym": true,
-  "n": 14
+  "n": 15
  },
  "沐": {
   "reading": "mu4",
   "d": 1.0,
   "heteronym": false,
-  "n": 230
+  "n": 235
  },
  "荣": {
   "reading": "rong2",
   "d": 1.0,
   "heteronym": false,
-  "n": 315
+  "n": 354
  },
  "懋": {
   "reading": "mao4",
@@ -3831,7 +4711,7 @@
   "reading": "huan2",
   "d": 1.0,
   "heteronym": false,
-  "n": 8
+  "n": 9
  },
  "孜": {
   "reading": "zi1",
@@ -3839,11 +4719,17 @@
   "heteronym": false,
   "n": 69
  },
+ "邬": {
+  "reading": "wu1",
+  "d": 1.0,
+  "heteronym": false,
+  "n": 49
+ },
  "静": {
   "reading": "jing4",
   "d": 1.0,
   "heteronym": false,
-  "n": 143
+  "n": 145
  },
  "珈": {
   "reading": "jia1",
@@ -3867,7 +4753,7 @@
   "reading": "shi4",
   "d": 1.0,
   "heteronym": false,
-  "n": 96
+  "n": 98
  },
  "彪": {
   "reading": "biao1",
@@ -3905,6 +4791,13 @@
   "heteronym": false,
   "n": 29
  },
+ "覃": {
+  "reading": "qin2",
+  "d": 1.0,
+  "heteronym": true,
+  "n": 131,
+  "overridden": true
+ },
  "崟": {
   "reading": "yin2",
   "d": 1.0,
@@ -3915,7 +4808,7 @@
   "reading": "lai2",
   "d": 1.0,
   "heteronym": false,
-  "n": 84
+  "n": 105
  },
  "宜": {
   "reading": "yi2",
@@ -3933,7 +4826,7 @@
   "reading": "zhen4",
   "d": 1.0,
   "heteronym": false,
-  "n": 94
+  "n": 95
  },
  "宥": {
   "reading": "you4",
@@ -3953,11 +4846,11 @@
   "heteronym": false,
   "n": 3
  },
- "司": {
-  "reading": "si1",
+ "武": {
+  "reading": "wu3",
   "d": 1.0,
-  "heteronym": true,
-  "n": 32
+  "heteronym": false,
+  "n": 221
  },
  "鹤": {
   "reading": "he4",
@@ -3969,7 +4862,7 @@
   "reading": "chu3",
   "d": 1.0,
   "heteronym": false,
-  "n": 312
+  "n": 337
  },
  "宸": {
   "reading": "chen2",
@@ -3981,13 +4874,13 @@
   "reading": "di2",
   "d": 1.0,
   "heteronym": true,
-  "n": 6
+  "n": 27
  },
- "柯": {
-  "reading": "ke1",
+ "聂": {
+  "reading": "nie4",
   "d": 1.0,
   "heteronym": false,
-  "n": 172
+  "n": 131
  },
  "有": {
   "reading": "you3",
@@ -4017,7 +4910,7 @@
   "reading": "chen2",
   "d": 1.0,
   "heteronym": false,
-  "n": 71
+  "n": 72
  },
  "圻": {
   "reading": "qi2",
@@ -4027,9 +4920,9 @@
  },
  "相": {
   "reading": "xiang1",
-  "d": 1.0,
+  "d": 0.9111,
   "heteronym": true,
-  "n": 81
+  "n": 90
  },
  "允": {
   "reading": "yun3",
@@ -4065,7 +4958,7 @@
   "reading": "hu3",
   "d": 1.0,
   "heteronym": true,
-  "n": 29
+  "n": 31
  },
  "蕴": {
   "reading": "yun4",
@@ -4085,11 +4978,11 @@
   "heteronym": true,
   "n": 9
  },
- "孟": {
-  "reading": "meng4",
+ "郝": {
+  "reading": "hao3",
   "d": 1.0,
-  "heteronym": false,
-  "n": 152
+  "heteronym": true,
+  "n": 201
  },
  "淼": {
   "reading": "miao3",
@@ -4102,12 +4995,6 @@
   "d": 1.0,
   "heteronym": false,
   "n": 65
- },
- "孙": {
-  "reading": "sun1",
-  "d": 1.0,
-  "heteronym": false,
-  "n": 24
  },
  "珅": {
   "reading": "shen1",
@@ -4126,6 +5013,12 @@
   "d": 1.0,
   "heteronym": false,
   "n": 29
+ },
+ "庞": {
+  "reading": "pang2",
+  "d": 1.0,
+  "heteronym": false,
+  "n": 142
  },
  "销": {
   "reading": "xiao1",
@@ -4163,17 +5056,17 @@
   "heteronym": true,
   "n": 50
  },
- "田": {
-  "reading": "tian2",
+ "庄": {
+  "reading": "zhuang1",
   "d": 1.0,
-  "heteronym": false,
-  "n": 84
+  "heteronym": true,
+  "n": 205
  },
  "尔": {
   "reading": "er3",
   "d": 1.0,
   "heteronym": false,
-  "n": 69
+  "n": 72
  },
  "珲": {
   "reading": "hui1",
@@ -4181,11 +5074,23 @@
   "heteronym": true,
   "n": 29
  },
+ "琚": {
+  "reading": "ju1",
+  "d": 1.0,
+  "heteronym": false,
+  "n": 16
+ },
  "锡": {
   "reading": "xi1",
   "d": 1.0,
   "heteronym": false,
   "n": 72
+ },
+ "裴": {
+  "reading": "pei2",
+  "d": 1.0,
+  "heteronym": true,
+  "n": 108
  },
  "自": {
   "reading": "zi4",
@@ -4204,12 +5109,6 @@
   "d": 1.0,
   "heteronym": false,
   "n": 253
- },
- "欧": {
-  "reading": "ou1",
-  "d": 1.0,
-  "heteronym": false,
-  "n": 24
  },
  "闲": {
   "reading": "xian2",
@@ -4233,7 +5132,13 @@
   "reading": "hang2",
   "d": 1.0,
   "heteronym": true,
-  "n": 164
+  "n": 177
+ },
+ "闵": {
+  "reading": "min3",
+  "d": 1.0,
+  "heteronym": false,
+  "n": 57
  },
  "锟": {
   "reading": "kun1",
@@ -4245,7 +5150,13 @@
   "reading": "li4",
   "d": 1.0,
   "heteronym": false,
-  "n": 43
+  "n": 55
+ },
+ "闭": {
+  "reading": "bi4",
+  "d": 1.0,
+  "heteronym": false,
+  "n": 7
  },
  "陵": {
   "reading": "ling2",
@@ -4270,6 +5181,12 @@
   "d": 1.0,
   "heteronym": false,
   "n": 57
+ },
+ "翟": {
+  "reading": "di2",
+  "d": 1.0,
+  "heteronym": true,
+  "n": 116
  },
  "瑾": {
   "reading": "jin3",
@@ -4301,6 +5218,12 @@
   "heteronym": false,
   "n": 179
  },
+ "堵": {
+  "reading": "du3",
+  "d": 1.0,
+  "heteronym": true,
+  "n": 4
+ },
  "纲": {
   "reading": "gang1",
   "d": 1.0,
@@ -4323,13 +5246,13 @@
   "reading": "luo4",
   "d": 1.0,
   "heteronym": false,
-  "n": 99
+  "n": 100
  },
  "香": {
   "reading": "xiang1",
   "d": 1.0,
   "heteronym": false,
-  "n": 10
+  "n": 11
  },
  "泊": {
   "reading": "po1",
@@ -4379,6 +5302,12 @@
   "heteronym": false,
   "n": 292
  },
+ "麦": {
+  "reading": "mai4",
+  "d": 1.0,
+  "heteronym": false,
+  "n": 61
+ },
  "頔": {
   "reading": "di2",
   "d": 1.0,
@@ -4401,7 +5330,13 @@
   "reading": "zhong4",
   "d": 1.0,
   "heteronym": false,
-  "n": 75
+  "n": 110
+ },
+ "卫": {
+  "reading": "wei4",
+  "d": 1.0,
+  "heteronym": false,
+  "n": 74
  },
  "芝": {
   "reading": "zhi1",
@@ -4413,7 +5348,19 @@
   "reading": "tong2",
   "d": 1.0,
   "heteronym": true,
-  "n": 149
+  "n": 271
+ },
+ "渠": {
+  "reading": "qu2",
+  "d": 1.0,
+  "heteronym": true,
+  "n": 18
+ },
+ "祁": {
+  "reading": "qi2",
+  "d": 1.0,
+  "heteronym": true,
+  "n": 79
  },
  "炯": {
   "reading": "jiong3",
@@ -4426,6 +5373,12 @@
   "d": 1.0,
   "heteronym": false,
   "n": 45
+ },
+ "陳": {
+  "reading": "chen2",
+  "d": 1.0,
+  "heteronym": true,
+  "n": 31
  },
  "暉": {
   "reading": "hui1",
@@ -4458,11 +5411,17 @@
   "heteronym": false,
   "n": 40
  },
+ "劉": {
+  "reading": "liu2",
+  "d": 1.0,
+  "heteronym": false,
+  "n": 14
+ },
  "衷": {
   "reading": "zhong1",
   "d": 1.0,
   "heteronym": true,
-  "n": 3
+  "n": 7
  },
  "珩": {
   "reading": "hang2",
@@ -4470,17 +5429,35 @@
   "heteronym": true,
   "n": 100
  },
+ "阮": {
+  "reading": "ruan3",
+  "d": 1.0,
+  "heteronym": true,
+  "n": 101
+ },
  "譽": {
   "reading": "yu4",
   "d": 1.0,
   "heteronym": false,
   "n": 1
  },
+ "柴": {
+  "reading": "chai2",
+  "d": 1.0,
+  "heteronym": true,
+  "n": 62
+ },
  "礼": {
   "reading": "li3",
   "d": 1.0,
   "heteronym": false,
-  "n": 103
+  "n": 105
+ },
+ "池": {
+  "reading": "chi2",
+  "d": 1.0,
+  "heteronym": true,
+  "n": 69
  },
  "熠": {
   "reading": "yi4",
@@ -4512,6 +5489,12 @@
   "heteronym": true,
   "n": 271
  },
+ "甄": {
+  "reading": "zhen1",
+  "d": 1.0,
+  "heteronym": true,
+  "n": 34
+ },
  "珺": {
   "reading": "jun4",
   "d": 1.0,
@@ -4522,7 +5505,7 @@
   "reading": "guan1",
   "d": 1.0,
   "heteronym": false,
-  "n": 9
+  "n": 55
  },
  "厅": {
   "reading": "ting1",
@@ -4547,7 +5530,7 @@
   "reading": "nian2",
   "d": 1.0,
   "heteronym": true,
-  "n": 42
+  "n": 46
  },
  "淳": {
   "reading": "chun2",
@@ -4573,23 +5556,41 @@
   "heteronym": false,
   "n": 35
  },
+ "房": {
+  "reading": "fang2",
+  "d": 1.0,
+  "heteronym": true,
+  "n": 60
+ },
  "仪": {
   "reading": "yi2",
   "d": 1.0,
   "heteronym": false,
-  "n": 110
+  "n": 112
+ },
+ "鲍": {
+  "reading": "bao4",
+  "d": 1.0,
+  "heteronym": false,
+  "n": 94
+ },
+ "褚": {
+  "reading": "chu3",
+  "d": 1.0,
+  "heteronym": true,
+  "n": 73
  },
  "保": {
   "reading": "bao3",
   "d": 1.0,
   "heteronym": false,
-  "n": 24
+  "n": 25
  },
  "亚": {
   "reading": "ya4",
   "d": 1.0,
   "heteronym": false,
-  "n": 114
+  "n": 117
  },
  "澳": {
   "reading": "ao4",
@@ -4615,17 +5616,11 @@
   "heteronym": false,
   "n": 5
  },
- "汤": {
-  "reading": "tang1",
-  "d": 1.0,
-  "heteronym": true,
-  "n": 3
- },
  "晏": {
   "reading": "yan4",
   "d": 1.0,
   "heteronym": false,
-  "n": 47
+  "n": 81
  },
  "记": {
   "reading": "ji4",
@@ -4651,11 +5646,23 @@
   "heteronym": false,
   "n": 22
  },
+ "戚": {
+  "reading": "qi1",
+  "d": 1.0,
+  "heteronym": true,
+  "n": 65
+ },
+ "竺": {
+  "reading": "zhu2",
+  "d": 1.0,
+  "heteronym": true,
+  "n": 26
+ },
  "资": {
   "reading": "zi1",
   "d": 1.0,
   "heteronym": false,
-  "n": 13
+  "n": 16
  },
  "竣": {
   "reading": "jun4",
@@ -4675,6 +5682,18 @@
   "heteronym": true,
   "n": 40
  },
+ "楼": {
+  "reading": "lou2",
+  "d": 1.0,
+  "heteronym": false,
+  "n": 67
+ },
+ "寿": {
+  "reading": "shou4",
+  "d": 1.0,
+  "heteronym": false,
+  "n": 20
+ },
  "跃": {
   "reading": "yue4",
   "d": 1.0,
@@ -4693,17 +5712,17 @@
   "heteronym": false,
   "n": 93
  },
+ "雍": {
+  "reading": "yong1",
+  "d": 1.0,
+  "heteronym": false,
+  "n": 45
+ },
  "数": {
   "reading": "shu4",
   "d": 1.0,
   "heteronym": true,
   "n": 5
- },
- "任": {
-  "reading": "ren4",
-  "d": 1.0,
-  "heteronym": true,
-  "n": 54
  },
  "玎": {
   "reading": "ding1",
@@ -4715,13 +5734,7 @@
   "reading": "huai2",
   "d": 1.0,
   "heteronym": true,
-  "n": 115
- },
- "谷": {
-  "reading": "gu3",
-  "d": 1.0,
-  "heteronym": true,
-  "n": 25
+  "n": 118
  },
  "贻": {
   "reading": "yi2",
@@ -4740,6 +5753,12 @@
   "d": 1.0,
   "heteronym": false,
   "n": 38
+ },
+ "费": {
+  "reading": "fei4",
+  "d": 1.0,
+  "heteronym": false,
+  "n": 69
  },
  "丽": {
   "reading": "li4",
@@ -4783,12 +5802,6 @@
   "heteronym": true,
   "n": 5
  },
- "邱": {
-  "reading": "qiu1",
-  "d": 1.0,
-  "heteronym": false,
-  "n": 10
- },
  "佑": {
   "reading": "you4",
   "d": 1.0,
@@ -4805,19 +5818,13 @@
   "reading": "sai4",
   "d": 1.0,
   "heteronym": false,
-  "n": 17
+  "n": 21
  },
  "图": {
   "reading": "tu2",
   "d": 1.0,
   "heteronym": false,
   "n": 23
- },
- "雍": {
-  "reading": "yong1",
-  "d": 1.0,
-  "heteronym": false,
-  "n": 27
  },
  "铖": {
   "reading": "cheng2",
@@ -4829,7 +5836,13 @@
   "reading": "meng2",
   "d": 1.0,
   "heteronym": true,
-  "n": 39
+  "n": 63
+ },
+ "左": {
+  "reading": "zuo3",
+  "d": 1.0,
+  "heteronym": false,
+  "n": 140
  },
  "无": {
   "reading": "wu2",
@@ -4879,12 +5892,6 @@
   "heteronym": false,
   "n": 257
  },
- "尤": {
-  "reading": "you2",
-  "d": 1.0,
-  "heteronym": false,
-  "n": 12
- },
  "姣": {
   "reading": "jiao1",
   "d": 1.0,
@@ -4903,12 +5910,6 @@
   "heteronym": false,
   "n": 5
  },
- "魏": {
-  "reading": "wei4",
-  "d": 1.0,
-  "heteronym": true,
-  "n": 14
- },
  "络": {
   "reading": "luo4",
   "d": 1.0,
@@ -4919,7 +5920,7 @@
   "reading": "pu3",
   "d": 1.0,
   "heteronym": false,
-  "n": 30
+  "n": 33
  },
  "濠": {
   "reading": "hao2",
@@ -4939,23 +5940,36 @@
   "heteronym": false,
   "n": 4
  },
- "董": {
-  "reading": "dong3",
+ "幸": {
+  "reading": "xing4",
   "d": 1.0,
   "heteronym": true,
-  "n": 14
+  "n": 30
+ },
+ "应": {
+  "reading": "ying1",
+  "d": 0.9417,
+  "heteronym": true,
+  "n": 103
  },
  "容": {
   "reading": "rong2",
   "d": 1.0,
   "heteronym": true,
-  "n": 83
+  "n": 93
  },
  "熇": {
   "reading": "he4",
   "d": 1.0,
   "heteronym": true,
   "n": 2
+ },
+ "过": {
+  "reading": "guo1",
+  "d": 1.0,
+  "heteronym": true,
+  "n": 8,
+  "overridden": true
  },
  "泳": {
   "reading": "yong3",
@@ -4974,12 +5988,6 @@
   "d": 1.0,
   "heteronym": false,
   "n": 14
- },
- "幸": {
-  "reading": "xing4",
-  "d": 1.0,
-  "heteronym": true,
-  "n": 18
  },
  "绮": {
   "reading": "qi3",
@@ -5005,11 +6013,23 @@
   "heteronym": true,
   "n": 63
  },
+ "邝": {
+  "reading": "kuang4",
+  "d": 1.0,
+  "heteronym": false,
+  "n": 23
+ },
  "烜": {
   "reading": "xuan3",
   "d": 1.0,
   "heteronym": true,
   "n": 60
+ },
+ "虞": {
+  "reading": "yu2",
+  "d": 1.0,
+  "heteronym": false,
+  "n": 61
  },
  "深": {
   "reading": "shen1",
@@ -5051,13 +6071,25 @@
   "reading": "zhi4",
   "d": 1.0,
   "heteronym": true,
-  "n": 39
+  "n": 40
+ },
+ "冒": {
+  "reading": "mao4",
+  "d": 1.0,
+  "heteronym": true,
+  "n": 4
  },
  "澔": {
   "reading": "hao4",
   "d": 1.0,
   "heteronym": false,
   "n": 22
+ },
+ "蔺": {
+  "reading": "lin4",
+  "d": 1.0,
+  "heteronym": false,
+  "n": 14
  },
  "豫": {
   "reading": "yu4",
@@ -5101,6 +6133,13 @@
   "heteronym": false,
   "n": 76
  },
+ "查": {
+  "reading": "zha1",
+  "d": 1.0,
+  "heteronym": true,
+  "n": 44,
+  "overridden": true
+ },
  "仡": {
   "reading": "ge1",
   "d": 1.0,
@@ -5125,6 +6164,12 @@
   "heteronym": false,
   "n": 4
  },
+ "屠": {
+  "reading": "tu2",
+  "d": 1.0,
+  "heteronym": false,
+  "n": 29
+ },
  "庚": {
   "reading": "geng1",
   "d": 1.0,
@@ -5147,13 +6192,19 @@
   "reading": "rong2",
   "d": 1.0,
   "heteronym": true,
-  "n": 14
+  "n": 33
  },
  "炼": {
   "reading": "lian4",
   "d": 1.0,
   "heteronym": false,
   "n": 8
+ },
+ "蓬": {
+  "reading": "peng2",
+  "d": 1.0,
+  "heteronym": true,
+  "n": 16
  },
  "琼": {
   "reading": "qiong2",
@@ -5167,11 +6218,23 @@
   "heteronym": true,
   "n": 1
  },
+ "刁": {
+  "reading": "diao1",
+  "d": 1.0,
+  "heteronym": false,
+  "n": 33
+ },
  "谞": {
   "reading": "xu1",
   "d": 1.0,
   "heteronym": false,
   "n": 5
+ },
+ "苗": {
+  "reading": "miao2",
+  "d": 1.0,
+  "heteronym": false,
+  "n": 100
  },
  "彰": {
   "reading": "zhang1",
@@ -5183,7 +6246,7 @@
   "reading": "ru2",
   "d": 1.0,
   "heteronym": false,
-  "n": 45
+  "n": 58
  },
  "浚": {
   "reading": "jun4",
@@ -5196,12 +6259,6 @@
   "d": 1.0,
   "heteronym": false,
   "n": 37
- },
- "余": {
-  "reading": "yu2",
-  "d": 1.0,
-  "heteronym": true,
-  "n": 43
  },
  "燊": {
   "reading": "shen1",
@@ -5251,23 +6308,17 @@
   "heteronym": true,
   "n": 34
  },
+ "谯": {
+  "reading": "qiao2",
+  "d": 1.0,
+  "heteronym": true,
+  "n": 6
+ },
  "亲": {
   "reading": "qin1",
   "d": 1.0,
   "heteronym": true,
   "n": 4
- },
- "祖": {
-  "reading": "zu3",
-  "d": 1.0,
-  "heteronym": true,
-  "n": 120
- },
- "辛": {
-  "reading": "xin1",
-  "d": 1.0,
-  "heteronym": false,
-  "n": 35
  },
  "涤": {
   "reading": "di2",
@@ -5279,19 +6330,13 @@
   "reading": "ru3",
   "d": 1.0,
   "heteronym": false,
-  "n": 41
- },
- "应": {
-  "reading": "ying1",
-  "d": 0.9697,
-  "heteronym": true,
-  "n": 33
+  "n": 47
  },
  "肇": {
   "reading": "zhao4",
   "d": 1.0,
   "heteronym": false,
-  "n": 21
+  "n": 22
  },
  "翠": {
   "reading": "cui4",
@@ -5310,6 +6355,12 @@
   "d": 1.0,
   "heteronym": false,
   "n": 61
+ },
+ "水": {
+  "reading": "shui3",
+  "d": 1.0,
+  "heteronym": false,
+  "n": 32
  },
  "兵": {
   "reading": "bing1",
@@ -5357,19 +6408,13 @@
   "reading": "yang3",
   "d": 1.0,
   "heteronym": true,
-  "n": 12
+  "n": 17
  },
  "衔": {
   "reading": "xian2",
   "d": 1.0,
   "heteronym": false,
   "n": 11
- },
- "庄": {
-  "reading": "zhuang1",
-  "d": 1.0,
-  "heteronym": true,
-  "n": 16
  },
  "衢": {
   "reading": "qu2",
@@ -5382,6 +6427,12 @@
   "d": 1.0,
   "heteronym": false,
   "n": 12
+ },
+ "蒯": {
+  "reading": "kuai3",
+  "d": 1.0,
+  "heteronym": true,
+  "n": 5
  },
  "缤": {
   "reading": "bin1",
@@ -5407,17 +6458,12 @@
   "heteronym": false,
   "n": 28
  },
- "罗": {
-  "reading": "luo2",
-  "d": 1.0,
-  "heteronym": true,
-  "n": 17
- },
  "谌": {
   "reading": "chen2",
   "d": 1.0,
   "heteronym": false,
-  "n": 5
+  "n": 22,
+  "overridden": true
  },
  "挚": {
   "reading": "zhi4",
@@ -5425,11 +6471,17 @@
   "heteronym": false,
   "n": 4
  },
- "喻": {
-  "reading": "yu4",
+ "招": {
+  "reading": "zhao1",
   "d": 1.0,
   "heteronym": true,
-  "n": 30
+  "n": 8
+ },
+ "湛": {
+  "reading": "zhan4",
+  "d": 1.0,
+  "heteronym": true,
+  "n": 59
  },
  "琮": {
   "reading": "cong2",
@@ -5461,17 +6513,11 @@
   "heteronym": true,
   "n": 8
  },
- "曾": {
-  "reading": "ceng2",
-  "d": 1.0,
-  "heteronym": true,
-  "n": 19
- },
  "习": {
   "reading": "xi2",
   "d": 1.0,
   "heteronym": false,
-  "n": 20
+  "n": 24
  },
  "徽": {
   "reading": "hui1",
@@ -5483,13 +6529,19 @@
   "reading": "he2",
   "d": 1.0,
   "heteronym": false,
-  "n": 28
+  "n": 29
  },
  "赟": {
   "reading": "yun1",
   "d": 1.0,
   "heteronym": false,
   "n": 51
+ },
+ "鄧": {
+  "reading": "deng4",
+  "d": 1.0,
+  "heteronym": false,
+  "n": 6
  },
  "灝": {
   "reading": "hao4",
@@ -5509,12 +6561,6 @@
   "heteronym": false,
   "n": 16
  },
- "何": {
-  "reading": "he2",
-  "d": 1.0,
-  "heteronym": true,
-  "n": 27
- },
  "畏": {
   "reading": "wei4",
   "d": 1.0,
@@ -5525,13 +6571,19 @@
   "reading": "lian2",
   "d": 1.0,
   "heteronym": false,
-  "n": 17
+  "n": 69
  },
  "玲": {
   "reading": "ling2",
   "d": 1.0,
   "heteronym": false,
   "n": 34
+ },
+ "卞": {
+  "reading": "bian4",
+  "d": 1.0,
+  "heteronym": true,
+  "n": 35
  },
  "浏": {
   "reading": "liu2",
@@ -5549,13 +6601,7 @@
   "reading": "ge1",
   "d": 1.0,
   "heteronym": false,
-  "n": 51
- },
- "骆": {
-  "reading": "luo4",
-  "d": 1.0,
-  "heteronym": false,
-  "n": 8
+  "n": 65
  },
  "淑": {
   "reading": "shu1",
@@ -5568,6 +6614,12 @@
   "d": 1.0,
   "heteronym": false,
   "n": 3
+ },
+ "支": {
+  "reading": "zhi1",
+  "d": 1.0,
+  "heteronym": true,
+  "n": 16
  },
  "荷": {
   "reading": "he2",
@@ -5609,7 +6661,7 @@
   "reading": "na4",
   "d": 1.0,
   "heteronym": false,
-  "n": 22
+  "n": 25
  },
  "右": {
   "reading": "you4",
@@ -5621,13 +6673,19 @@
   "reading": "li4",
   "d": 1.0,
   "heteronym": false,
-  "n": 25
+  "n": 33
  },
  "皇": {
   "reading": "huang2",
   "d": 1.0,
   "heteronym": true,
-  "n": 5
+  "n": 12
+ },
+ "瞿": {
+  "reading": "qu2",
+  "d": 1.0,
+  "heteronym": true,
+  "n": 40
  },
  "发": {
   "reading": "fa1",
@@ -5641,6 +6699,12 @@
   "heteronym": false,
   "n": 14
  },
+ "迟": {
+  "reading": "chi2",
+  "d": 1.0,
+  "heteronym": false,
+  "n": 30
+ },
  "骋": {
   "reading": "cheng3",
   "d": 1.0,
@@ -5651,25 +6715,13 @@
   "reading": "shen1",
   "d": 1.0,
   "heteronym": true,
-  "n": 20
- },
- "申": {
-  "reading": "shen1",
-  "d": 1.0,
-  "heteronym": false,
-  "n": 42
+  "n": 22
  },
  "骞": {
   "reading": "qian1",
   "d": 1.0,
   "heteronym": false,
   "n": 104
- },
- "虞": {
-  "reading": "yu2",
-  "d": 1.0,
-  "heteronym": false,
-  "n": 4
  },
  "翃": {
   "reading": "hong2",
@@ -5681,19 +6733,13 @@
   "reading": "zhu2",
   "d": 1.0,
   "heteronym": false,
-  "n": 64
+  "n": 66
  },
  "浦": {
   "reading": "pu3",
   "d": 1.0,
   "heteronym": false,
-  "n": 16
- },
- "池": {
-  "reading": "chi2",
-  "d": 1.0,
-  "heteronym": true,
-  "n": 26
+  "n": 32
  },
  "医": {
   "reading": "yi1",
@@ -5719,11 +6765,11 @@
   "heteronym": false,
   "n": 10
  },
- "张": {
-  "reading": "zhang1",
+ "管": {
+  "reading": "guan3",
   "d": 1.0,
   "heteronym": false,
-  "n": 76
+  "n": 81
  },
  "证": {
   "reading": "zheng4",
@@ -5742,12 +6788,6 @@
   "d": 1.0,
   "heteronym": false,
   "n": 51
- },
- "梅": {
-  "reading": "mei2",
-  "d": 1.0,
-  "heteronym": false,
-  "n": 6
  },
  "驭": {
   "reading": "yu4",
@@ -5773,12 +6813,6 @@
   "heteronym": false,
   "n": 116
  },
- "韦": {
-  "reading": "wei2",
-  "d": 1.0,
-  "heteronym": false,
-  "n": 52
- },
  "淏": {
   "reading": "hao4",
   "d": 1.0,
@@ -5795,13 +6829,19 @@
   "reading": "zheng1",
   "d": 1.0,
   "heteronym": false,
-  "n": 27
+  "n": 29
  },
  "瀛": {
   "reading": "ying2",
   "d": 1.0,
   "heteronym": false,
   "n": 20
+ },
+ "印": {
+  "reading": "yin4",
+  "d": 1.0,
+  "heteronym": true,
+  "n": 35
  },
  "灼": {
   "reading": "zhuo2",
@@ -5869,17 +6909,23 @@
   "heteronym": false,
   "n": 42
  },
- "常": {
-  "reading": "chang2",
+ "珠": {
+  "reading": "zhu1",
   "d": 1.0,
   "heteronym": false,
-  "n": 38
+  "n": 7
+ },
+ "曲": {
+  "reading": "qu1",
+  "d": 0.967,
+  "heteronym": true,
+  "n": 91
  },
  "刚": {
   "reading": "gang1",
   "d": 1.0,
   "heteronym": false,
-  "n": 31
+  "n": 33
  },
  "屿": {
   "reading": "yu3",
@@ -5892,6 +6938,12 @@
   "d": 1.0,
   "heteronym": true,
   "n": 9
+ },
+ "凤": {
+  "reading": "feng4",
+  "d": 1.0,
+  "heteronym": false,
+  "n": 27
  },
  "芊": {
   "reading": "qian1",
@@ -5917,17 +6969,17 @@
   "heteronym": false,
   "n": 20
  },
+ "姬": {
+  "reading": "ji1",
+  "d": 1.0,
+  "heteronym": true,
+  "n": 23
+ },
  "霁": {
   "reading": "ji4",
   "d": 1.0,
   "heteronym": false,
   "n": 54
- },
- "游": {
-  "reading": "you2",
-  "d": 1.0,
-  "heteronym": true,
-  "n": 24
  },
  "垠": {
   "reading": "yin2",
@@ -5953,6 +7005,12 @@
   "heteronym": false,
   "n": 3
  },
+ "桑": {
+  "reading": "sang1",
+  "d": 1.0,
+  "heteronym": false,
+  "n": 41
+ },
  "泷": {
   "reading": "long2",
   "d": 1.0,
@@ -5963,7 +7021,7 @@
   "reading": "he2",
   "d": 1.0,
   "heteronym": true,
-  "n": 22
+  "n": 23
  },
  "澍": {
   "reading": "shu4",
@@ -5971,17 +7029,11 @@
   "heteronym": true,
   "n": 83
  },
- "王": {
-  "reading": "wang2",
-  "d": 1.0,
-  "heteronym": true,
-  "n": 47
- },
- "郑": {
-  "reading": "zheng4",
+ "談": {
+  "reading": "tan2",
   "d": 1.0,
   "heteronym": false,
-  "n": 42
+  "n": 3
  },
  "鈜": {
   "reading": "hong2",
@@ -6006,6 +7058,12 @@
   "d": 1.0,
   "heteronym": false,
   "n": 20
+ },
+ "麻": {
+  "reading": "ma2",
+  "d": 1.0,
+  "heteronym": true,
+  "n": 25
  },
  "枝": {
   "reading": "zhi1",
@@ -6041,13 +7099,13 @@
   "reading": "su4",
   "d": 1.0,
   "heteronym": false,
-  "n": 23
+  "n": 41
  },
  "蓝": {
   "reading": "lan2",
   "d": 1.0,
   "heteronym": true,
-  "n": 34
+  "n": 99
  },
  "铠": {
   "reading": "kai3",
@@ -6127,18 +7185,6 @@
   "heteronym": true,
   "n": 37
  },
- "卫": {
-  "reading": "wei4",
-  "d": 1.0,
-  "heteronym": false,
-  "n": 31
- },
- "郭": {
-  "reading": "guo1",
-  "d": 1.0,
-  "heteronym": true,
-  "n": 11
- },
  "褀": {
   "reading": "qi2",
   "d": 1.0,
@@ -6149,7 +7195,7 @@
   "reading": "shuang1",
   "d": 1.0,
   "heteronym": false,
-  "n": 50
+  "n": 51
  },
  "丫": {
   "reading": "ya1",
@@ -6169,35 +7215,23 @@
   "heteronym": true,
   "n": 40
  },
- "叶": {
-  "reading": "ye4",
+ "居": {
+  "reading": "ju1",
   "d": 1.0,
   "heteronym": true,
-  "n": 63
+  "n": 23
  },
  "从": {
   "reading": "cong2",
   "d": 1.0,
   "heteronym": true,
-  "n": 23
+  "n": 25
  },
  "葳": {
   "reading": "wei1",
   "d": 1.0,
   "heteronym": false,
   "n": 27
- },
- "李": {
-  "reading": "li3",
-  "d": 1.0,
-  "heteronym": false,
-  "n": 79
- },
- "耿": {
-  "reading": "geng3",
-  "d": 1.0,
-  "heteronym": false,
-  "n": 20
  },
  "烁": {
   "reading": "shuo4",
@@ -6217,17 +7251,17 @@
   "heteronym": false,
   "n": 4
  },
+ "亓": {
+  "reading": "qi2",
+  "d": 1.0,
+  "heteronym": false,
+  "n": 25
+ },
  "御": {
   "reading": "yu4",
   "d": 1.0,
   "heteronym": true,
   "n": 21
- },
- "左": {
-  "reading": "zuo3",
-  "d": 1.0,
-  "heteronym": false,
-  "n": 12
  },
  "敉": {
   "reading": "mi3",
@@ -6241,11 +7275,11 @@
   "heteronym": false,
   "n": 12
  },
- "陈": {
-  "reading": "chen2",
+ "巩": {
+  "reading": "gong3",
   "d": 1.0,
   "heteronym": false,
-  "n": 109
+  "n": 19
  },
  "嫣": {
   "reading": "yan1",
@@ -6253,17 +7287,29 @@
   "heteronym": false,
   "n": 27
  },
- "徐": {
-  "reading": "xu2",
+ "逄": {
+  "reading": "pang2",
   "d": 1.0,
-  "heteronym": false,
-  "n": 48
+  "heteronym": true,
+  "n": 10
  },
  "遇": {
   "reading": "yu4",
   "d": 1.0,
   "heteronym": true,
-  "n": 6
+  "n": 8
+ },
+ "逯": {
+  "reading": "lu4",
+  "d": 1.0,
+  "heteronym": true,
+  "n": 12
+ },
+ "呼": {
+  "reading": "hu1",
+  "d": 1.0,
+  "heteronym": true,
+  "n": 4
  },
  "渤": {
   "reading": "bo2",
@@ -6289,11 +7335,11 @@
   "heteronym": false,
   "n": 10
  },
- "章": {
-  "reading": "zhang1",
+ "党": {
+  "reading": "dang3",
   "d": 1.0,
-  "heteronym": true,
-  "n": 101
+  "heteronym": false,
+  "n": 38
  },
  "淦": {
   "reading": "gan4",
@@ -6311,7 +7357,7 @@
   "reading": "ji4",
   "d": 1.0,
   "heteronym": false,
-  "n": 14
+  "n": 26
  },
  "贵": {
   "reading": "gui4",
@@ -6319,35 +7365,47 @@
   "heteronym": false,
   "n": 33
  },
- "倪": {
-  "reading": "ni2",
+ "井": {
+  "reading": "jing3",
   "d": 1.0,
   "heteronym": true,
-  "n": 13
+  "n": 18
  },
  "忻": {
   "reading": "xin1",
   "d": 1.0,
   "heteronym": false,
-  "n": 31
- },
- "刘": {
-  "reading": "liu2",
-  "d": 1.0,
-  "heteronym": false,
-  "n": 27
+  "n": 36
  },
  "问": {
   "reading": "wen4",
   "d": 1.0,
   "heteronym": false,
-  "n": 15
+  "n": 17
+ },
+ "霍": {
+  "reading": "huo4",
+  "d": 1.0,
+  "heteronym": true,
+  "n": 72
+ },
+ "荀": {
+  "reading": "xun2",
+  "d": 1.0,
+  "heteronym": false,
+  "n": 24
+ },
+ "佟": {
+  "reading": "tong2",
+  "d": 1.0,
+  "heteronym": false,
+  "n": 47
  },
  "果": {
   "reading": "guo3",
   "d": 1.0,
   "heteronym": true,
-  "n": 83
+  "n": 85
  },
  "纯": {
   "reading": "chun2",
@@ -6359,7 +7417,7 @@
   "reading": "chong2",
   "d": 1.0,
   "heteronym": false,
-  "n": 99
+  "n": 101
  },
  "亳": {
   "reading": "bo2",
@@ -6373,11 +7431,11 @@
   "heteronym": false,
   "n": 11
  },
- "牛": {
-  "reading": "niu2",
+ "涂": {
+  "reading": "tu2",
   "d": 1.0,
-  "heteronym": false,
-  "n": 8
+  "heteronym": true,
+  "n": 89
  },
  "止": {
   "reading": "zhi3",
@@ -6427,11 +7485,11 @@
   "heteronym": true,
   "n": 34
  },
- "颜": {
-  "reading": "yan2",
+ "殷": {
+  "reading": "yin1",
   "d": 1.0,
-  "heteronym": false,
-  "n": 61
+  "heteronym": true,
+  "n": 146
  },
  "多": {
   "reading": "duo1",
@@ -6443,13 +7501,7 @@
   "reading": "xian1",
   "d": 1.0,
   "heteronym": false,
-  "n": 66
- },
- "迟": {
-  "reading": "chi2",
-  "d": 1.0,
-  "heteronym": false,
-  "n": 6
+  "n": 69
  },
  "瑷": {
   "reading": "ai4",
@@ -6461,7 +7513,13 @@
   "reading": "wan3",
   "d": 1.0,
   "heteronym": true,
-  "n": 23
+  "n": 31
+ },
+ "寻": {
+  "reading": "xun2",
+  "d": 1.0,
+  "heteronym": true,
+  "n": 18
  },
  "啟": {
   "reading": "qi3",
@@ -6505,18 +7563,6 @@
   "heteronym": false,
   "n": 5
  },
- "胥": {
-  "reading": "xu1",
-  "d": 1.0,
-  "heteronym": true,
-  "n": 7
- },
- "黎": {
-  "reading": "li2",
-  "d": 1.0,
-  "heteronym": false,
-  "n": 19
- },
  "祚": {
   "reading": "zuo4",
   "d": 1.0,
@@ -6535,23 +7581,29 @@
   "heteronym": false,
   "n": 5
  },
+ "甘": {
+  "reading": "gan1",
+  "d": 1.0,
+  "heteronym": true,
+  "n": 89
+ },
+ "练": {
+  "reading": "lian4",
+  "d": 1.0,
+  "heteronym": false,
+  "n": 18
+ },
  "留": {
   "reading": "liu2",
   "d": 1.0,
   "heteronym": true,
-  "n": 6
+  "n": 8
  },
  "般": {
   "reading": "bo1",
   "d": 1.0,
   "heteronym": true,
   "n": 2
- },
- "向": {
-  "reading": "xiang4",
-  "d": 1.0,
-  "heteronym": false,
-  "n": 51
  },
  "荃": {
   "reading": "quan2",
@@ -6572,6 +7624,12 @@
   "n": 9,
   "overridden": true
  },
+ "苟": {
+  "reading": "gou3",
+  "d": 1.0,
+  "heteronym": true,
+  "n": 25
+ },
  "叙": {
   "reading": "xu4",
   "d": 1.0,
@@ -6584,17 +7642,17 @@
   "heteronym": false,
   "n": 14
  },
- "寻": {
-  "reading": "xun2",
-  "d": 1.0,
-  "heteronym": true,
-  "n": 15
- },
  "赞": {
   "reading": "zan4",
   "d": 1.0,
   "heteronym": false,
   "n": 29
+ },
+ "酒": {
+  "reading": "jiu3",
+  "d": 1.0,
+  "heteronym": false,
+  "n": 1
  },
  "恬": {
   "reading": "tian2",
@@ -6607,12 +7665,6 @@
   "d": 1.0,
   "heteronym": true,
   "n": 77
- },
- "穆": {
-  "reading": "mu4",
-  "d": 1.0,
-  "heteronym": false,
-  "n": 22
  },
  "妍": {
   "reading": "yan2",
@@ -6636,7 +7688,7 @@
   "reading": "lian2",
   "d": 1.0,
   "heteronym": false,
-  "n": 11
+  "n": 23
  },
  "槟": {
   "reading": "bin1",
@@ -6644,11 +7696,17 @@
   "heteronym": true,
   "n": 11
  },
+ "阎": {
+  "reading": "yan2",
+  "d": 1.0,
+  "heteronym": false,
+  "n": 31
+ },
  "淮": {
   "reading": "huai2",
   "d": 1.0,
   "heteronym": false,
-  "n": 22
+  "n": 23
  },
  "蕾": {
   "reading": "lei3",
@@ -6662,11 +7720,23 @@
   "heteronym": false,
   "n": 3
  },
+ "苑": {
+  "reading": "yuan4",
+  "d": 1.0,
+  "heteronym": true,
+  "n": 39
+ },
  "增": {
   "reading": "zeng1",
   "d": 1.0,
   "heteronym": true,
   "n": 47
+ },
+ "车": {
+  "reading": "che1",
+  "d": 1.0,
+  "heteronym": true,
+  "n": 44
  },
  "燃": {
   "reading": "ran2",
@@ -6696,7 +7766,7 @@
   "reading": "qi3",
   "d": 1.0,
   "heteronym": false,
-  "n": 7
+  "n": 8
  },
  "曜": {
   "reading": "yao4",
@@ -6734,23 +7804,24 @@
   "heteronym": false,
   "n": 66
  },
- "岑": {
-  "reading": "cen2",
-  "d": 1.0,
-  "heteronym": false,
-  "n": 56
- },
  "棱": {
   "reading": "leng2",
   "d": 1.0,
   "heteronym": true,
   "n": 5
  },
- "凤": {
-  "reading": "feng4",
+ "栾": {
+  "reading": "luan2",
   "d": 1.0,
   "heteronym": false,
-  "n": 24
+  "n": 54
+ },
+ "盖": {
+  "reading": "ge3",
+  "d": 1.0,
+  "heteronym": true,
+  "n": 17,
+  "overridden": true
  },
  "在": {
   "reading": "zai4",
@@ -6801,16 +7872,11 @@
   "n": 39
  },
  "哈": {
-  "reading": "ha1",
+  "reading": "ha3",
   "d": 1.0,
   "heteronym": true,
-  "n": 4
- },
- "温": {
-  "reading": "wen1",
-  "d": 1.0,
-  "heteronym": true,
-  "n": 5
+  "n": 7,
+  "overridden": true
  },
  "殊": {
   "reading": "shu1",
@@ -6882,13 +7948,19 @@
   "reading": "xi1",
   "d": 1.0,
   "heteronym": true,
-  "n": 6
+  "n": 7
  },
  "烯": {
   "reading": "xi1",
   "d": 1.0,
   "heteronym": false,
   "n": 9
+ },
+ "劳": {
+  "reading": "lao2",
+  "d": 1.0,
+  "heteronym": false,
+  "n": 21
  },
  "缀": {
   "reading": "zhui4",
@@ -6900,7 +7972,7 @@
   "reading": "li4",
   "d": 1.0,
   "heteronym": false,
-  "n": 15
+  "n": 16
  },
  "湲": {
   "reading": "yuan2",
@@ -6918,7 +7990,7 @@
   "reading": "gui4",
   "d": 1.0,
   "heteronym": false,
-  "n": 30
+  "n": 72
  },
  "倞": {
   "reading": "jing4",
@@ -6930,7 +8002,7 @@
   "reading": "man3",
   "d": 1.0,
   "heteronym": false,
-  "n": 27
+  "n": 44
  },
  "豇": {
   "reading": "jiang1",
@@ -6944,6 +8016,12 @@
   "heteronym": false,
   "n": 9
  },
+ "尉": {
+  "reading": "wei4",
+  "d": 0.9355,
+  "heteronym": true,
+  "n": 31
+ },
  "歆": {
   "reading": "xin1",
   "d": 1.0,
@@ -6955,6 +8033,13 @@
   "d": 1.0,
   "heteronym": false,
   "n": 3
+ },
+ "区": {
+  "reading": "ou1",
+  "d": 1.0,
+  "heteronym": true,
+  "n": 12,
+  "overridden": true
  },
  "漪": {
   "reading": "yi1",
@@ -6968,6 +8053,18 @@
   "heteronym": false,
   "n": 60
  },
+ "邰": {
+  "reading": "tai2",
+  "d": 1.0,
+  "heteronym": false,
+  "n": 8
+ },
+ "屈": {
+  "reading": "qu1",
+  "d": 1.0,
+  "heteronym": true,
+  "n": 46
+ },
  "耕": {
   "reading": "geng1",
   "d": 1.0,
@@ -6978,7 +8075,7 @@
   "reading": "gong1",
   "d": 1.0,
   "heteronym": false,
-  "n": 4
+  "n": 14
  },
  "垟": {
   "reading": "yang2",
@@ -6998,11 +8095,11 @@
   "heteronym": true,
   "n": 1
  },
- "苏": {
-  "reading": "su1",
+ "綦": {
+  "reading": "qi2",
   "d": 1.0,
-  "heteronym": false,
-  "n": 117
+  "heteronym": true,
+  "n": 7
  },
  "粤": {
   "reading": "yue4",
@@ -7015,12 +8112,6 @@
   "d": 1.0,
   "heteronym": false,
   "n": 73
- },
- "贺": {
-  "reading": "he4",
-  "d": 1.0,
-  "heteronym": false,
-  "n": 83
  },
  "颐": {
   "reading": "yi2",
@@ -7039,6 +8130,12 @@
   "d": 1.0,
   "heteronym": false,
   "n": 11
+ },
+ "谈": {
+  "reading": "tan2",
+  "d": 1.0,
+  "heteronym": false,
+  "n": 44
  },
  "琨": {
   "reading": "kun1",
@@ -7070,11 +8167,11 @@
   "heteronym": false,
   "n": 3
  },
- "沙": {
-  "reading": "sha1",
+ "邸": {
+  "reading": "di3",
   "d": 1.0,
-  "heteronym": true,
-  "n": 5
+  "heteronym": false,
+  "n": 22
  },
  "畇": {
   "reading": "yun2",
@@ -7104,7 +8201,7 @@
   "reading": "jia3",
   "d": 1.0,
   "heteronym": false,
-  "n": 23
+  "n": 24
  },
  "迎": {
   "reading": "ying2",
@@ -7124,11 +8221,17 @@
   "heteronym": false,
   "n": 7
  },
+ "鞠": {
+  "reading": "ju1",
+  "d": 1.0,
+  "heteronym": true,
+  "n": 32
+ },
  "彩": {
   "reading": "cai3",
   "d": 1.0,
   "heteronym": false,
-  "n": 13
+  "n": 14
  },
  "婵": {
   "reading": "chan2",
@@ -7159,12 +8262,6 @@
   "d": 1.0,
   "heteronym": false,
   "n": 20
- },
- "巩": {
-  "reading": "gong3",
-  "d": 1.0,
-  "heteronym": false,
-  "n": 1
  },
  "固": {
   "reading": "gu4",
@@ -7197,29 +8294,11 @@
   "heteronym": false,
   "n": 6
  },
- "冯": {
-  "reading": "feng2",
-  "d": 1.0,
-  "heteronym": true,
-  "n": 11
- },
  "领": {
   "reading": "ling3",
   "d": 1.0,
   "heteronym": false,
   "n": 7
- },
- "柳": {
-  "reading": "liu3",
-  "d": 1.0,
-  "heteronym": false,
-  "n": 34
- },
- "顾": {
-  "reading": "gu4",
-  "d": 1.0,
-  "heteronym": false,
-  "n": 19
  },
  "铃": {
   "reading": "ling2",
@@ -7227,17 +8306,23 @@
   "heteronym": false,
   "n": 15
  },
- "戴": {
-  "reading": "dai4",
+ "操": {
+  "reading": "cao1",
   "d": 1.0,
   "heteronym": false,
-  "n": 10
+  "n": 12
  },
  "铄": {
   "reading": "shuo4",
   "d": 1.0,
   "heteronym": false,
   "n": 69
+ },
+ "賴": {
+  "reading": "lai4",
+  "d": 1.0,
+  "heteronym": false,
+  "n": 1
  },
  "寧": {
   "reading": "ning2",
@@ -7270,11 +8355,11 @@
   "n": 75,
   "overridden": true
  },
- "水": {
-  "reading": "shui3",
+ "芮": {
+  "reading": "rui4",
   "d": 1.0,
-  "heteronym": false,
-  "n": 22
+  "heteronym": true,
+  "n": 86
  },
  "玠": {
   "reading": "jie4",
@@ -7300,23 +8385,35 @@
   "heteronym": false,
   "n": 6
  },
- "祁": {
-  "reading": "qi2",
+ "丘": {
+  "reading": "qiu1",
   "d": 1.0,
-  "heteronym": true,
-  "n": 20
+  "heteronym": false,
+  "n": 38
  },
  "理": {
   "reading": "li3",
   "d": 1.0,
   "heteronym": false,
-  "n": 52
+  "n": 53
+ },
+ "花": {
+  "reading": "hua1",
+  "d": 1.0,
+  "heteronym": false,
+  "n": 23
+ },
+ "钮": {
+  "reading": "niu3",
+  "d": 1.0,
+  "heteronym": false,
+  "n": 7
  },
  "都": {
   "reading": "du1",
   "d": 1.0,
   "heteronym": true,
-  "n": 10,
+  "n": 19,
   "overridden": true
  },
  "堉": {
@@ -7359,7 +8456,7 @@
   "reading": "ci2",
   "d": 1.0,
   "heteronym": false,
-  "n": 17
+  "n": 20
  },
  "圆": {
   "reading": "yuan2",
@@ -7385,17 +8482,23 @@
   "heteronym": false,
   "n": 92
  },
+ "張": {
+  "reading": "zhang1",
+  "d": 1.0,
+  "heteronym": true,
+  "n": 27
+ },
  "法": {
   "reading": "fa3",
   "d": 1.0,
   "heteronym": false,
-  "n": 9
+  "n": 11
  },
  "潮": {
   "reading": "chao2",
   "d": 1.0,
   "heteronym": false,
-  "n": 24
+  "n": 25
  },
  "璜": {
   "reading": "huang2",
@@ -7415,11 +8518,23 @@
   "heteronym": true,
   "n": 86
  },
+ "米": {
+  "reading": "mi3",
+  "d": 1.0,
+  "heteronym": false,
+  "n": 61
+ },
  "奉": {
   "reading": "feng4",
   "d": 1.0,
   "heteronym": false,
-  "n": 7
+  "n": 11
+ },
+ "战": {
+  "reading": "zhan4",
+  "d": 1.0,
+  "heteronym": false,
+  "n": 27
  },
  "悌": {
   "reading": "ti4",
@@ -7451,6 +8566,12 @@
   "heteronym": false,
   "n": 14
  },
+ "皮": {
+  "reading": "pi2",
+  "d": 1.0,
+  "heteronym": false,
+  "n": 15
+ },
  "雳": {
   "reading": "li4",
   "d": 1.0,
@@ -7461,7 +8582,7 @@
   "reading": "mu4",
   "d": 1.0,
   "heteronym": false,
-  "n": 63
+  "n": 70
  },
  "嗣": {
   "reading": "si4",
@@ -7475,14 +8596,14 @@
   "heteronym": false,
   "n": 8
  },
+ "鹿": {
+  "reading": "lu4",
+  "d": 1.0,
+  "heteronym": true,
+  "n": 33
+ },
  "遨": {
   "reading": "ao2",
-  "d": 1.0,
-  "heteronym": false,
-  "n": 5
- },
- "关": {
-  "reading": "guan1",
   "d": 1.0,
   "heteronym": false,
   "n": 5
@@ -7509,7 +8630,7 @@
   "reading": "lv4",
   "d": 1.0,
   "heteronym": false,
-  "n": 14
+  "n": 16
  },
  "阅": {
   "reading": "yue4",
@@ -7533,7 +8654,7 @@
   "reading": "long2",
   "d": 1.0,
   "heteronym": true,
-  "n": 2
+  "n": 4
  },
  "跞": {
   "reading": "li4",
@@ -7545,13 +8666,7 @@
   "reading": "ji2",
   "d": 1.0,
   "heteronym": false,
-  "n": 8
- },
- "支": {
-  "reading": "zhi1",
-  "d": 1.0,
-  "heteronym": true,
-  "n": 3
+  "n": 9
  },
  "里": {
   "reading": "li3",
@@ -7583,6 +8698,18 @@
   "heteronym": false,
   "n": 21
  },
+ "边": {
+  "reading": "bian1",
+  "d": 1.0,
+  "heteronym": true,
+  "n": 44
+ },
+ "葉": {
+  "reading": "ye4",
+  "d": 1.0,
+  "heteronym": true,
+  "n": 11
+ },
  "偉": {
   "reading": "wei3",
   "d": 1.0,
@@ -7613,12 +8740,6 @@
   "heteronym": true,
   "n": 4
  },
- "居": {
-  "reading": "ju1",
-  "d": 1.0,
-  "heteronym": true,
-  "n": 16
- },
  "浙": {
   "reading": "zhe4",
   "d": 1.0,
@@ -7630,12 +8751,6 @@
   "d": 1.0,
   "heteronym": true,
   "n": 63
- },
- "芮": {
-  "reading": "rui4",
-  "d": 1.0,
-  "heteronym": true,
-  "n": 81
  },
  "莲": {
   "reading": "lian2",
@@ -7649,11 +8764,11 @@
   "heteronym": true,
   "n": 28
  },
- "于": {
-  "reading": "yu2",
+ "宫": {
+  "reading": "gong1",
   "d": 1.0,
-  "heteronym": true,
-  "n": 48
+  "heteronym": false,
+  "n": 42
  },
  "铂": {
   "reading": "bo2",
@@ -7661,14 +8776,14 @@
   "heteronym": false,
   "n": 38
  },
+ "雒": {
+  "reading": "luo4",
+  "d": 1.0,
+  "heteronym": false,
+  "n": 8
+ },
  "語": {
   "reading": "yu3",
-  "d": 1.0,
-  "heteronym": true,
-  "n": 1
- },
- "查": {
-  "reading": "cha2",
   "d": 1.0,
   "heteronym": true,
   "n": 1
@@ -7685,24 +8800,6 @@
   "heteronym": false,
   "n": 5
  },
- "季": {
-  "reading": "ji4",
-  "d": 1.0,
-  "heteronym": false,
-  "n": 33
- },
- "孔": {
-  "reading": "kong3",
-  "d": 1.0,
-  "heteronym": false,
-  "n": 8
- },
- "丘": {
-  "reading": "qiu1",
-  "d": 1.0,
-  "heteronym": false,
-  "n": 12
- },
  "帝": {
   "reading": "di4",
   "d": 1.0,
@@ -7715,17 +8812,17 @@
   "heteronym": true,
   "n": 1
  },
+ "归": {
+  "reading": "gui1",
+  "d": 1.0,
+  "heteronym": false,
+  "n": 2
+ },
  "羲": {
   "reading": "xi1",
   "d": 1.0,
   "heteronym": false,
   "n": 62
- },
- "湛": {
-  "reading": "zhan4",
-  "d": 1.0,
-  "heteronym": true,
-  "n": 48
  },
  "耘": {
   "reading": "yun2",
@@ -7739,12 +8836,6 @@
   "heteronym": false,
   "n": 10
  },
- "胡": {
-  "reading": "hu2",
-  "d": 1.0,
-  "heteronym": false,
-  "n": 17
- },
  "美": {
   "reading": "mei3",
   "d": 1.0,
@@ -7756,12 +8847,6 @@
   "d": 1.0,
   "heteronym": false,
   "n": 1
- },
- "樊": {
-  "reading": "fan2",
-  "d": 1.0,
-  "heteronym": true,
-  "n": 16
  },
  "榆": {
   "reading": "yu2",
@@ -7797,13 +8882,31 @@
   "reading": "cong2",
   "d": 1.0,
   "heteronym": false,
-  "n": 30
+  "n": 61
+ },
+ "席": {
+  "reading": "xi2",
+  "d": 1.0,
+  "heteronym": false,
+  "n": 55
+ },
+ "商": {
+  "reading": "shang1",
+  "d": 1.0,
+  "heteronym": false,
+  "n": 45
  },
  "潍": {
   "reading": "wei2",
   "d": 1.0,
   "heteronym": false,
   "n": 6
+ },
+ "臧": {
+  "reading": "zang1",
+  "d": 1.0,
+  "heteronym": true,
+  "n": 53
  },
  "苇": {
   "reading": "wei3",
@@ -7835,17 +8938,17 @@
   "heteronym": false,
   "n": 1
  },
- "钱": {
-  "reading": "qian2",
-  "d": 1.0,
-  "heteronym": false,
-  "n": 21
- },
  "旺": {
   "reading": "wang4",
   "d": 1.0,
   "heteronym": false,
   "n": 50
+ },
+ "买": {
+  "reading": "mai3",
+  "d": 1.0,
+  "heteronym": false,
+  "n": 2
  },
  "柊": {
   "reading": "zhong1",
@@ -7901,6 +9004,12 @@
   "heteronym": true,
   "n": 22
  },
+ "扶": {
+  "reading": "fu2",
+  "d": 1.0,
+  "heteronym": true,
+  "n": 9
+ },
  "罡": {
   "reading": "gang1",
   "d": 1.0,
@@ -7912,12 +9021,6 @@
   "d": 1.0,
   "heteronym": true,
   "n": 30
- },
- "商": {
-  "reading": "shang1",
-  "d": 1.0,
-  "heteronym": false,
-  "n": 5
  },
  "慢": {
   "reading": "man4",
@@ -7935,19 +9038,13 @@
   "reading": "xi1",
   "d": 1.0,
   "heteronym": false,
-  "n": 6
+  "n": 33
  },
  "浴": {
   "reading": "yu4",
   "d": 1.0,
   "heteronym": false,
   "n": 5
- },
- "鲁": {
-  "reading": "lu3",
-  "d": 1.0,
-  "heteronym": false,
-  "n": 28
  },
  "伶": {
   "reading": "ling2",
@@ -7991,6 +9088,12 @@
   "heteronym": false,
   "n": 12
  },
+ "苌": {
+  "reading": "chang2",
+  "d": 1.0,
+  "heteronym": false,
+  "n": 2
+ },
  "骄": {
   "reading": "jiao1",
   "d": 1.0,
@@ -8021,17 +9124,23 @@
   "heteronym": false,
   "n": 1
  },
+ "黑": {
+  "reading": "hei1",
+  "d": 1.0,
+  "heteronym": false,
+  "n": 2
+ },
+ "简": {
+  "reading": "jian3",
+  "d": 1.0,
+  "heteronym": false,
+  "n": 66
+ },
  "瑛": {
   "reading": "ying1",
   "d": 1.0,
   "heteronym": false,
   "n": 7
- },
- "寿": {
-  "reading": "shou4",
-  "d": 1.0,
-  "heteronym": false,
-  "n": 3
  },
  "丙": {
   "reading": "bing3",
@@ -8039,23 +9148,35 @@
   "heteronym": true,
   "n": 10
  },
+ "储": {
+  "reading": "chu3",
+  "d": 1.0,
+  "heteronym": false,
+  "n": 41
+ },
  "矾": {
   "reading": "fan2",
   "d": 1.0,
   "heteronym": false,
   "n": 2
  },
- "井": {
-  "reading": "jing3",
-  "d": 1.0,
-  "heteronym": true,
-  "n": 6
- },
  "肯": {
   "reading": "ken3",
   "d": 1.0,
   "heteronym": false,
   "n": 2
+ },
+ "危": {
+  "reading": "wei1",
+  "d": 1.0,
+  "heteronym": false,
+  "n": 17
+ },
+ "初": {
+  "reading": "chu1",
+  "d": 1.0,
+  "heteronym": false,
+  "n": 61
  },
  "卉": {
   "reading": "hui4",
@@ -8068,12 +9189,6 @@
   "d": 1.0,
   "heteronym": false,
   "n": 7
- },
- "尉": {
-  "reading": "wei4",
-  "d": 1.0,
-  "heteronym": true,
-  "n": 21
  },
  "娜": {
   "reading": "na4",
@@ -8091,7 +9206,7 @@
   "reading": "ni2",
   "d": 1.0,
   "heteronym": true,
-  "n": 3
+  "n": 4
  },
  "近": {
   "reading": "jin4",
@@ -8116,12 +9231,6 @@
   "d": 1.0,
   "heteronym": false,
   "n": 22
- },
- "沈": {
-  "reading": "shen3",
-  "d": 1.0,
-  "heteronym": true,
-  "n": 38
  },
  "皜": {
   "reading": "hao4",
@@ -8163,7 +9272,7 @@
   "reading": "ku4",
   "d": 1.0,
   "heteronym": false,
-  "n": 2
+  "n": 5
  },
  "嵘": {
   "reading": "rong2",
@@ -8175,7 +9284,7 @@
   "reading": "mu4",
   "d": 1.0,
   "heteronym": false,
-  "n": 77
+  "n": 83
  },
  "鹭": {
   "reading": "lu4",
@@ -8189,17 +9298,23 @@
   "heteronym": false,
   "n": 8
  },
- "鹿": {
-  "reading": "lu4",
+ "沃": {
+  "reading": "wo4",
   "d": 1.0,
-  "heteronym": true,
-  "n": 14
+  "heteronym": false,
+  "n": 3
  },
  "鱼": {
   "reading": "yu2",
   "d": 1.0,
   "heteronym": false,
-  "n": 11
+  "n": 12
+ },
+ "郎": {
+  "reading": "lang2",
+  "d": 1.0,
+  "heteronym": true,
+  "n": 25
  },
  "龑": {
   "reading": "yan3",
@@ -8223,7 +9338,7 @@
   "reading": "bin1",
   "d": 1.0,
   "heteronym": false,
-  "n": 17
+  "n": 23
  },
  "写": {
   "reading": "xie3",
@@ -8255,11 +9370,17 @@
   "heteronym": true,
   "n": 46
  },
+ "鄭": {
+  "reading": "zheng4",
+  "d": 1.0,
+  "heteronym": false,
+  "n": 8
+ },
  "豆": {
   "reading": "dou4",
   "d": 1.0,
   "heteronym": false,
-  "n": 6
+  "n": 10
  },
  "榛": {
   "reading": "zhen1",
@@ -8278,6 +9399,12 @@
   "d": 1.0,
   "heteronym": true,
   "n": 9
+ },
+ "忙": {
+  "reading": "mang2",
+  "d": 1.0,
+  "heteronym": false,
+  "n": 1
  },
  "棵": {
   "reading": "ke1",
@@ -8315,11 +9442,17 @@
   "heteronym": false,
   "n": 36
  },
+ "别": {
+  "reading": "bie2",
+  "d": 1.0,
+  "heteronym": true,
+  "n": 9
+ },
  "薄": {
   "reading": "bo2",
   "d": 1.0,
   "heteronym": true,
-  "n": 6,
+  "n": 17,
   "overridden": true
  },
  "僖": {
@@ -8328,17 +9461,11 @@
   "heteronym": false,
   "n": 8
  },
- "闵": {
-  "reading": "min3",
-  "d": 1.0,
-  "heteronym": false,
-  "n": 9
- },
  "客": {
   "reading": "ke4",
   "d": 1.0,
   "heteronym": true,
-  "n": 1
+  "n": 2
  },
  "雲": {
   "reading": "yun2",
@@ -8374,7 +9501,7 @@
   "reading": "shi4",
   "d": 1.0,
   "heteronym": true,
-  "n": 7
+  "n": 9
  },
  "扩": {
   "reading": "kuo4",
@@ -8416,19 +9543,13 @@
   "reading": "jian3",
   "d": 1.0,
   "heteronym": false,
-  "n": 1
+  "n": 2
  },
  "箬": {
   "reading": "ruo4",
   "d": 1.0,
   "heteronym": true,
   "n": 1
- },
- "范": {
-  "reading": "fan4",
-  "d": 1.0,
-  "heteronym": false,
-  "n": 13
  },
  "晚": {
   "reading": "wan3",
@@ -8448,12 +9569,6 @@
   "heteronym": true,
   "n": 13
  },
- "曲": {
-  "reading": "qu1",
-  "d": 1.0,
-  "heteronym": true,
-  "n": 8
- },
  "钇": {
   "reading": "yi3",
   "d": 1.0,
@@ -8464,7 +9579,13 @@
   "reading": "yi4",
   "d": 1.0,
   "heteronym": false,
-  "n": 51
+  "n": 55
+ },
+ "后": {
+  "reading": "hou4",
+  "d": 1.0,
+  "heteronym": false,
+  "n": 12
  },
  "涣": {
   "reading": "huan4",
@@ -8472,11 +9593,11 @@
   "heteronym": true,
   "n": 9
  },
- "滕": {
-  "reading": "teng2",
+ "户": {
+  "reading": "hu4",
   "d": 1.0,
   "heteronym": false,
-  "n": 11
+  "n": 5
  },
  "遂": {
   "reading": "sui4",
@@ -8502,11 +9623,23 @@
   "heteronym": false,
   "n": 2
  },
+ "宦": {
+  "reading": "huan4",
+  "d": 1.0,
+  "heteronym": false,
+  "n": 4
+ },
  "意": {
   "reading": "yi4",
   "d": 1.0,
   "heteronym": true,
   "n": 98
+ },
+ "索": {
+  "reading": "suo3",
+  "d": 1.0,
+  "heteronym": false,
+  "n": 9
  },
  "咏": {
   "reading": "yong3",
@@ -8514,11 +9647,11 @@
   "heteronym": false,
   "n": 52
  },
- "吴": {
-  "reading": "wu2",
+ "巢": {
+  "reading": "chao2",
   "d": 1.0,
   "heteronym": true,
-  "n": 25
+  "n": 8
  },
  "我": {
   "reading": "wo3",
@@ -8536,7 +9669,7 @@
   "reading": "zong4",
   "d": 1.0,
   "heteronym": false,
-  "n": 5
+  "n": 6
  },
  "骧": {
   "reading": "xiang1",
@@ -8556,17 +9689,11 @@
   "heteronym": true,
   "n": 5
  },
- "谢": {
-  "reading": "xie4",
-  "d": 1.0,
-  "heteronym": false,
-  "n": 9
- },
  "吾": {
   "reading": "wu2",
   "d": 1.0,
   "heteronym": true,
-  "n": 9
+  "n": 10
  },
  "汛": {
   "reading": "xun4",
@@ -8610,23 +9737,11 @@
   "heteronym": false,
   "n": 12
  },
- "练": {
-  "reading": "lian4",
-  "d": 1.0,
-  "heteronym": false,
-  "n": 2
- },
  "导": {
   "reading": "dao3",
   "d": 1.0,
   "heteronym": false,
   "n": 1
- },
- "储": {
-  "reading": "chu3",
-  "d": 1.0,
-  "heteronym": false,
-  "n": 13
  },
  "儿": {
   "reading": "er2",
@@ -8639,6 +9754,12 @@
   "d": 1.0,
   "heteronym": false,
   "n": 10
+ },
+ "卜": {
+  "reading": "bu3",
+  "d": 1.0,
+  "heteronym": true,
+  "n": 56
  },
  "飏": {
   "reading": "yang2",
@@ -8676,6 +9797,12 @@
   "heteronym": false,
   "n": 2
  },
+ "冷": {
+  "reading": "leng3",
+  "d": 1.0,
+  "heteronym": true,
+  "n": 48
+ },
  "炟": {
   "reading": "da2",
   "d": 1.0,
@@ -8700,17 +9827,23 @@
   "heteronym": true,
   "n": 40
  },
- "俞": {
-  "reading": "yu2",
+ "郦": {
+  "reading": "li4",
   "d": 1.0,
-  "heteronym": true,
-  "n": 36
+  "heteronym": false,
+  "n": 11
  },
  "宿": {
   "reading": "su4",
   "d": 1.0,
   "heteronym": true,
-  "n": 1
+  "n": 9
+ },
+ "茆": {
+  "reading": "mao2",
+  "d": 1.0,
+  "heteronym": true,
+  "n": 14
  },
  "擎": {
   "reading": "qing2",
@@ -8734,7 +9867,7 @@
   "reading": "ao2",
   "d": 1.0,
   "heteronym": true,
-  "n": 12
+  "n": 37
  },
  "镝": {
   "reading": "di1",
@@ -8802,17 +9935,11 @@
   "heteronym": false,
   "n": 3
  },
- "苑": {
-  "reading": "yuan4",
-  "d": 1.0,
-  "heteronym": true,
-  "n": 10
- },
- "伍": {
-  "reading": "wu3",
+ "诸": {
+  "reading": "zhu1",
   "d": 1.0,
   "heteronym": false,
-  "n": 7
+  "n": 29
  },
  "姝": {
   "reading": "shu1",
@@ -8832,11 +9959,23 @@
   "heteronym": false,
   "n": 8
  },
+ "计": {
+  "reading": "ji4",
+  "d": 1.0,
+  "heteronym": false,
+  "n": 17
+ },
  "郡": {
   "reading": "jun4",
   "d": 1.0,
   "heteronym": false,
   "n": 26
+ },
+ "阚": {
+  "reading": "han3",
+  "d": 1.0,
+  "heteronym": true,
+  "n": 23
  },
  "镕": {
   "reading": "rong2",
@@ -8867,12 +10006,6 @@
   "d": 1.0,
   "heteronym": false,
   "n": 5
- },
- "简": {
-  "reading": "jian3",
-  "d": 1.0,
-  "heteronym": false,
-  "n": 32
  },
  "值": {
   "reading": "zhi2",
@@ -8920,13 +10053,7 @@
   "reading": "xu4",
   "d": 1.0,
   "heteronym": false,
-  "n": 12
- },
- "瞿": {
-  "reading": "qu2",
-  "d": 1.0,
-  "heteronym": true,
-  "n": 2
+  "n": 17
  },
  "执": {
   "reading": "zhi2",
@@ -8934,23 +10061,11 @@
   "heteronym": false,
   "n": 15
  },
- "覃": {
-  "reading": "tan2",
-  "d": 1.0,
-  "heteronym": true,
-  "n": 8
- },
  "岷": {
   "reading": "min2",
   "d": 1.0,
   "heteronym": false,
   "n": 9
- },
- "夷": {
-  "reading": "yi2",
-  "d": 1.0,
-  "heteronym": false,
-  "n": 10
  },
  "柄": {
   "reading": "bing3",
@@ -9048,11 +10163,11 @@
   "heteronym": true,
   "n": 1
  },
- "仝": {
-  "reading": "tong2",
+ "萧": {
+  "reading": "xiao1",
   "d": 1.0,
   "heteronym": false,
-  "n": 1
+  "n": 45
  },
  "黔": {
   "reading": "qian2",
@@ -9066,12 +10181,6 @@
   "heteronym": false,
   "n": 2
  },
- "殷": {
-  "reading": "yin1",
-  "d": 1.0,
-  "heteronym": true,
-  "n": 18
- },
  "婴": {
   "reading": "ying1",
   "d": 1.0,
@@ -9083,12 +10192,6 @@
   "d": 1.0,
   "heteronym": true,
   "n": 15
- },
- "尹": {
-  "reading": "yin3",
-  "d": 1.0,
-  "heteronym": true,
-  "n": 32
  },
  "味": {
   "reading": "wei4",
@@ -9132,6 +10235,12 @@
   "heteronym": false,
   "n": 5
  },
+ "査": {
+  "reading": "zha1",
+  "d": 1.0,
+  "heteronym": false,
+  "n": 1
+ },
  "忺": {
   "reading": "xian1",
   "d": 1.0,
@@ -9144,6 +10253,12 @@
   "heteronym": true,
   "n": 7,
   "overridden": true
+ },
+ "昝": {
+  "reading": "zan3",
+  "d": 1.0,
+  "heteronym": false,
+  "n": 7
  },
  "汭": {
   "reading": "rui4",
@@ -9163,6 +10278,12 @@
   "heteronym": false,
   "n": 27
  },
+ "贲": {
+  "reading": "ben1",
+  "d": 1.0,
+  "heteronym": true,
+  "n": 2
+ },
  "莺": {
   "reading": "ying1",
   "d": 1.0,
@@ -9174,12 +10295,6 @@
   "d": 1.0,
   "heteronym": true,
   "n": 3
- },
- "唐": {
-  "reading": "tang2",
-  "d": 1.0,
-  "heteronym": false,
-  "n": 38
  },
  "渲": {
   "reading": "xuan4",
@@ -9205,12 +10320,6 @@
   "heteronym": false,
   "n": 2
  },
- "武": {
-  "reading": "wu3",
-  "d": 1.0,
-  "heteronym": false,
-  "n": 44
- },
  "婕": {
   "reading": "jie2",
   "d": 1.0,
@@ -9234,6 +10343,12 @@
   "d": 1.0,
   "heteronym": false,
   "n": 9
+ },
+ "邴": {
+  "reading": "bing3",
+  "d": 1.0,
+  "heteronym": false,
+  "n": 6
  },
  "因": {
   "reading": "yin1",
@@ -9271,29 +10386,17 @@
   "heteronym": false,
   "n": 2
  },
- "祝": {
-  "reading": "zhu4",
-  "d": 1.0,
-  "heteronym": true,
-  "n": 8
- },
- "占": {
-  "reading": "zhan4",
-  "d": 1.0,
-  "heteronym": true,
-  "n": 9
- },
  "采": {
   "reading": "cai3",
   "d": 1.0,
   "heteronym": true,
   "n": 7
  },
- "毕": {
-  "reading": "bi4",
+ "芦": {
+  "reading": "lu2",
   "d": 1.0,
-  "heteronym": false,
-  "n": 4
+  "heteronym": true,
+  "n": 23
  },
  "戊": {
   "reading": "wu4",
@@ -9335,7 +10438,7 @@
   "reading": "lu4",
   "d": 1.0,
   "heteronym": false,
-  "n": 15
+  "n": 17
  },
  "玳": {
   "reading": "dai4",
@@ -9355,11 +10458,11 @@
   "heteronym": false,
   "n": 10
  },
- "珠": {
-  "reading": "zhu1",
+ "慎": {
+  "reading": "shen4",
   "d": 1.0,
-  "heteronym": false,
-  "n": 6
+  "heteronym": true,
+  "n": 17
  },
  "聰": {
   "reading": "cong1",
@@ -9373,12 +10476,6 @@
   "heteronym": false,
   "n": 3
  },
- "甄": {
-  "reading": "zhen1",
-  "d": 1.0,
-  "heteronym": true,
-  "n": 4
- },
  "旎": {
   "reading": "ni3",
   "d": 1.0,
@@ -9389,7 +10486,7 @@
   "reading": "jie4",
   "d": 1.0,
   "heteronym": true,
-  "n": 11
+  "n": 13
  },
  "述": {
   "reading": "shu4",
@@ -9431,7 +10528,7 @@
   "reading": "qi3",
   "d": 1.0,
   "heteronym": true,
-  "n": 8
+  "n": 9
  },
  "衿": {
   "reading": "jin1",
@@ -9475,12 +10572,6 @@
   "heteronym": false,
   "n": 14
  },
- "慎": {
-  "reading": "shen4",
-  "d": 1.0,
-  "heteronym": true,
-  "n": 15
- },
  "柣": {
   "reading": "zhi4",
   "d": 1.0,
@@ -9509,7 +10600,7 @@
   "reading": "dun4",
   "d": 1.0,
   "heteronym": true,
-  "n": 3
+  "n": 5
  },
  "翥": {
   "reading": "zhu4",
@@ -9535,23 +10626,11 @@
   "heteronym": true,
   "n": 15
  },
- "薛": {
-  "reading": "xue1",
+ "贡": {
+  "reading": "gong4",
   "d": 1.0,
   "heteronym": false,
-  "n": 7
- },
- "郦": {
-  "reading": "li4",
-  "d": 1.0,
-  "heteronym": false,
-  "n": 2
- },
- "渠": {
-  "reading": "qu2",
-  "d": 1.0,
-  "heteronym": true,
-  "n": 9
+  "n": 8
  },
  "佛": {
   "reading": "fo2",
@@ -9565,18 +10644,6 @@
   "d": 1.0,
   "heteronym": false,
   "n": 1
- },
- "萧": {
-  "reading": "xiao1",
-  "d": 1.0,
-  "heteronym": false,
-  "n": 24
- },
- "初": {
-  "reading": "chu1",
-  "d": 1.0,
-  "heteronym": false,
-  "n": 51
  },
  "筝": {
   "reading": "zheng1",
@@ -9600,7 +10667,7 @@
   "reading": "gao3",
   "d": 1.0,
   "heteronym": false,
-  "n": 4
+  "n": 6
  },
  "芬": {
   "reading": "fen1",
@@ -9656,12 +10723,6 @@
   "heteronym": false,
   "n": 2
  },
- "战": {
-  "reading": "zhan4",
-  "d": 1.0,
-  "heteronym": false,
-  "n": 8
- },
  "袆": {
   "reading": "hui1",
   "d": 1.0,
@@ -9674,6 +10735,24 @@
   "heteronym": false,
   "n": 12
  },
+ "疏": {
+  "reading": "shu1",
+  "d": 1.0,
+  "heteronym": false,
+  "n": 6
+ },
+ "职": {
+  "reading": "zhi2",
+  "d": 1.0,
+  "heteronym": false,
+  "n": 2
+ },
+ "化": {
+  "reading": "hua4",
+  "d": 1.0,
+  "heteronym": true,
+  "n": 13
+ },
  "贞": {
   "reading": "zhen1",
   "d": 1.0,
@@ -9684,7 +10763,7 @@
   "reading": "pu2",
   "d": 1.0,
   "heteronym": false,
-  "n": 5
+  "n": 15
  },
  "弦": {
   "reading": "xian2",
@@ -9764,6 +10843,12 @@
   "heteronym": true,
   "n": 16
  },
+ "衛": {
+  "reading": "wei4",
+  "d": 1.0,
+  "heteronym": false,
+  "n": 1
+ },
  "妙": {
   "reading": "miao4",
   "d": 1.0,
@@ -9788,11 +10873,23 @@
   "heteronym": false,
   "n": 3
  },
+ "亢": {
+  "reading": "kang4",
+  "d": 1.0,
+  "heteronym": true,
+  "n": 4
+ },
  "岗": {
   "reading": "gang3",
   "d": 1.0,
   "heteronym": true,
   "n": 3
+ },
+ "湯": {
+  "reading": "tang1",
+  "d": 1.0,
+  "heteronym": true,
+  "n": 2
  },
  "諾": {
   "reading": "nuo4",
@@ -9806,17 +10903,17 @@
   "heteronym": false,
   "n": 7
  },
+ "鍾": {
+  "reading": "zhong1",
+  "d": 1.0,
+  "heteronym": false,
+  "n": 8
+ },
  "懷": {
   "reading": "huai2",
   "d": 1.0,
   "heteronym": false,
   "n": 1
- },
- "马": {
-  "reading": "ma3",
-  "d": 1.0,
-  "heteronym": false,
-  "n": 17
  },
  "枕": {
   "reading": "zhen3",
@@ -9854,17 +10951,17 @@
   "heteronym": false,
   "n": 24
  },
- "邵": {
-  "reading": "shao4",
-  "d": 1.0,
-  "heteronym": false,
-  "n": 22
- },
  "俏": {
   "reading": "qiao4",
   "d": 1.0,
   "heteronym": true,
   "n": 2
+ },
+ "么": {
+  "reading": "yao1",
+  "d": 1.0,
+  "heteronym": true,
+  "n": 3
  },
  "瑨": {
   "reading": "jin4",
@@ -9876,6 +10973,12 @@
   "reading": "jiu3",
   "d": 1.0,
   "heteronym": false,
+  "n": 5
+ },
+ "位": {
+  "reading": "wei4",
+  "d": 1.0,
+  "heteronym": true,
   "n": 5
  },
  "绘": {
@@ -9890,17 +10993,17 @@
   "heteronym": false,
   "n": 4
  },
- "苗": {
-  "reading": "miao2",
+ "贠": {
+  "reading": "yuan2",
   "d": 1.0,
   "heteronym": false,
-  "n": 21
+  "n": 6
  },
- "赵": {
-  "reading": "zhao4",
+ "养": {
+  "reading": "yang3",
   "d": 1.0,
   "heteronym": false,
-  "n": 24
+  "n": 5
  },
  "抒": {
   "reading": "shu1",
@@ -9919,6 +11022,12 @@
   "d": 1.0,
   "heteronym": false,
   "n": 3
+ },
+ "郜": {
+  "reading": "gao4",
+  "d": 1.0,
+  "heteronym": false,
+  "n": 9
  },
  "蔼": {
   "reading": "ai3",
@@ -9954,13 +11063,7 @@
   "reading": "ju4",
   "d": 1.0,
   "heteronym": true,
-  "n": 6
- },
- "艾": {
-  "reading": "ai4",
-  "d": 1.0,
-  "heteronym": true,
-  "n": 42
+  "n": 8
  },
  "梵": {
   "reading": "fan4",
@@ -9973,6 +11076,12 @@
   "d": 1.0,
   "heteronym": true,
   "n": 29
+ },
+ "部": {
+  "reading": "bu4",
+  "d": 1.0,
+  "heteronym": true,
+  "n": 1
  },
  "幽": {
   "reading": "you1",
@@ -10002,6 +11111,12 @@
   "reading": "yan2",
   "d": 1.0,
   "heteronym": true,
+  "n": 2
+ },
+ "莊": {
+  "reading": "zhuang1",
+  "d": 1.0,
+  "heteronym": false,
   "n": 2
  },
  "穎": {
@@ -10034,12 +11149,6 @@
   "heteronym": false,
   "n": 5
  },
- "韩": {
-  "reading": "han2",
-  "d": 1.0,
-  "heteronym": false,
-  "n": 36
- },
  "忱": {
   "reading": "chen2",
   "d": 1.0,
@@ -10050,7 +11159,7 @@
   "reading": "xi2",
   "d": 1.0,
   "heteronym": false,
-  "n": 3
+  "n": 5
  },
  "滟": {
   "reading": "yan4",
@@ -10076,6 +11185,12 @@
   "heteronym": false,
   "n": 5
  },
+ "區": {
+  "reading": "qu1",
+  "d": 1.0,
+  "heteronym": true,
+  "n": 3
+ },
  "棽": {
   "reading": "shen1",
   "d": 1.0,
@@ -10094,11 +11209,23 @@
   "heteronym": false,
   "n": 5
  },
+ "税": {
+  "reading": "shui4",
+  "d": 1.0,
+  "heteronym": true,
+  "n": 6
+ },
  "垄": {
   "reading": "long3",
   "d": 1.0,
   "heteronym": false,
   "n": 1
+ },
+ "楊": {
+  "reading": "yang2",
+  "d": 1.0,
+  "heteronym": false,
+  "n": 11
  },
  "笠": {
   "reading": "li4",
@@ -10111,12 +11238,6 @@
   "d": 1.0,
   "heteronym": true,
   "n": 1
- },
- "琚": {
-  "reading": "ju1",
-  "d": 1.0,
-  "heteronym": false,
-  "n": 8
  },
  "陌": {
   "reading": "mo4",
@@ -10148,18 +11269,6 @@
   "heteronym": false,
   "n": 4
  },
- "过": {
-  "reading": "guo4",
-  "d": 1.0,
-  "heteronym": true,
-  "n": 2
- },
- "卢": {
-  "reading": "lu2",
-  "d": 1.0,
-  "heteronym": false,
-  "n": 10
- },
  "谊": {
   "reading": "yi4",
   "d": 1.0,
@@ -10184,23 +11293,17 @@
   "heteronym": false,
   "n": 8
  },
- "竺": {
-  "reading": "zhu2",
+ "菅": {
+  "reading": "jian1",
   "d": 1.0,
   "heteronym": true,
-  "n": 11
+  "n": 4
  },
  "璧": {
   "reading": "bi4",
   "d": 1.0,
   "heteronym": false,
   "n": 5
- },
- "栗": {
-  "reading": "li4",
-  "d": 1.0,
-  "heteronym": true,
-  "n": 7
  },
  "翡": {
   "reading": "fei3",
@@ -10225,6 +11328,18 @@
   "d": 1.0,
   "heteronym": true,
   "n": 9
+ },
+ "零": {
+  "reading": "ling2",
+  "d": 1.0,
+  "heteronym": true,
+  "n": 4
+ },
+ "冮": {
+  "reading": "gang1",
+  "d": 1.0,
+  "heteronym": false,
+  "n": 1
  },
  "宴": {
   "reading": "yan4",
@@ -10254,13 +11369,7 @@
   "reading": "sa4",
   "d": 1.0,
   "heteronym": false,
-  "n": 3
- },
- "杜": {
-  "reading": "du4",
-  "d": 1.0,
-  "heteronym": true,
-  "n": 8
+  "n": 5
  },
  "琤": {
   "reading": "cheng1",
@@ -10292,6 +11401,12 @@
   "heteronym": true,
   "n": 1
  },
+ "鄂": {
+  "reading": "e4",
+  "d": 1.0,
+  "heteronym": false,
+  "n": 3
+ },
  "末": {
   "reading": "mo4",
   "d": 1.0,
@@ -10316,6 +11431,12 @@
   "heteronym": false,
   "n": 1
  },
+ "班": {
+  "reading": "ban1",
+  "d": 1.0,
+  "heteronym": false,
+  "n": 13
+ },
  "芹": {
   "reading": "qin2",
   "d": 1.0,
@@ -10327,6 +11448,12 @@
   "d": 1.0,
   "heteronym": true,
   "n": 8
+ },
+ "許": {
+  "reading": "xu3",
+  "d": 1.0,
+  "heteronym": true,
+  "n": 5
  },
  "祐": {
   "reading": "you4",
@@ -10350,19 +11477,13 @@
   "reading": "yuan2",
   "d": 1.0,
   "heteronym": true,
-  "n": 4
+  "n": 6
  },
  "囝": {
   "reading": "jian3",
   "d": 1.0,
   "heteronym": true,
   "n": 1
- },
- "姚": {
-  "reading": "yao2",
-  "d": 1.0,
-  "heteronym": true,
-  "n": 9
  },
  "畋": {
   "reading": "tian2",
@@ -10393,12 +11514,6 @@
   "d": 1.0,
   "heteronym": true,
   "n": 20
- },
- "潘": {
-  "reading": "pan1",
-  "d": 1.0,
-  "heteronym": true,
-  "n": 12
  },
  "烔": {
   "reading": "tong2",
@@ -10484,12 +11599,6 @@
   "heteronym": false,
   "n": 2
  },
- "疏": {
-  "reading": "shu1",
-  "d": 1.0,
-  "heteronym": false,
-  "n": 2
- },
  "影": {
   "reading": "ying3",
   "d": 1.0,
@@ -10520,12 +11629,6 @@
   "heteronym": true,
   "n": 4
  },
- "封": {
-  "reading": "feng1",
-  "d": 1.0,
-  "heteronym": true,
-  "n": 2
- },
  "娉": {
   "reading": "ping1",
   "d": 1.0,
@@ -10537,6 +11640,12 @@
   "d": 1.0,
   "heteronym": true,
   "n": 6
+ },
+ "扈": {
+  "reading": "hu4",
+  "d": 1.0,
+  "heteronym": false,
+  "n": 2
  },
  "暖": {
   "reading": "nuan3",
@@ -10552,6 +11661,12 @@
  },
  "棒": {
   "reading": "bang4",
+  "d": 1.0,
+  "heteronym": false,
+  "n": 4
+ },
+ "禚": {
+  "reading": "zhuo2",
   "d": 1.0,
   "heteronym": false,
   "n": 4
@@ -10573,6 +11688,18 @@
   "d": 1.0,
   "heteronym": true,
   "n": 3
+ },
+ "衣": {
+  "reading": "yi1",
+  "d": 1.0,
+  "heteronym": true,
+  "n": 14
+ },
+ "晁": {
+  "reading": "chao2",
+  "d": 1.0,
+  "heteronym": true,
+  "n": 23
  },
  "笔": {
   "reading": "bi3",
@@ -10644,7 +11771,25 @@
   "reading": "li4",
   "d": 1.0,
   "heteronym": false,
-  "n": 1
+  "n": 2
+ },
+ "宓": {
+  "reading": "mi4",
+  "d": 1.0,
+  "heteronym": true,
+  "n": 10
+ },
+ "巴": {
+  "reading": "ba1",
+  "d": 1.0,
+  "heteronym": false,
+  "n": 9
+ },
+ "勾": {
+  "reading": "gou1",
+  "d": 1.0,
+  "heteronym": true,
+  "n": 3
  },
  "汀": {
   "reading": "ting1",
@@ -10676,6 +11821,12 @@
   "heteronym": false,
   "n": 1
  },
+ "冶": {
+  "reading": "ye3",
+  "d": 1.0,
+  "heteronym": false,
+  "n": 4
+ },
  "洞": {
   "reading": "dong4",
   "d": 1.0,
@@ -10687,6 +11838,12 @@
   "d": 1.0,
   "heteronym": false,
   "n": 1
+ },
+ "於": {
+  "reading": "yu2",
+  "d": 1.0,
+  "heteronym": true,
+  "n": 17
  },
  "畔": {
   "reading": "pan4",
@@ -10718,11 +11875,12 @@
   "heteronym": false,
   "n": 16
  },
- "零": {
-  "reading": "ling2",
+ "秘": {
+  "reading": "bi4",
   "d": 1.0,
   "heteronym": true,
-  "n": 1
+  "n": 1,
+  "overridden": true
  },
  "邈": {
   "reading": "miao3",
@@ -10742,17 +11900,17 @@
   "heteronym": true,
   "n": 2
  },
+ "阙": {
+  "reading": "que1",
+  "d": 1.0,
+  "heteronym": true,
+  "n": 13
+ },
  "鲸": {
   "reading": "jing1",
   "d": 1.0,
   "heteronym": false,
   "n": 2
- },
- "裴": {
-  "reading": "pei2",
-  "d": 1.0,
-  "heteronym": true,
-  "n": 8
  },
  "霈": {
   "reading": "pei4",
@@ -10766,17 +11924,36 @@
   "heteronym": false,
   "n": 2
  },
+ "謝": {
+  "reading": "xie4",
+  "d": 1.0,
+  "heteronym": false,
+  "n": 8
+ },
+ "漆": {
+  "reading": "qi1",
+  "d": 1.0,
+  "heteronym": true,
+  "n": 16
+ },
+ "那": {
+  "reading": "na1",
+  "d": 1.0,
+  "heteronym": true,
+  "n": 8,
+  "overridden": true
+ },
  "溱": {
   "reading": "qin2",
   "d": 1.0,
   "heteronym": true,
   "n": 6
  },
- "项": {
-  "reading": "xiang4",
+ "毋": {
+  "reading": "wu2",
   "d": 1.0,
-  "heteronym": false,
-  "n": 5
+  "heteronym": true,
+  "n": 11
  },
  "俪": {
   "reading": "li4",
@@ -10789,12 +11966,6 @@
   "d": 1.0,
   "heteronym": false,
   "n": 1
- },
- "汪": {
-  "reading": "wang1",
-  "d": 1.0,
-  "heteronym": true,
-  "n": 12
  },
  "备": {
   "reading": "bei4",
@@ -10813,6 +11984,12 @@
   "d": 1.0,
   "heteronym": true,
   "n": 3
+ },
+ "宮": {
+  "reading": "gong1",
+  "d": 1.0,
+  "heteronym": false,
+  "n": 1
  },
  "榜": {
   "reading": "bang3",
@@ -10842,7 +12019,7 @@
   "reading": "chao1",
   "d": 1.0,
   "heteronym": false,
-  "n": 3
+  "n": 5
  },
  "横": {
   "reading": "heng2",
@@ -10868,12 +12045,6 @@
   "heteronym": true,
   "n": 12
  },
- "谭": {
-  "reading": "tan2",
-  "d": 1.0,
-  "heteronym": false,
-  "n": 1
- },
  "三": {
   "reading": "san1",
   "d": 1.0,
@@ -10891,6 +12062,12 @@
   "d": 1.0,
   "heteronym": true,
   "n": 7
+ },
+ "藕": {
+  "reading": "ou3",
+  "d": 1.0,
+  "heteronym": false,
+  "n": 1
  },
  "莙": {
   "reading": "jun1",
@@ -10958,11 +12135,23 @@
   "heteronym": true,
   "n": 9
  },
+ "但": {
+  "reading": "dan4",
+  "d": 1.0,
+  "heteronym": true,
+  "n": 9
+ },
+ "仵": {
+  "reading": "wu3",
+  "d": 1.0,
+  "heteronym": false,
+  "n": 3
+ },
  "让": {
   "reading": "rang4",
   "d": 1.0,
   "heteronym": false,
-  "n": 6
+  "n": 7
  },
  "颍": {
   "reading": "ying3",
@@ -10992,7 +12181,7 @@
   "reading": "sheng3",
   "d": 1.0,
   "heteronym": true,
-  "n": 4
+  "n": 5
  },
  "炘": {
   "reading": "xin1",
@@ -11006,17 +12195,29 @@
   "heteronym": true,
   "n": 8
  },
- "化": {
-  "reading": "hua4",
+ "淡": {
+  "reading": "dan4",
   "d": 1.0,
   "heteronym": true,
-  "n": 10
+  "n": 4
+ },
+ "台": {
+  "reading": "tai2",
+  "d": 1.0,
+  "heteronym": true,
+  "n": 5
  },
  "迈": {
   "reading": "mai4",
   "d": 1.0,
   "heteronym": false,
   "n": 17
+ },
+ "佀": {
+  "reading": "si4",
+  "d": 1.0,
+  "heteronym": false,
+  "n": 2
  },
  "愿": {
   "reading": "yuan4",
@@ -11042,14 +12243,14 @@
   "heteronym": true,
   "n": 7
  },
- "郁": {
-  "reading": "yu4",
-  "d": 1.0,
-  "heteronym": false,
-  "n": 17
- },
  "焊": {
   "reading": "han4",
+  "d": 1.0,
+  "heteronym": false,
+  "n": 1
+ },
+ "鄔": {
+  "reading": "wu1",
   "d": 1.0,
   "heteronym": false,
   "n": 1
@@ -11059,12 +12260,6 @@
   "d": 1.0,
   "heteronym": false,
   "n": 2
- },
- "楼": {
-  "reading": "lou2",
-  "d": 1.0,
-  "heteronym": false,
-  "n": 8
  },
  "杵": {
   "reading": "chu3",
@@ -11083,6 +12278,12 @@
   "d": 1.0,
   "heteronym": false,
   "n": 6
+ },
+ "闪": {
+  "reading": "shan3",
+  "d": 1.0,
+  "heteronym": false,
+  "n": 2
  },
  "享": {
   "reading": "xiang3",
@@ -11108,11 +12309,11 @@
   "heteronym": false,
   "n": 11
  },
- "廖": {
-  "reading": "liao4",
+ "虢": {
+  "reading": "guo2",
   "d": 1.0,
-  "heteronym": true,
-  "n": 1
+  "heteronym": false,
+  "n": 7
  },
  "孺": {
   "reading": "ru2",
@@ -11125,12 +12326,6 @@
   "d": 1.0,
   "heteronym": false,
   "n": 10
- },
- "荆": {
-  "reading": "jing1",
-  "d": 1.0,
-  "heteronym": false,
-  "n": 7
  },
  "什": {
   "reading": "shen2",
@@ -11156,23 +12351,11 @@
   "heteronym": false,
   "n": 3
  },
- "卜": {
-  "reading": "bu3",
-  "d": 1.0,
-  "heteronym": true,
-  "n": 12
- },
  "稀": {
   "reading": "xi1",
   "d": 1.0,
   "heteronym": false,
   "n": 4
- },
- "翟": {
-  "reading": "di2",
-  "d": 1.0,
-  "heteronym": true,
-  "n": 5
  },
  "礴": {
   "reading": "bo2",
@@ -11192,12 +12375,6 @@
   "heteronym": false,
   "n": 8
  },
- "单": {
-  "reading": "dan1",
-  "d": 1.0,
-  "heteronym": true,
-  "n": 5
- },
  "榭": {
   "reading": "xie4",
   "d": 1.0,
@@ -11216,29 +12393,23 @@
   "heteronym": false,
   "n": 1
  },
- "傅": {
-  "reading": "fu4",
-  "d": 1.0,
-  "heteronym": true,
-  "n": 8
- },
  "帮": {
   "reading": "bang1",
   "d": 1.0,
   "heteronym": false,
   "n": 6
  },
- "庞": {
-  "reading": "pang2",
-  "d": 1.0,
-  "heteronym": false,
-  "n": 4
- },
  "钬": {
   "reading": "huo3",
   "d": 1.0,
   "heteronym": false,
   "n": 2
+ },
+ "吳": {
+  "reading": "wu2",
+  "d": 1.0,
+  "heteronym": true,
+  "n": 10
  },
  "舍": {
   "reading": "she3",
@@ -11251,6 +12422,12 @@
   "d": 1.0,
   "heteronym": false,
   "n": 5
+ },
+ "回": {
+  "reading": "hui2",
+  "d": 1.0,
+  "heteronym": false,
+  "n": 4
  },
  "琉": {
   "reading": "liu2",
@@ -11269,6 +12446,12 @@
   "d": 1.0,
   "heteronym": true,
   "n": 2
+ },
+ "赁": {
+  "reading": "lin4",
+  "d": 1.0,
+  "heteronym": false,
+  "n": 1
  },
  "仙": {
   "reading": "xian1",
@@ -11306,12 +12489,6 @@
   "heteronym": true,
   "n": 15
  },
- "位": {
-  "reading": "wei4",
-  "d": 1.0,
-  "heteronym": true,
-  "n": 3
- },
  "奔": {
   "reading": "ben1",
   "d": 1.0,
@@ -11328,7 +12505,7 @@
   "reading": "jian4",
   "d": 1.0,
   "heteronym": true,
-  "n": 3
+  "n": 4
  },
  "锞": {
   "reading": "ke4",
@@ -11361,22 +12538,29 @@
   "n": 2
  },
  "召": {
-  "reading": "zhao4",
+  "reading": "shao4",
   "d": 1.0,
   "heteronym": true,
-  "n": 13
+  "n": 13,
+  "overridden": true
  },
- "宋": {
-  "reading": "song4",
+ "宰": {
+  "reading": "zai3",
   "d": 1.0,
   "heteronym": false,
-  "n": 12
+  "n": 2
  },
  "拉": {
   "reading": "la1",
   "d": 1.0,
   "heteronym": true,
   "n": 4
+ },
+ "鮑": {
+  "reading": "bao4",
+  "d": 1.0,
+  "heteronym": true,
+  "n": 2
  },
  "瑺": {
   "reading": "chang2",
@@ -11389,6 +12573,18 @@
   "d": 1.0,
   "heteronym": false,
   "n": 1
+ },
+ "鄺": {
+  "reading": "kuang4",
+  "d": 1.0,
+  "heteronym": true,
+  "n": 3
+ },
+ "關": {
+  "reading": "guan1",
+  "d": 1.0,
+  "heteronym": true,
+  "n": 4
  },
  "目": {
   "reading": "mu4",
@@ -11414,11 +12610,23 @@
   "heteronym": false,
   "n": 6
  },
+ "呂": {
+  "reading": "lv3",
+  "d": 1.0,
+  "heteronym": false,
+  "n": 1
+ },
  "泆": {
   "reading": "yi4",
   "d": 1.0,
   "heteronym": true,
   "n": 1
+ },
+ "籍": {
+  "reading": "ji2",
+  "d": 1.0,
+  "heteronym": true,
+  "n": 4
  },
  "骎": {
   "reading": "qin1",
@@ -11480,12 +12688,6 @@
   "heteronym": false,
   "n": 1
  },
- "操": {
-  "reading": "cao1",
-  "d": 1.0,
-  "heteronym": false,
-  "n": 3
- },
  "坊": {
   "reading": "fang1",
   "d": 1.0,
@@ -11498,12 +12700,6 @@
   "heteronym": false,
   "n": 5
  },
- "费": {
-  "reading": "fei4",
-  "d": 1.0,
-  "heteronym": false,
-  "n": 2
- },
  "琅": {
   "reading": "lang2",
   "d": 1.0,
@@ -11514,10 +12710,16 @@
   "reading": "dun4",
   "d": 1.0,
   "heteronym": true,
-  "n": 1
+  "n": 2
  },
  "瑚": {
   "reading": "hu2",
+  "d": 1.0,
+  "heteronym": false,
+  "n": 3
+ },
+ "酆": {
+  "reading": "feng1",
   "d": 1.0,
   "heteronym": false,
   "n": 3
@@ -11564,17 +12766,11 @@
   "heteronym": false,
   "n": 1
  },
- "印": {
-  "reading": "yin4",
-  "d": 1.0,
-  "heteronym": true,
-  "n": 19
- },
  "随": {
   "reading": "sui2",
   "d": 1.0,
   "heteronym": false,
-  "n": 2
+  "n": 5
  },
  "眺": {
   "reading": "tiao4",
@@ -11582,11 +12778,29 @@
   "heteronym": false,
   "n": 1
  },
+ "土": {
+  "reading": "tu3",
+  "d": 1.0,
+  "heteronym": true,
+  "n": 3
+ },
  "鲜": {
   "reading": "xian1",
   "d": 1.0,
   "heteronym": true,
-  "n": 3
+  "n": 18
+ },
+ "趙": {
+  "reading": "zhao4",
+  "d": 1.0,
+  "heteronym": true,
+  "n": 2
+ },
+ "孫": {
+  "reading": "sun1",
+  "d": 1.0,
+  "heteronym": true,
+  "n": 4
  },
  "稔": {
   "reading": "ren3",
@@ -11628,19 +12842,13 @@
   "reading": "huai2",
   "d": 1.0,
   "heteronym": false,
-  "n": 4
+  "n": 5
  },
  "浤": {
   "reading": "hong2",
   "d": 1.0,
   "heteronym": false,
   "n": 1
- },
- "蓬": {
-  "reading": "peng2",
-  "d": 1.0,
-  "heteronym": true,
-  "n": 15
  },
  "悅": {
   "reading": "yue4",
@@ -11654,11 +12862,23 @@
   "heteronym": false,
   "n": 6
  },
+ "母": {
+  "reading": "mu3",
+  "d": 1.0,
+  "heteronym": true,
+  "n": 11
+ },
  "节": {
   "reading": "jie2",
   "d": 1.0,
   "heteronym": true,
   "n": 10
+ },
+ "主": {
+  "reading": "zhu3",
+  "d": 1.0,
+  "heteronym": true,
+  "n": 3
  },
  "羡": {
   "reading": "xian4",
@@ -11677,12 +12897,6 @@
   "d": 1.0,
   "heteronym": false,
   "n": 1
- },
- "彭": {
-  "reading": "peng2",
-  "d": 1.0,
-  "heteronym": true,
-  "n": 23
  },
  "湃": {
   "reading": "pai4",
@@ -11768,17 +12982,17 @@
   "heteronym": false,
   "n": 3
  },
+ "羌": {
+  "reading": "qiang1",
+  "d": 1.0,
+  "heteronym": false,
+  "n": 1
+ },
  "钡": {
   "reading": "bei4",
   "d": 1.0,
   "heteronym": false,
   "n": 3
- },
- "熊": {
-  "reading": "xiong2",
-  "d": 1.0,
-  "heteronym": false,
-  "n": 9
  },
  "叮": {
   "reading": "ding1",
@@ -11850,7 +13064,7 @@
   "reading": "bu4",
   "d": 1.0,
   "heteronym": false,
-  "n": 11
+  "n": 14
  },
  "羑": {
   "reading": "you3",
@@ -11863,6 +13077,12 @@
   "d": 1.0,
   "heteronym": true,
   "n": 1
+ },
+ "駱": {
+  "reading": "luo4",
+  "d": 1.0,
+  "heteronym": true,
+  "n": 2
  },
  "驱": {
   "reading": "qu1",
@@ -11918,19 +13138,6 @@
   "heteronym": false,
   "n": 11
  },
- "葛": {
-  "reading": "ge3",
-  "d": 1.0,
-  "heteronym": true,
-  "n": 7,
-  "overridden": true
- },
- "衣": {
-  "reading": "yi1",
-  "d": 1.0,
-  "heteronym": true,
-  "n": 5
- },
  "皙": {
   "reading": "xi1",
   "d": 1.0,
@@ -11943,29 +13150,17 @@
   "heteronym": true,
   "n": 4
  },
+ "郄": {
+  "reading": "qie4",
+  "d": 1.0,
+  "heteronym": true,
+  "n": 2
+ },
  "浮": {
   "reading": "fu2",
   "d": 1.0,
   "heteronym": false,
   "n": 1
- },
- "桑": {
-  "reading": "sang1",
-  "d": 1.0,
-  "heteronym": false,
-  "n": 4
- },
- "曹": {
-  "reading": "cao2",
-  "d": 1.0,
-  "heteronym": false,
-  "n": 11
- },
- "吕": {
-  "reading": "lv3",
-  "d": 1.0,
-  "heteronym": false,
-  "n": 7
  },
  "邻": {
   "reading": "lin2",
@@ -11991,6 +13186,12 @@
   "heteronym": true,
   "n": 2
  },
+ "呙": {
+  "reading": "guo1",
+  "d": 1.0,
+  "heteronym": false,
+  "n": 4
+ },
  "荸": {
   "reading": "bi2",
   "d": 1.0,
@@ -12008,12 +13209,6 @@
   "d": 1.0,
   "heteronym": false,
   "n": 1
- },
- "米": {
-  "reading": "mi3",
-  "d": 1.0,
-  "heteronym": false,
-  "n": 34
  },
  "塱": {
   "reading": "lang3",
@@ -12043,7 +13238,7 @@
   "reading": "mi4",
   "d": 1.0,
   "heteronym": false,
-  "n": 1
+  "n": 3
  },
  "壤": {
   "reading": "rang3",
@@ -12051,16 +13246,22 @@
   "heteronym": false,
   "n": 2
  },
+ "偶": {
+  "reading": "ou3",
+  "d": 1.0,
+  "heteronym": false,
+  "n": 1
+ },
  "境": {
   "reading": "jing4",
   "d": 1.0,
   "heteronym": false,
   "n": 27
  },
- "冶": {
-  "reading": "ye3",
+ "隗": {
+  "reading": "kui2",
   "d": 1.0,
-  "heteronym": false,
+  "heteronym": true,
   "n": 3
  },
  "枳": {
@@ -12079,19 +13280,7 @@
   "reading": "zhe3",
   "d": 1.0,
   "heteronym": false,
-  "n": 6
- },
- "娄": {
-  "reading": "lou2",
-  "d": 1.0,
-  "heteronym": false,
-  "n": 1
- },
- "朱": {
-  "reading": "zhu1",
-  "d": 1.0,
-  "heteronym": true,
-  "n": 12
+  "n": 7
  },
  "絮": {
   "reading": "xu4",
@@ -12139,13 +13328,13 @@
   "reading": "yu3",
   "d": 1.0,
   "heteronym": true,
-  "n": 2
+  "n": 5
  },
  "殳": {
   "reading": "shu1",
   "d": 1.0,
   "heteronym": false,
-  "n": 1
+  "n": 3
  },
  "湖": {
   "reading": "hu2",
@@ -12195,6 +13384,12 @@
   "heteronym": false,
   "n": 6
  },
+ "拱": {
+  "reading": "gong3",
+  "d": 1.0,
+  "heteronym": true,
+  "n": 1
+ },
  "衎": {
   "reading": "kan4",
   "d": 1.0,
@@ -12229,18 +13424,6 @@
   "reading": "shi4",
   "d": 1.0,
   "heteronym": true,
-  "n": 2
- },
- "由": {
-  "reading": "you2",
-  "d": 1.0,
-  "heteronym": true,
-  "n": 7
- },
- "崔": {
-  "reading": "cui1",
-  "d": 1.0,
-  "heteronym": false,
   "n": 2
  },
  "辅": {
@@ -12285,23 +13468,17 @@
   "heteronym": true,
   "n": 3
  },
- "霍": {
-  "reading": "huo4",
-  "d": 1.0,
-  "heteronym": true,
-  "n": 1
- },
- "邹": {
-  "reading": "zou1",
-  "d": 1.0,
-  "heteronym": false,
-  "n": 5
- },
  "訸": {
   "reading": "he2",
   "d": 1.0,
   "heteronym": false,
   "n": 4
+ },
+ "伞": {
+  "reading": "san3",
+  "d": 1.0,
+  "heteronym": false,
+  "n": 2
  },
  "净": {
   "reading": "jing4",
@@ -12333,6 +13510,12 @@
   "heteronym": false,
   "n": 1
  },
+ "揭": {
+  "reading": "jie1",
+  "d": 1.0,
+  "heteronym": true,
+  "n": 9
+ },
  "舶": {
   "reading": "bo2",
   "d": 1.0,
@@ -12357,11 +13540,11 @@
   "heteronym": false,
   "n": 1
  },
- "籍": {
-  "reading": "ji2",
+ "眭": {
+  "reading": "sui1",
   "d": 1.0,
   "heteronym": true,
-  "n": 2
+  "n": 7
  },
  "柬": {
   "reading": "jian3",
@@ -12405,6 +13588,12 @@
   "heteronym": true,
   "n": 4
  },
+ "恽": {
+  "reading": "yun4",
+  "d": 1.0,
+  "heteronym": false,
+  "n": 4
+ },
  "昳": {
   "reading": "die2",
   "d": 1.0,
@@ -12425,12 +13614,6 @@
  },
  "昡": {
   "reading": "xuan4",
-  "d": 1.0,
-  "heteronym": false,
-  "n": 3
- },
- "闫": {
-  "reading": "yan2",
   "d": 1.0,
   "heteronym": false,
   "n": 3
@@ -12481,7 +13664,7 @@
   "reading": "huan4",
   "d": 1.0,
   "heteronym": false,
-  "n": 2
+  "n": 4
  },
  "殿": {
   "reading": "dian4",
@@ -12497,18 +13680,6 @@
  },
  "洹": {
   "reading": "huan2",
-  "d": 1.0,
-  "heteronym": false,
-  "n": 9
- },
- "佟": {
-  "reading": "tong2",
-  "d": 1.0,
-  "heteronym": false,
-  "n": 13
- },
- "后": {
-  "reading": "hou4",
   "d": 1.0,
   "heteronym": false,
   "n": 9
@@ -12555,14 +13726,14 @@
   "heteronym": false,
   "n": 7
  },
- "荀": {
-  "reading": "xun2",
-  "d": 1.0,
-  "heteronym": false,
-  "n": 16
- },
  "躬": {
   "reading": "gong1",
+  "d": 1.0,
+  "heteronym": false,
+  "n": 2
+ },
+ "顏": {
+  "reading": "yan2",
   "d": 1.0,
   "heteronym": false,
   "n": 2
@@ -12573,17 +13744,23 @@
   "heteronym": false,
   "n": 2
  },
+ "笪": {
+  "reading": "da2",
+  "d": 1.0,
+  "heteronym": false,
+  "n": 5
+ },
  "黾": {
   "reading": "min3",
   "d": 1.0,
   "heteronym": true,
   "n": 1
  },
- "麦": {
-  "reading": "mai4",
+ "滑": {
+  "reading": "hua2",
   "d": 1.0,
-  "heteronym": false,
-  "n": 11
+  "heteronym": true,
+  "n": 2
  },
  "往": {
   "reading": "wang3",
@@ -12603,23 +13780,11 @@
   "heteronym": false,
   "n": 6
  },
- "蒋": {
-  "reading": "jiang3",
-  "d": 1.0,
-  "heteronym": false,
-  "n": 5
- },
  "燮": {
   "reading": "xie4",
   "d": 1.0,
   "heteronym": false,
   "n": 5
- },
- "毋": {
-  "reading": "wu2",
-  "d": 1.0,
-  "heteronym": true,
-  "n": 1
  },
  "悔": {
   "reading": "hui3",
@@ -12687,6 +13852,12 @@
   "heteronym": false,
   "n": 1
  },
+ "剧": {
+  "reading": "ju4",
+  "d": 1.0,
+  "heteronym": false,
+  "n": 1
+ },
  "郴": {
   "reading": "chen1",
   "d": 1.0,
@@ -12715,13 +13886,13 @@
   "reading": "xian2",
   "d": 1.0,
   "heteronym": true,
-  "n": 5
- },
- "侯": {
-  "reading": "hou2",
-  "d": 1.0,
-  "heteronym": true,
   "n": 9
+ },
+ "须": {
+  "reading": "xu1",
+  "d": 1.0,
+  "heteronym": false,
+  "n": 4
  },
  "約": {
   "reading": "yue1",
@@ -12735,17 +13906,17 @@
   "heteronym": true,
   "n": 1
  },
+ "题": {
+  "reading": "ti2",
+  "d": 1.0,
+  "heteronym": false,
+  "n": 2
+ },
  "罕": {
   "reading": "han3",
   "d": 1.0,
   "heteronym": true,
   "n": 6
- },
- "晁": {
-  "reading": "chao2",
-  "d": 1.0,
-  "heteronym": true,
-  "n": 8
  },
  "朵": {
   "reading": "duo3",
@@ -12801,6 +13972,18 @@
   "heteronym": false,
   "n": 2
  },
+ "伏": {
+  "reading": "fu2",
+  "d": 1.0,
+  "heteronym": true,
+  "n": 16
+ },
+ "暴": {
+  "reading": "bao4",
+  "d": 1.0,
+  "heteronym": true,
+  "n": 5
+ },
  "钺": {
   "reading": "yue4",
   "d": 1.0,
@@ -12831,12 +14014,6 @@
   "heteronym": false,
   "n": 4
  },
- "窦": {
-  "reading": "dou4",
-  "d": 1.0,
-  "heteronym": false,
-  "n": 1
- },
  "堯": {
   "reading": "yao2",
   "d": 1.0,
@@ -12848,6 +14025,18 @@
   "d": 1.0,
   "heteronym": false,
   "n": 2
+ },
+ "嵇": {
+  "reading": "ji1",
+  "d": 1.0,
+  "heteronym": true,
+  "n": 8
+ },
+ "譚": {
+  "reading": "tan2",
+  "d": 1.0,
+  "heteronym": false,
+  "n": 3
  },
  "筑": {
   "reading": "zhu4",
@@ -12885,6 +14074,12 @@
   "heteronym": false,
   "n": 8
  },
+ "塔": {
+  "reading": "ta3",
+  "d": 1.0,
+  "heteronym": true,
+  "n": 2
+ },
  "卷": {
   "reading": "juan3",
   "d": 1.0,
@@ -12897,35 +14092,17 @@
   "heteronym": false,
   "n": 5
  },
- "养": {
-  "reading": "yang3",
-  "d": 1.0,
-  "heteronym": false,
-  "n": 4
- },
  "暑": {
   "reading": "shu3",
   "d": 1.0,
   "heteronym": false,
   "n": 1
  },
- "毛": {
-  "reading": "mao2",
-  "d": 1.0,
-  "heteronym": true,
-  "n": 5
- },
  "莱": {
   "reading": "lai2",
   "d": 1.0,
   "heteronym": false,
   "n": 14
- },
- "莫": {
-  "reading": "mo4",
-  "d": 1.0,
-  "heteronym": true,
-  "n": 25
  },
  "丕": {
   "reading": "pi1",
@@ -12957,12 +14134,6 @@
   "heteronym": false,
   "n": 1
  },
- "卞": {
-  "reading": "bian4",
-  "d": 1.0,
-  "heteronym": true,
-  "n": 1
- },
  "耶": {
   "reading": "ye2",
   "d": 1.0,
@@ -12981,6 +14152,12 @@
   "heteronym": false,
   "n": 1
  },
+ "幺": {
+  "reading": "yao1",
+  "d": 1.0,
+  "heteronym": true,
+  "n": 3
+ },
  "埕": {
   "reading": "cheng2",
   "d": 1.0,
@@ -12991,7 +14168,7 @@
   "reading": "shi4",
   "d": 1.0,
   "heteronym": false,
-  "n": 1
+  "n": 5
  },
  "将": {
   "reading": "jiang1",
@@ -13004,6 +14181,12 @@
   "d": 1.0,
   "heteronym": false,
   "n": 6
+ },
+ "侴": {
+  "reading": "chou3",
+  "d": 1.0,
+  "heteronym": false,
+  "n": 1
  },
  "兑": {
   "reading": "dui4",
@@ -13071,11 +14254,11 @@
   "heteronym": false,
   "n": 1
  },
- "戚": {
-  "reading": "qi1",
+ "麥": {
+  "reading": "mai4",
   "d": 1.0,
-  "heteronym": true,
-  "n": 2
+  "heteronym": false,
+  "n": 7
  },
  "粱": {
   "reading": "liang2",
@@ -13106,6 +14289,12 @@
   "d": 1.0,
   "heteronym": false,
   "n": 1
+ },
+ "弓": {
+  "reading": "gong1",
+  "d": 1.0,
+  "heteronym": false,
+  "n": 9
  },
  "苠": {
   "reading": "min2",
@@ -13179,18 +14368,6 @@
   "heteronym": false,
   "n": 1
  },
- "招": {
-  "reading": "zhao1",
-  "d": 1.0,
-  "heteronym": true,
-  "n": 1
- },
- "危": {
-  "reading": "wei1",
-  "d": 1.0,
-  "heteronym": false,
-  "n": 4
- },
  "樑": {
   "reading": "liang2",
   "d": 1.0,
@@ -13203,11 +14380,11 @@
   "heteronym": false,
   "n": 1
  },
- "屈": {
-  "reading": "qu1",
+ "顼": {
+  "reading": "xu1",
   "d": 1.0,
-  "heteronym": true,
-  "n": 1
+  "heteronym": false,
+  "n": 5
  },
  "鎮": {
   "reading": "zhen4",
@@ -13215,23 +14392,17 @@
   "heteronym": true,
   "n": 3
  },
- "郝": {
-  "reading": "hao3",
+ "完": {
+  "reading": "wan2",
   "d": 1.0,
   "heteronym": true,
-  "n": 6
+  "n": 3
  },
  "逐": {
   "reading": "zhu2",
   "d": 1.0,
   "heteronym": true,
   "n": 1
- },
- "鞠": {
-  "reading": "ju1",
-  "d": 1.0,
-  "heteronym": true,
-  "n": 2
  },
  "弩": {
   "reading": "nu3",
@@ -13305,18 +14476,6 @@
   "heteronym": false,
   "n": 1
  },
- "宓": {
-  "reading": "mi4",
-  "d": 1.0,
-  "heteronym": true,
-  "n": 3
- },
- "龚": {
-  "reading": "gong1",
-  "d": 1.0,
-  "heteronym": false,
-  "n": 3
- },
  "模": {
   "reading": "mo2",
   "d": 1.0,
@@ -13339,13 +14498,19 @@
   "reading": "ti2",
   "d": 1.0,
   "heteronym": true,
-  "n": 2
+  "n": 3
  },
  "溆": {
   "reading": "xu4",
   "d": 1.0,
   "heteronym": false,
   "n": 3
+ },
+ "况": {
+  "reading": "kuang4",
+  "d": 1.0,
+  "heteronym": false,
+  "n": 13
  },
  "滋": {
   "reading": "zi1",
@@ -13364,12 +14529,6 @@
   "d": 1.0,
   "heteronym": false,
   "n": 2
- },
- "甘": {
-  "reading": "gan1",
-  "d": 1.0,
-  "heteronym": true,
-  "n": 5
  },
  "泯": {
   "reading": "min3",
@@ -13400,12 +14559,6 @@
   "d": 1.0,
   "heteronym": true,
   "n": 1
- },
- "褚": {
-  "reading": "chu3",
-  "d": 1.0,
-  "heteronym": true,
-  "n": 3
  },
  "怒": {
   "reading": "nu4",
@@ -13539,11 +14692,11 @@
   "heteronym": false,
   "n": 7
  },
- "虢": {
-  "reading": "guo2",
+ "角": {
+  "reading": "jiao3",
   "d": 1.0,
-  "heteronym": false,
-  "n": 2
+  "heteronym": true,
+  "n": 1
  },
  "渺": {
   "reading": "miao3",
@@ -13556,12 +14709,6 @@
   "d": 1.0,
   "heteronym": true,
   "n": 3
- },
- "茅": {
-  "reading": "mao2",
-  "d": 1.0,
-  "heteronym": false,
-  "n": 1
  },
  "缮": {
   "reading": "shan4",
@@ -13593,12 +14740,6 @@
   "heteronym": false,
   "n": 1
  },
- "回": {
-  "reading": "hui2",
-  "d": 1.0,
-  "heteronym": false,
-  "n": 3
- },
  "虬": {
   "reading": "qiu2",
   "d": 1.0,
@@ -13617,6 +14758,18 @@
   "heteronym": true,
   "n": 7
  },
+ "岁": {
+  "reading": "sui4",
+  "d": 1.0,
+  "heteronym": false,
+  "n": 1
+ },
+ "郇": {
+  "reading": "huan2",
+  "d": 1.0,
+  "heteronym": true,
+  "n": 2
+ },
  "粼": {
   "reading": "lin2",
   "d": 1.0,
@@ -13634,6 +14787,12 @@
   "d": 1.0,
   "heteronym": true,
   "n": 2
+ },
+ "仉": {
+  "reading": "zhang3",
+  "d": 1.0,
+  "heteronym": false,
+  "n": 3
  },
  "耔": {
   "reading": "zi3",
@@ -13695,6 +14854,12 @@
   "heteronym": false,
   "n": 2
  },
+ "徒": {
+  "reading": "tu2",
+  "d": 1.0,
+  "heteronym": false,
+  "n": 5
+ },
  "晉": {
   "reading": "jin4",
   "d": 1.0,
@@ -13743,6 +14908,12 @@
   "heteronym": false,
   "n": 1
  },
+ "馬": {
+  "reading": "ma3",
+  "d": 1.0,
+  "heteronym": false,
+  "n": 2
+ },
  "翹": {
   "reading": "qiao4",
   "d": 1.0,
@@ -13760,6 +14931,12 @@
   "d": 1.0,
   "heteronym": false,
   "n": 2
+ },
+ "蘇": {
+  "reading": "su1",
+  "d": 1.0,
+  "heteronym": false,
+  "n": 1
  },
  "哥": {
   "reading": "ge1",
@@ -13779,17 +14956,17 @@
   "heteronym": true,
   "n": 2
  },
+ "鄒": {
+  "reading": "zou1",
+  "d": 1.0,
+  "heteronym": true,
+  "n": 3
+ },
  "镆": {
   "reading": "mo4",
   "d": 1.0,
   "heteronym": false,
   "n": 2
- },
- "符": {
-  "reading": "fu2",
-  "d": 1.0,
-  "heteronym": false,
-  "n": 4
  },
  "昰": {
   "reading": "shi4",
@@ -13875,6 +15052,12 @@
   "heteronym": true,
   "n": 1
  },
+ "乌": {
+  "reading": "wu1",
+  "d": 1.0,
+  "heteronym": true,
+  "n": 4
+ },
  "谣": {
   "reading": "yao2",
   "d": 1.0,
@@ -13922,12 +15105,6 @@
   "d": 1.0,
   "heteronym": true,
   "n": 1
- },
- "花": {
-  "reading": "hua1",
-  "d": 1.0,
-  "heteronym": false,
-  "n": 3
  },
  "巾": {
   "reading": "jin1",
@@ -13983,6 +15160,12 @@
   "heteronym": false,
   "n": 1
  },
+ "篮": {
+  "reading": "lan2",
+  "d": 1.0,
+  "heteronym": false,
+  "n": 2
+ },
  "膺": {
   "reading": "ying1",
   "d": 1.0,
@@ -14023,7 +15206,7 @@
   "reading": "qiao2",
   "d": 1.0,
   "heteronym": true,
-  "n": 2
+  "n": 3
  },
  "犊": {
   "reading": "du2",
@@ -14097,26 +15280,14 @@
   "heteronym": false,
   "n": 1
  },
- "巢": {
-  "reading": "chao2",
-  "d": 1.0,
-  "heteronym": true,
-  "n": 1
- },
- "付": {
-  "reading": "fu4",
+ "庹": {
+  "reading": "tuo3",
   "d": 1.0,
   "heteronym": false,
-  "n": 2
+  "n": 6
  },
  "彘": {
   "reading": "zhi4",
-  "d": 1.0,
-  "heteronym": false,
-  "n": 1
- },
- "宰": {
-  "reading": "zai3",
   "d": 1.0,
   "heteronym": false,
   "n": 1
@@ -14138,6 +15309,12 @@
   "d": 1.0,
   "heteronym": false,
   "n": 1
+ },
+ "盧": {
+  "reading": "lu2",
+  "d": 1.0,
+  "heteronym": true,
+  "n": 4
  },
  "爾": {
   "reading": "er3",
@@ -14180,6 +15357,12 @@
   "d": 1.0,
   "heteronym": false,
   "n": 3
+ },
+ "錢": {
+  "reading": "qian2",
+  "d": 1.0,
+  "heteronym": true,
+  "n": 2
  },
  "兒": {
   "reading": "er2",
@@ -14246,12 +15429,6 @@
   "d": 1.0,
   "heteronym": true,
   "n": 1
- },
- "顼": {
-  "reading": "xu1",
-  "d": 1.0,
-  "heteronym": false,
-  "n": 3
  },
  "豹": {
   "reading": "bao4",
@@ -14343,6 +15520,12 @@
   "heteronym": false,
   "n": 1
  },
+ "偏": {
+  "reading": "pian1",
+  "d": 1.0,
+  "heteronym": false,
+  "n": 1
+ },
  "譯": {
   "reading": "yi4",
   "d": 1.0,
@@ -14403,29 +15586,23 @@
   "heteronym": true,
   "n": 1
  },
+ "窠": {
+  "reading": "ke1",
+  "d": 1.0,
+  "heteronym": false,
+  "n": 1
+ },
  "孖": {
   "reading": "ma1",
   "d": 1.0,
   "heteronym": true,
   "n": 2
  },
- "臧": {
-  "reading": "zang1",
-  "d": 1.0,
-  "heteronym": true,
-  "n": 1
- },
  "荍": {
   "reading": "qiao2",
   "d": 1.0,
   "heteronym": false,
   "n": 1
- },
- "钮": {
-  "reading": "niu3",
-  "d": 1.0,
-  "heteronym": false,
-  "n": 2
  },
  "矿": {
   "reading": "kuang4",
@@ -14439,6 +15616,12 @@
   "heteronym": false,
   "n": 1
  },
+ "羅": {
+  "reading": "luo2",
+  "d": 1.0,
+  "heteronym": true,
+  "n": 8
+ },
  "皚": {
   "reading": "ai2",
   "d": 1.0,
@@ -14450,6 +15633,12 @@
   "d": 1.0,
   "heteronym": false,
   "n": 5
+ },
+ "却": {
+  "reading": "que4",
+  "d": 1.0,
+  "heteronym": false,
+  "n": 2
  },
  "莞": {
   "reading": "guan3",
@@ -14487,6 +15676,19 @@
   "heteronym": true,
   "n": 2
  },
+ "句": {
+  "reading": "gou1",
+  "d": 1.0,
+  "heteronym": true,
+  "n": 2,
+  "overridden": true
+ },
+ "祭": {
+  "reading": "ji4",
+  "d": 1.0,
+  "heteronym": true,
+  "n": 1
+ },
  "粒": {
   "reading": "li4",
   "d": 1.0,
@@ -14498,12 +15700,6 @@
   "d": 1.0,
   "heteronym": true,
   "n": 1
- },
- "席": {
-  "reading": "xi2",
-  "d": 1.0,
-  "heteronym": false,
-  "n": 4
  },
  "稻": {
   "reading": "dao4",
@@ -14547,14 +15743,8 @@
   "heteronym": false,
   "n": 1
  },
- "计": {
-  "reading": "ji4",
-  "d": 1.0,
-  "heteronym": false,
-  "n": 4
- },
- "聂": {
-  "reading": "nie4",
+ "缑": {
+  "reading": "gou1",
   "d": 1.0,
   "heteronym": false,
   "n": 3
@@ -14583,17 +15773,17 @@
   "heteronym": true,
   "n": 4
  },
- "班": {
-  "reading": "ban1",
-  "d": 1.0,
-  "heteronym": false,
-  "n": 2
- },
  "祜": {
   "reading": "hu4",
   "d": 1.0,
   "heteronym": false,
   "n": 2
+ },
+ "焉": {
+  "reading": "yan1",
+  "d": 1.0,
+  "heteronym": true,
+  "n": 3
  },
  "革": {
   "reading": "ge2",
@@ -14624,6 +15814,12 @@
   "d": 1.0,
   "heteronym": false,
   "n": 10
+ },
+ "要": {
+  "reading": "yao4",
+  "d": 1.0,
+  "heteronym": true,
+  "n": 2
  },
  "稳": {
   "reading": "wen3",
@@ -14685,6 +15881,12 @@
   "heteronym": true,
   "n": 2
  },
+ "盘": {
+  "reading": "pan2",
+  "d": 1.0,
+  "heteronym": false,
+  "n": 3
+ },
  "族": {
   "reading": "zu2",
   "d": 1.0,
@@ -14745,10 +15947,16 @@
   "heteronym": false,
   "n": 1
  },
- "诸": {
-  "reading": "zhu1",
+ "蕭": {
+  "reading": "xiao1",
   "d": 1.0,
   "heteronym": false,
+  "n": 2
+ },
+ "脱": {
+  "reading": "tuo1",
+  "d": 1.0,
+  "heteronym": true,
   "n": 1
  },
  "件": {
@@ -14775,11 +15983,17 @@
   "heteronym": false,
   "n": 2
  },
+ "寸": {
+  "reading": "cun4",
+  "d": 1.0,
+  "heteronym": true,
+  "n": 2
+ },
  "棘": {
   "reading": "ji2",
   "d": 1.0,
   "heteronym": false,
-  "n": 1
+  "n": 2
  },
  "助": {
   "reading": "zhu4",
@@ -14805,12 +16019,6 @@
   "heteronym": false,
   "n": 2
  },
- "包": {
-  "reading": "bao1",
-  "d": 1.0,
-  "heteronym": true,
-  "n": 1
- },
  "拳": {
   "reading": "quan2",
   "d": 1.0,
@@ -14822,12 +16030,6 @@
   "d": 1.0,
   "heteronym": false,
   "n": 4
- },
- "么": {
-  "reading": "yao1",
-  "d": 1.0,
-  "heteronym": true,
-  "n": 1
  },
  "倾": {
   "reading": "qing1",
@@ -14871,6 +16073,12 @@
   "heteronym": true,
   "n": 2
  },
+ "荚": {
+  "reading": "jia2",
+  "d": 1.0,
+  "heteronym": false,
+  "n": 1
+ },
  "闿": {
   "reading": "kai3",
   "d": 1.0,
@@ -14888,6 +16096,12 @@
   "d": 1.0,
   "heteronym": false,
   "n": 1
+ },
+ "矫": {
+  "reading": "jiao3",
+  "d": 1.0,
+  "heteronym": true,
+  "n": 4
  },
  "莀": {
   "reading": "chen2",
@@ -14949,6 +16163,12 @@
   "heteronym": false,
   "n": 2
  },
+ "只": {
+  "reading": "zhi3",
+  "d": 1.0,
+  "heteronym": true,
+  "n": 1
+ },
  "楗": {
   "reading": "jian4",
   "d": 1.0,
@@ -14973,17 +16193,17 @@
   "heteronym": true,
   "n": 4
  },
+ "尙": {
+  "reading": "shang4",
+  "d": 1.0,
+  "heteronym": false,
+  "n": 1
+ },
  "窈": {
   "reading": "yao3",
   "d": 1.0,
   "heteronym": true,
   "n": 4
- },
- "房": {
-  "reading": "fang2",
-  "d": 1.0,
-  "heteronym": true,
-  "n": 2
  },
  "釜": {
   "reading": "fu3",
@@ -14991,10 +16211,10 @@
   "heteronym": false,
   "n": 2
  },
- "牟": {
-  "reading": "mou2",
+ "韓": {
+  "reading": "han2",
   "d": 1.0,
-  "heteronym": true,
+  "heteronym": false,
   "n": 1
  },
  "為": {
@@ -15057,12 +16277,6 @@
   "heteronym": false,
   "n": 3
  },
- "管": {
-  "reading": "guan3",
-  "d": 1.0,
-  "heteronym": false,
-  "n": 1
- },
  "粥": {
   "reading": "zhou1",
   "d": 1.0,
@@ -15123,12 +16337,6 @@
   "heteronym": false,
   "n": 1
  },
- "逯": {
-  "reading": "lu4",
-  "d": 1.0,
-  "heteronym": true,
-  "n": 1
- },
  "岢": {
   "reading": "ke3",
   "d": 1.0,
@@ -15165,11 +16373,11 @@
   "heteronym": false,
   "n": 1
  },
- "邢": {
-  "reading": "xing2",
+ "俱": {
+  "reading": "ju4",
   "d": 1.0,
   "heteronym": true,
-  "n": 3
+  "n": 1
  },
  "汧": {
   "reading": "qian1",
@@ -15188,6 +16396,12 @@
   "d": 1.0,
   "heteronym": false,
   "n": 1
+ },
+ "底": {
+  "reading": "di3",
+  "d": 1.0,
+  "heteronym": true,
+  "n": 2
  },
  "既": {
   "reading": "ji4",
@@ -15218,12 +16432,6 @@
   "d": 1.0,
   "heteronym": false,
   "n": 1
- },
- "谈": {
-  "reading": "tan2",
-  "d": 1.0,
-  "heteronym": false,
-  "n": 4
  },
  "郢": {
   "reading": "ying3",
@@ -15333,6 +16541,12 @@
   "heteronym": true,
   "n": 2
  },
+ "糜": {
+  "reading": "mi2",
+  "d": 1.0,
+  "heteronym": true,
+  "n": 3
+ },
  "芋": {
   "reading": "yu4",
   "d": 1.0,
@@ -15369,23 +16583,11 @@
   "heteronym": false,
   "n": 2
  },
- "柴": {
-  "reading": "chai2",
-  "d": 1.0,
-  "heteronym": true,
-  "n": 1
- },
  "丸": {
   "reading": "wan2",
   "d": 1.0,
   "heteronym": false,
   "n": 1
- },
- "翁": {
-  "reading": "weng1",
-  "d": 1.0,
-  "heteronym": true,
-  "n": 3
  },
  "细": {
   "reading": "xi4",
@@ -15403,7 +16605,7 @@
   "reading": "sheng2",
   "d": 1.0,
   "heteronym": false,
-  "n": 1
+  "n": 3
  },
  "淰": {
   "reading": "nian3",
@@ -15451,7 +16653,7 @@
   "reading": "cang1",
   "d": 1.0,
   "heteronym": false,
-  "n": 4
+  "n": 5
  },
  "樯": {
   "reading": "qiang2",
@@ -15507,11 +16709,23 @@
   "heteronym": true,
   "n": 1
  },
+ "字": {
+  "reading": "zi4",
+  "d": 1.0,
+  "heteronym": false,
+  "n": 3
+ },
  "澐": {
   "reading": "yun2",
   "d": 1.0,
   "heteronym": false,
   "n": 1
+ },
+ "火": {
+  "reading": "huo3",
+  "d": 1.0,
+  "heteronym": true,
+  "n": 2
  },
  "涖": {
   "reading": "li4",
@@ -15560,6 +16774,12 @@
   "d": 1.0,
   "heteronym": false,
   "n": 2
+ },
+ "狐": {
+  "reading": "hu2",
+  "d": 1.0,
+  "heteronym": false,
+  "n": 1
  },
  "馆": {
   "reading": "guan3",
@@ -15627,6 +16847,12 @@
   "heteronym": false,
   "n": 1
  },
+ "枉": {
+  "reading": "wang3",
+  "d": 1.0,
+  "heteronym": true,
+  "n": 1
+ },
  "苛": {
   "reading": "ke1",
   "d": 1.0,
@@ -15651,23 +16877,17 @@
   "heteronym": false,
   "n": 2
  },
- "於": {
-  "reading": "yu2",
-  "d": 1.0,
-  "heteronym": true,
-  "n": 1
- },
- "主": {
-  "reading": "zhu3",
-  "d": 1.0,
-  "heteronym": true,
-  "n": 2
- },
  "艮": {
   "reading": "gen3",
   "d": 1.0,
   "heteronym": true,
   "n": 1
+ },
+ "乜": {
+  "reading": "mie1",
+  "d": 1.0,
+  "heteronym": true,
+  "n": 2
  },
  "册": {
   "reading": "ce4",
@@ -15680,6 +16900,12 @@
   "d": 1.0,
   "heteronym": false,
   "n": 2
+ },
+ "蒿": {
+  "reading": "hao1",
+  "d": 1.0,
+  "heteronym": true,
+  "n": 3
  },
  "酌": {
   "reading": "zhuo2",
@@ -15698,6 +16924,12 @@
   "d": 1.0,
   "heteronym": true,
   "n": 4
+ },
+ "璩": {
+  "reading": "qu2",
+  "d": 1.0,
+  "heteronym": false,
+  "n": 1
  },
  "烃": {
   "reading": "ting1",
@@ -15737,6 +16969,12 @@
  },
  "掷": {
   "reading": "zhi4",
+  "d": 1.0,
+  "heteronym": true,
+  "n": 1
+ },
+ "乞": {
+  "reading": "qi3",
   "d": 1.0,
   "heteronym": true,
   "n": 1
@@ -15847,7 +17085,7 @@
   "reading": "feng4",
   "d": 1.0,
   "heteronym": true,
-  "n": 1
+  "n": 2
  },
  "窑": {
   "reading": "yao2",
@@ -15857,6 +17095,12 @@
  },
  "耳": {
   "reading": "er3",
+  "d": 1.0,
+  "heteronym": true,
+  "n": 1
+ },
+ "散": {
+  "reading": "san4",
   "d": 1.0,
   "heteronym": true,
   "n": 1
@@ -15915,6 +17159,12 @@
   "heteronym": false,
   "n": 1
  },
+ "闸": {
+  "reading": "zha2",
+  "d": 1.0,
+  "heteronym": false,
+  "n": 1
+ },
  "沇": {
   "reading": "yan3",
   "d": 1.0,
@@ -15926,6 +17176,12 @@
   "d": 1.0,
   "heteronym": true,
   "n": 2
+ },
+ "补": {
+  "reading": "bu3",
+  "d": 1.0,
+  "heteronym": false,
+  "n": 1
  },
  "爀": {
   "reading": "he4",
@@ -15975,11 +17231,11 @@
   "heteronym": false,
   "n": 1
  },
- "段": {
-  "reading": "duan4",
+ "蹇": {
+  "reading": "jian3",
   "d": 1.0,
   "heteronym": false,
-  "n": 1
+  "n": 2
  },
  "耑": {
   "reading": "duan1",
@@ -16041,6 +17297,12 @@
   "heteronym": false,
   "n": 1
  },
+ "磨": {
+  "reading": "mo2",
+  "d": 1.0,
+  "heteronym": true,
+  "n": 1
+ },
  "晌": {
   "reading": "shang3",
   "d": 1.0,
@@ -16076,6 +17338,12 @@
   "d": 1.0,
   "heteronym": false,
   "n": 1
+ },
+ "嚴": {
+  "reading": "yan2",
+  "d": 1.0,
+  "heteronym": true,
+  "n": 2
  },
  "眷": {
   "reading": "juan4",
@@ -16125,12 +17393,6 @@
   "heteronym": true,
   "n": 1
  },
- "羊": {
-  "reading": "yang2",
-  "d": 1.0,
-  "heteronym": false,
-  "n": 2
- },
  "砉": {
   "reading": "huo4",
   "d": 1.0,
@@ -16149,6 +17411,12 @@
   "heteronym": false,
   "n": 1
  },
+ "墙": {
+  "reading": "qiang2",
+  "d": 1.0,
+  "heteronym": false,
+  "n": 1
+ },
  "苹": {
   "reading": "ping2",
   "d": 1.0,
@@ -16159,7 +17427,7 @@
   "reading": "qi1",
   "d": 1.0,
   "heteronym": false,
-  "n": 3
+  "n": 4
  },
  "嬟": {
   "reading": "yi4",
@@ -16329,12 +17597,6 @@
   "heteronym": false,
   "n": 5
  },
- "淡": {
-  "reading": "dan4",
-  "d": 1.0,
-  "heteronym": true,
-  "n": 1
- },
  "熋": {
   "reading": "nai2",
   "d": 1.0,
@@ -16343,12 +17605,6 @@
  },
  "粞": {
   "reading": "xi1",
-  "d": 1.0,
-  "heteronym": false,
-  "n": 1
- },
- "贡": {
-  "reading": "gong4",
   "d": 1.0,
   "heteronym": false,
   "n": 1
@@ -16437,6 +17693,12 @@
   "heteronym": false,
   "n": 1
  },
+ "候": {
+  "reading": "hou4",
+  "d": 1.0,
+  "heteronym": false,
+  "n": 2
+ },
  "杍": {
   "reading": "zi3",
   "d": 1.0,
@@ -16461,11 +17723,11 @@
   "heteronym": false,
   "n": 1
  },
- "葉": {
-  "reading": "ye4",
+ "卑": {
+  "reading": "bei1",
   "d": 1.0,
   "heteronym": true,
-  "n": 1
+  "n": 2
  },
  "墩": {
   "reading": "dun1",
@@ -16509,6 +17771,12 @@
   "heteronym": false,
   "n": 2
  },
+ "瓮": {
+  "reading": "weng4",
+  "d": 1.0,
+  "heteronym": false,
+  "n": 2
+ },
  "鋧": {
   "reading": "xian4",
   "d": 1.0,
@@ -16520,6 +17788,12 @@
   "d": 1.0,
   "heteronym": true,
   "n": 1
+ },
+ "阿": {
+  "reading": "a1",
+  "d": 1.0,
+  "heteronym": true,
+  "n": 3
  },
  "珘": {
   "reading": "zhou1",
@@ -16539,16 +17813,16 @@
   "heteronym": false,
   "n": 1
  },
- "蔺": {
-  "reading": "lin4",
-  "d": 1.0,
-  "heteronym": false,
-  "n": 3
- },
  "崊": {
   "reading": "lin2",
   "d": 1.0,
   "heteronym": false,
+  "n": 1
+ },
+ "撒": {
+  "reading": "sa1",
+  "d": 1.0,
+  "heteronym": true,
   "n": 1
  },
  "檸": {
@@ -16629,11 +17903,11 @@
   "heteronym": true,
   "n": 1
  },
- "靳": {
-  "reading": "jin4",
+ "聶": {
+  "reading": "nie4",
   "d": 1.0,
-  "heteronym": false,
-  "n": 1
+  "heteronym": true,
+  "n": 2
  },
  "淀": {
   "reading": "dian4",
@@ -16659,17 +17933,17 @@
   "heteronym": true,
   "n": 3
  },
- "邓": {
-  "reading": "deng4",
+ "窄": {
+  "reading": "zhai3",
   "d": 1.0,
-  "heteronym": true,
+  "heteronym": false,
   "n": 1
  },
- "贾": {
-  "reading": "jia3",
+ "息": {
+  "reading": "xi1",
   "d": 1.0,
-  "heteronym": true,
-  "n": 6
+  "heteronym": false,
+  "n": 3
  },
  "潺": {
   "reading": "chan2",
@@ -16725,28 +17999,16 @@
   "heteronym": false,
   "n": 1
  },
- "巴": {
-  "reading": "ba1",
-  "d": 1.0,
-  "heteronym": false,
-  "n": 1
- },
- "冷": {
-  "reading": "leng3",
-  "d": 1.0,
-  "heteronym": true,
-  "n": 1
- },
  "徜": {
   "reading": "chang2",
   "d": 1.0,
   "heteronym": false,
   "n": 1
  },
- "蒿": {
-  "reading": "hao1",
+ "簡": {
+  "reading": "jian3",
   "d": 1.0,
-  "heteronym": true,
+  "heteronym": false,
   "n": 1
  },
  "桪": {
@@ -16767,11 +18029,11 @@
   "heteronym": false,
   "n": 1
  },
- "息": {
-  "reading": "xi1",
+ "隰": {
+  "reading": "xi2",
   "d": 1.0,
-  "heteronym": false,
-  "n": 2
+  "heteronym": true,
+  "n": 1
  },
  "嫊": {
   "reading": "su4",
@@ -16785,17 +18047,17 @@
   "heteronym": false,
   "n": 1
  },
- "眭": {
-  "reading": "sui1",
-  "d": 1.0,
-  "heteronym": true,
-  "n": 1
- },
  "佾": {
   "reading": "yi4",
   "d": 1.0,
   "heteronym": false,
   "n": 2
+ },
+ "禤": {
+  "reading": "xuan1",
+  "d": 1.0,
+  "heteronym": false,
+  "n": 1
  },
  "恢": {
   "reading": "hui1",
@@ -16879,12 +18141,6 @@
   "reading": "jian3",
   "d": 1.0,
   "heteronym": false,
-  "n": 1
- },
- "吳": {
-  "reading": "wu2",
-  "d": 1.0,
-  "heteronym": true,
   "n": 1
  },
  "靥": {
@@ -16977,18 +18233,6 @@
   "heteronym": false,
   "n": 1
  },
- "弓": {
-  "reading": "gong1",
-  "d": 1.0,
-  "heteronym": false,
-  "n": 1
- },
- "詹": {
-  "reading": "zhan1",
-  "d": 1.0,
-  "heteronym": true,
-  "n": 3
- },
  "圖": {
   "reading": "tu2",
   "d": 1.0,
@@ -17061,18 +18305,6 @@
   "heteronym": true,
   "n": 1
  },
- "仇": {
-  "reading": "chou2",
-  "d": 1.0,
-  "heteronym": true,
-  "n": 1
- },
- "蔡": {
-  "reading": "cai4",
-  "d": 1.0,
-  "heteronym": true,
-  "n": 2
- },
  "厦": {
   "reading": "sha4",
   "d": 1.0,
@@ -17083,12 +18315,6 @@
   "reading": "mu4",
   "d": 1.0,
   "heteronym": false,
-  "n": 1
- },
- "綦": {
-  "reading": "qi2",
-  "d": 1.0,
-  "heteronym": true,
   "n": 1
  },
  "黇": {
@@ -17127,12 +18353,6 @@
   "heteronym": false,
   "n": 1
  },
- "郎": {
-  "reading": "lang2",
-  "d": 1.0,
-  "heteronym": true,
-  "n": 1
- },
  "箪": {
   "reading": "dan1",
   "d": 1.0,
@@ -17149,12 +18369,6 @@
   "reading": "yang3",
   "d": 1.0,
   "heteronym": false,
-  "n": 1
- },
- "车": {
-  "reading": "che1",
-  "d": 1.0,
-  "heteronym": true,
   "n": 1
  },
  "萲": {
@@ -17203,7 +18417,13 @@
   "reading": "ning2",
   "d": 1.0,
   "heteronym": true,
-  "n": 2
+  "n": 3
+ },
+ "垢": {
+  "reading": "gou4",
+  "d": 1.0,
+  "heteronym": false,
+  "n": 1
  },
  "筳": {
   "reading": "ting2",
@@ -17217,6 +18437,12 @@
   "heteronym": false,
   "n": 1
  },
+ "昃": {
+  "reading": "ze4",
+  "d": 1.0,
+  "heteronym": false,
+  "n": 1
+ },
  "澫": {
   "reading": "wan4",
   "d": 1.0,
@@ -17225,12 +18451,6 @@
  },
  "馳": {
   "reading": "chi2",
-  "d": 1.0,
-  "heteronym": false,
-  "n": 1
- },
- "栾": {
-  "reading": "luan2",
   "d": 1.0,
   "heteronym": false,
   "n": 1
@@ -17343,6 +18563,12 @@
   "heteronym": true,
   "n": 1
  },
+ "迮": {
+  "reading": "ze2",
+  "d": 1.0,
+  "heteronym": true,
+  "n": 1
+ },
  "牌": {
   "reading": "pai2",
   "d": 1.0,
@@ -17385,8 +18611,20 @@
   "heteronym": true,
   "n": 1
  },
+ "缴": {
+  "reading": "jiao3",
+  "d": 1.0,
+  "heteronym": true,
+  "n": 1
+ },
  "潋": {
   "reading": "lian4",
+  "d": 1.0,
+  "heteronym": false,
+  "n": 2
+ },
+ "泮": {
+  "reading": "pan4",
   "d": 1.0,
   "heteronym": false,
   "n": 2
@@ -17405,12 +18643,6 @@
  },
  "谘": {
   "reading": "zi1",
-  "d": 1.0,
-  "heteronym": false,
-  "n": 1
- },
- "党": {
-  "reading": "dang3",
   "d": 1.0,
   "heteronym": false,
   "n": 1
@@ -17475,20 +18707,20 @@
   "heteronym": false,
   "n": 1
  },
- "火": {
-  "reading": "huo3",
-  "d": 1.0,
-  "heteronym": true,
-  "n": 1
- },
- "飛": {
-  "reading": "fei1",
+ "每": {
+  "reading": "mei3",
   "d": 1.0,
   "heteronym": false,
   "n": 1
  },
- "亓": {
-  "reading": "qi2",
+ "蔣": {
+  "reading": "jiang3",
+  "d": 1.0,
+  "heteronym": true,
+  "n": 2
+ },
+ "飛": {
+  "reading": "fei1",
   "d": 1.0,
   "heteronym": false,
   "n": 1
@@ -17499,14 +18731,8 @@
   "heteronym": false,
   "n": 1
  },
- "嵇": {
-  "reading": "ji1",
-  "d": 1.0,
-  "heteronym": true,
-  "n": 1
- },
- "盘": {
-  "reading": "pan2",
+ "茶": {
+  "reading": "cha2",
   "d": 1.0,
   "heteronym": false,
   "n": 1
@@ -17527,6 +18753,12 @@
   "reading": "zhao4",
   "d": 1.0,
   "heteronym": false,
+  "n": 1
+ },
+ "閤": {
+  "reading": "ge2",
+  "d": 1.0,
+  "heteronym": true,
   "n": 1
  },
  "咺": {
@@ -17559,6 +18791,12 @@
   "heteronym": false,
   "n": 2
  },
+ "訾": {
+  "reading": "zi1",
+  "d": 1.0,
+  "heteronym": true,
+  "n": 4
+ },
  "鲤": {
   "reading": "li3",
   "d": 1.0,
@@ -17582,6 +18820,12 @@
   "d": 1.0,
   "heteronym": false,
   "n": 2
+ },
+ "霸": {
+  "reading": "ba4",
+  "d": 1.0,
+  "heteronym": true,
+  "n": 1
  },
  "毫": {
   "reading": "hao2",
@@ -17643,12 +18887,6 @@
   "heteronym": true,
   "n": 1
  },
- "归": {
-  "reading": "gui1",
-  "d": 1.0,
-  "heteronym": false,
-  "n": 1
- },
  "洊": {
   "reading": "jian4",
   "d": 1.0,
@@ -17697,6 +18935,12 @@
   "heteronym": true,
   "n": 1
  },
+ "考": {
+  "reading": "kao3",
+  "d": 1.0,
+  "heteronym": false,
+  "n": 1
+ },
  "莜": {
   "reading": "you2",
   "d": 1.0,
@@ -17705,6 +18949,12 @@
  },
  "菎": {
   "reading": "kun1",
+  "d": 1.0,
+  "heteronym": false,
+  "n": 1
+ },
+ "斛": {
+  "reading": "hu2",
   "d": 1.0,
   "heteronym": false,
   "n": 1
@@ -17720,6 +18970,12 @@
   "d": 1.0,
   "heteronym": false,
   "n": 1
+ },
+ "刀": {
+  "reading": "dao1",
+  "d": 1.0,
+  "heteronym": true,
+  "n": 3
  },
  "答": {
   "reading": "da2",
@@ -17805,10 +19061,10 @@
   "heteronym": true,
   "n": 1
  },
- "解": {
-  "reading": "jie4",
+ "懈": {
+  "reading": "xie4",
   "d": 1.0,
-  "heteronym": true,
+  "heteronym": false,
   "n": 1
  },
  "枔": {
@@ -17845,18 +19101,6 @@
   "reading": "chou2",
   "d": 1.0,
   "heteronym": false,
-  "n": 1
- },
- "塔": {
-  "reading": "ta3",
-  "d": 1.0,
-  "heteronym": true,
-  "n": 1
- },
- "阮": {
-  "reading": "ruan3",
-  "d": 1.0,
-  "heteronym": true,
   "n": 1
  },
  "赉": {
@@ -17913,6 +19157,12 @@
   "heteronym": false,
   "n": 1
  },
+ "把": {
+  "reading": "ba3",
+  "d": 1.0,
+  "heteronym": true,
+  "n": 1
+ },
  "臹": {
   "reading": "xiu1",
   "d": 1.0,
@@ -17935,12 +19185,6 @@
   "reading": "biao1",
   "d": 1.0,
   "heteronym": true,
-  "n": 1
- },
- "字": {
-  "reading": "zi4",
-  "d": 1.0,
-  "heteronym": false,
   "n": 1
  },
  "癸": {
@@ -17973,6 +19217,12 @@
   "heteronym": false,
   "n": 1
  },
+ "唱": {
+  "reading": "chang4",
+  "d": 1.0,
+  "heteronym": false,
+  "n": 1
+ },
  "紋": {
   "reading": "wen2",
   "d": 1.0,
@@ -17987,12 +19237,6 @@
  },
  "体": {
   "reading": "ti3",
-  "d": 1.0,
-  "heteronym": true,
-  "n": 1
- },
- "訾": {
-  "reading": "zi1",
   "d": 1.0,
   "heteronym": true,
   "n": 1
@@ -18021,12 +19265,6 @@
   "heteronym": true,
   "n": 1
  },
- "史": {
-  "reading": "shi3",
-  "d": 1.0,
-  "heteronym": false,
-  "n": 1
- },
  "莯": {
   "reading": "mu4",
   "d": 1.0,
@@ -18041,6 +19279,12 @@
  },
  "皦": {
   "reading": "jiao3",
+  "d": 1.0,
+  "heteronym": false,
+  "n": 1
+ },
+ "老": {
+  "reading": "lao3",
   "d": 1.0,
   "heteronym": false,
   "n": 1
@@ -18063,14 +19307,14 @@
   "heteronym": false,
   "n": 1
  },
- "缪": {
-  "reading": "mou2",
-  "d": 1.0,
-  "heteronym": true,
-  "n": 1
- },
  "骓": {
   "reading": "zhui1",
+  "d": 1.0,
+  "heteronym": false,
+  "n": 1
+ },
+ "邾": {
+  "reading": "zhu1",
   "d": 1.0,
   "heteronym": false,
   "n": 1
@@ -18104,6 +19348,12 @@
   "d": 1.0,
   "heteronym": false,
   "n": 1
+ },
+ "馮": {
+  "reading": "feng2",
+  "d": 1.0,
+  "heteronym": true,
+  "n": 2
  },
  "蘨": {
   "reading": "yao2",
@@ -18267,6 +19517,13 @@
   "heteronym": true,
   "n": 2
  },
+ "种": {
+  "reading": "chong2",
+  "d": 1.0,
+  "heteronym": true,
+  "n": 1,
+  "overridden": true
+ },
  "崛": {
   "reading": "jue2",
   "d": 1.0,
@@ -18309,23 +19566,17 @@
   "heteronym": true,
   "n": 1
  },
- "邴": {
-  "reading": "bing3",
-  "d": 1.0,
-  "heteronym": false,
-  "n": 1
- },
- "土": {
-  "reading": "tu3",
-  "d": 1.0,
-  "heteronym": true,
-  "n": 2
- },
  "弗": {
   "reading": "fu2",
   "d": 1.0,
   "heteronym": false,
   "n": 1
+ },
+ "戢": {
+  "reading": "ji2",
+  "d": 1.0,
+  "heteronym": false,
+  "n": 2
  },
  "璥": {
   "reading": "jing3",
@@ -18423,12 +19674,6 @@
   "heteronym": false,
   "n": 1
  },
- "芦": {
-  "reading": "lu2",
-  "d": 1.0,
-  "heteronym": true,
-  "n": 1
- },
  "隘": {
   "reading": "ai4",
   "d": 1.0,
@@ -18463,6 +19708,12 @@
   "reading": "fang3",
   "d": 1.0,
   "heteronym": false,
+  "n": 1
+ },
+ "藏": {
+  "reading": "cang2",
+  "d": 1.0,
+  "heteronym": true,
   "n": 1
  },
  "爵": {
@@ -18500,12 +19751,6 @@
   "d": 1.0,
   "heteronym": false,
   "n": 2
- },
- "蒯": {
-  "reading": "kuai3",
-  "d": 1.0,
-  "heteronym": true,
-  "n": 1
  },
  "镤": {
   "reading": "pu2",
@@ -18597,12 +19842,6 @@
   "heteronym": false,
   "n": 1
  },
- "题": {
-  "reading": "ti2",
-  "d": 1.0,
-  "heteronym": false,
-  "n": 1
- },
  "瀟": {
   "reading": "xiao1",
   "d": 1.0,
@@ -18641,12 +19880,6 @@
  },
  "玨": {
   "reading": "jue2",
-  "d": 1.0,
-  "heteronym": false,
-  "n": 1
- },
- "庹": {
-  "reading": "tuo3",
   "d": 1.0,
   "heteronym": false,
   "n": 1
