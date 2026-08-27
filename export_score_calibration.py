@@ -109,6 +109,7 @@ def batch_nll_pinyin_self(model, char2idx, samples, pos_max=6, force_gid=None):
         if force_gid is not None:
             gid = force_gid
         ids = [char2idx[c] for c in fn]
+        s_len = len(sur)
         g = torch.tensor([gid], dtype=torch.int64)
         cl, sl, tl, h = model.step(
             torch.tensor([[bos]], dtype=torch.int64), g,
@@ -119,9 +120,10 @@ def batch_nll_pinyin_self(model, char2idx, samples, pos_max=6, force_gid=None):
         tot = 0.0
         n = 0
         for i, cidx in enumerate(ids):
-            lp = float(F.log_softmax(cl[0], dim=-1)[cidx])
-            tot += lp
-            n += 1
+            if i >= s_len:  # 仅名用字（及 EOS 步）计入惊讶度，排除姓自身 token
+                lp = float(F.log_softmax(cl[0], dim=-1)[cidx])
+                tot += lp
+                n += 1
             gpv = min(i + 1, pos_max)
             cl, sl, tl, h = model.step(
                 torch.tensor([[cidx]], dtype=torch.int64), g,

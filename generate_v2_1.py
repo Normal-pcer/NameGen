@@ -19,8 +19,17 @@ import torch
 import torch.nn.functional as F
 
 from genname.model import PinyinNameModel, BOS, EOS, GENDER_ID
+from genname.surnames import COMPOUND
 
 ARTIFACT = "name_model_v2_1.pt"
+
+
+def split_name(name):
+    """切分姓/名（与网页端共用复姓表）：复姓优先，否则取首字为姓。"""
+    for c in COMPOUND:
+        if name.startswith(c) and len(name) > len(c):
+            return c, name[len(c):]
+    return name[0], name[1:]
 
 
 def load(path):
@@ -106,22 +115,27 @@ def score(model, art, name, gid):
     pos_max = art["config"]["pos_max"]
     if any(c not in char2idx for c in name):
         return None
+    # 评分只看「名部分 + EOS」的平均 NLL，排除姓自身 token：
+    # 这样分数衡量的是「给定姓之后，名的搭配/顺口度」，而非姓的稀有度。
+    surname, _ = split_name(name)
+    s_len = len(surname)
     h = None
     cl, sl, tl, h = _step(model, char2idx[BOS], gid, 0, 0, 1.0, 0, h)
     npx, npt = _predict_pinyin(sl, tl)
     total, n = 0.0, 0
     for i, c in enumerate(name):
         cidx = char2idx[c]
-        logp = F.log_softmax(cl, dim=-1)[0, cidx].item()
-        total += logp
-        n += 1
+        if i >= s_len:  # 仅名用字（及随后的 EOS 步）计入惊讶度
+            logp = F.log_softmax(cl, dim=-1)[0, cidx].item()
+            total += logp
+            n += 1
         cl, sl, tl, h = _step(model, cidx, gid, npx, npt, 1.0, min(i + 1, pos_max), h)
         npx, npt = _predict_pinyin(sl, tl)
     eos = char2idx[EOS]
     logp_eos = F.log_softmax(cl, dim=-1)[0, eos].item()
     total += logp_eos
     n += 1
-    return -total / n  # 平均 NLL，越低越好
+    return -total / n  # 平均 NLL（仅名部分），越低越好
 
 
 def probe(model, art):

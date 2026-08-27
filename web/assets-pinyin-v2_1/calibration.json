@@ -1,10 +1,10 @@
 {
- "A": 172.4051,
- "B": 26.4647,
+ "A": 149.9908,
+ "B": 22.3406,
  "includeEos": true,
  "calibratedOn": 101058,
- "pctInRange": 0.9783,
- "genderAccuracyInSample": 0.876,
+ "pctInRange": 0.9779,
+ "genderAccuracyInSample": 0.8778,
  "compoundSurnames": [
   "欧阳",
   "司马",

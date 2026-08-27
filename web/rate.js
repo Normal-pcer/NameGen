@@ -31,6 +31,7 @@ const els = {
 
 const state = { core: null, step: null, running: false, assets: "assets-pinyin" };
 const MODEL_DIRS = { v1: "assets", pinyin: "assets-pinyin", "pinyin-v2_1": "assets-pinyin-v2_1" };
+const PREFS_KEY = "genname:rate:prefs";
 
 // 加载序号：并发/快速切换时，只有最新一次加载生效，避免旧请求覆盖新状态。
 let loadSeq = 0;
@@ -42,7 +43,24 @@ function readParams() {
   const corpus = (q.get("corpus") || "训练集").trim().slice(0, 16) || "训练集";
   let assets = "assets-pinyin";
   const raw = (q.get("assets") || "").trim();
-  if (/^[a-zA-Z0-9_-]+$/.test(raw)) assets = `assets-${raw}`;
+  if (/^[a-zA-Z0-9_-]+$/.test(raw)) {
+    assets = `assets-${raw}`;
+  } else {
+    // 无 URL 覆盖时，默认沿用上次选择的模型版本
+    try {
+      const prefs = JSON.parse(localStorage.getItem(PREFS_KEY) || "null");
+      if (prefs && prefs.modelVer && MODEL_DIRS[prefs.modelVer]) {
+        assets = MODEL_DIRS[prefs.modelVer];
+        const btn = els.modelVer.querySelector(`button[data-v="${prefs.modelVer}"]`);
+        if (btn) {
+          els.modelVer.querySelectorAll("button").forEach((b) => b.classList.remove("on"));
+          btn.classList.add("on");
+        }
+      }
+    } catch {
+      /* 忽略 */
+    }
+  }
   return { corpus, assets };
 }
 
@@ -172,11 +190,13 @@ async function totalLogProbPinyin(full, surname, gid) {
   return { total, avgNll: -total / (ids.length + 1) };
 }
 
-/** v2.1：对「带姓氏全名」算 NLL，拼音上下文由模型自预测（零查表）。
- *  与 generate_v2_1.py 的 score() 完全对齐。 */
+/** v2.1：对「名部分 + EOS」算 NLL（拼音上下文由模型自预测，零查表）。
+ *  与 generate_v2_1.py 的 score() 完全对齐——排除姓自身 token，
+ *  分数衡量「给定姓后、名的搭配/顺口度」，而非姓的稀有度。 */
 async function totalLogProbPinyinV21(full, surname, gid) {
   const H = state.core.meta.hidden;
   const posMax = state.core.meta.pos_max;
+  const sLen = surname.length;
   const ids = [...full].map((ch) => state.core.charIndex.get(ch));
   let hBuf = new Float32Array(H);
   let out = await state.step(gid, state.core.meta.bos_id, hBuf, 0, 0, 1.0, 0);
@@ -195,7 +215,7 @@ async function totalLogProbPinyinV21(full, surname, gid) {
   };
 
   for (let i = 0; i < ids.length; i++) {
-    accumulate(ids[i]);
+    if (i >= sLen) accumulate(ids[i]);  // 仅名用字计入惊讶度
     if (i === ids.length - 1) break;
     out = await state.step(gid, ids[i], hBuf, npx, npt, 1.0, Math.min(i + 1, posMax), hBuf);
     hBuf = out.h_new.data;
@@ -204,7 +224,7 @@ async function totalLogProbPinyinV21(full, surname, gid) {
     cl = out.logits.data;
   }
   accumulate(state.core.meta.eos_id);
-  return { total, avgNll: -total / (ids.length + 1) };
+  return { total, avgNll: -total / (ids.length - sLen + 1) };
 }
 
 function scoreBand(score) {
@@ -297,16 +317,21 @@ if (els.modelVer) {
     const dir = MODEL_DIRS[btn.dataset.v] ?? "assets";
     if (dir !== state.assets) {
       state.assets = dir;
+      try {
+        localStorage.setItem(PREFS_KEY, JSON.stringify({ modelVer: btn.dataset.v }));
+      } catch {
+        /* 忽略 */
+      }
       els.rateResult.hidden = true;
-const cacheRefresh = document.getElementById("cacheRefresh");
-if (cacheRefresh) {
-  cacheRefresh.addEventListener("click", async (ev) => {
-    ev.preventDefault();
-    await clearModelCache();
-  });
-}
+ const cacheRefresh = document.getElementById("cacheRefresh");
+ if (cacheRefresh) {
+   cacheRefresh.addEventListener("click", async (ev) => {
+     ev.preventDefault();
+     await clearModelCache();
+   });
+ }
 
-loadAll();
+ loadAll();
     }
   });
 }

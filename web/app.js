@@ -109,6 +109,59 @@ function segmented(el) {
     },
   };
 }
+
+/* ---------- 参数记忆（localStorage） ---------- */
+
+const PREFS_KEY = "genname:gen:prefs";
+
+function setSegmented(el, value) {
+  el.querySelectorAll("button").forEach((b) =>
+    b.classList.toggle("on", b.dataset.v === value)
+  );
+}
+
+function savePrefs() {
+  const prefs = {
+    gender: segmented(els.gender).value,
+    lenMode: segmented(els.lenMode).value,
+    scope: segmented(els.scope).value,
+    modelVer: segmented(els.modelVer).value,
+    count: els.count.value,
+    temp: els.temp.value,
+    topk: els.topk.value,
+    seed: els.seed.value,
+  };
+  try {
+    localStorage.setItem(PREFS_KEY, JSON.stringify(prefs));
+  } catch {
+    /* 忽略隐私模式等写入失败 */
+  }
+}
+
+function restorePrefs() {
+  let prefs;
+  try {
+    prefs = JSON.parse(localStorage.getItem(PREFS_KEY) || "null");
+  } catch {
+    prefs = null;
+  }
+  if (!prefs) return;
+  if (prefs.gender) setSegmented(els.gender, prefs.gender);
+  if (prefs.lenMode) setSegmented(els.lenMode, prefs.lenMode);
+  if (prefs.scope) setSegmented(els.scope, prefs.scope);
+  if (prefs.modelVer) {
+    setSegmented(els.modelVer, prefs.modelVer);
+    state.assets = MODEL_DIRS[prefs.modelVer] ?? "assets";
+  }
+  if (prefs.count != null) els.count.value = prefs.count;
+  if (prefs.temp != null) els.temp.value = prefs.temp;
+  if (prefs.topk != null) els.topk.value = prefs.topk;
+  if (prefs.seed != null) els.seed.value = prefs.seed;
+  // 同步滑块旁的数值显示
+  els.temp.dispatchEvent(new Event("input"));
+  els.topk.dispatchEvent(new Event("input"));
+}
+
 for (const group of [els.gender, els.lenMode, els.scope, els.modelVer]) {
   group.addEventListener("click", (ev) => {
     const btn = ev.target.closest("button");
@@ -123,18 +176,23 @@ for (const group of [els.gender, els.lenMode, els.scope, els.modelVer]) {
         els.results.innerHTML = "";
         els.emptyHint.classList.remove("hide");
         els.copyAll.hidden = true;
-const cacheRefresh = document.getElementById("cacheRefresh");
-if (cacheRefresh) {
-  cacheRefresh.addEventListener("click", async (ev) => {
-    ev.preventDefault();
-    await clearModelCache();
+ const cacheRefresh = document.getElementById("cacheRefresh");
+ if (cacheRefresh) {
+   cacheRefresh.addEventListener("click", async (ev) => {
+     ev.preventDefault();
+     await clearModelCache();
+   });
+ }
+
+ loadAll();
+      }
+    }
+    savePrefs();
   });
 }
 
-loadAll();
-      }
-    }
-  });
+for (const ctrl of [els.count, els.temp, els.topk, els.seed]) {
+  ctrl.addEventListener("input", savePrefs);
 }
 
 /* ---------- 资源加载 ---------- */
@@ -504,4 +562,5 @@ els.copyAll.addEventListener("click", () => {
 });
 els.seed.addEventListener("keydown", (ev) => ev.key === "Enter" && generate());
 
+restorePrefs();
 loadAll();
