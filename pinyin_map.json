@@ -3809,10 +3809,11 @@
   "n": 19
  },
  "为": {
-  "reading": "wei4",
-  "d": 0.9397,
+  "reading": "wei2",
+  "d": 1.0,
   "heteronym": true,
-  "n": 199
+  "n": 199,
+  "overridden": true
  },
  "翌": {
   "reading": "yi4",
@@ -8315,10 +8316,11 @@
   "n": 36
  },
  "薄": {
-  "reading": "bao2",
+  "reading": "bo2",
   "d": 1.0,
   "heteronym": true,
-  "n": 6
+  "n": 6,
+  "overridden": true
  },
  "僖": {
   "reading": "xi1",
