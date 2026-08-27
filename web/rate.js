@@ -26,9 +26,11 @@ const els = {
   fineprint: $("fineprint"),
   loadwrap: $("loadwrap"),
   loadfill: $("loadfill"),
+  modelVer: $("modelVer"),
 };
 
-const state = { core: null, step: null, running: false };
+const state = { core: null, step: null, running: false, assets: "assets" };
+const MODEL_DIRS = { v1: "assets", pinyin: "assets-pinyin" };
 
 /* ---------- URL 参数 ---------- */
 
@@ -67,6 +69,7 @@ function onFileProgress(fname, received, total) {
 
 async function loadAll() {
   const { corpus, assets } = readParams();
+  state.assets = assets;
   applyCorpus(corpus);
   try {
     state.core = await loadCore({
@@ -110,7 +113,7 @@ function splitName(raw) {
   return { surname, given };
 }
 
-/** 给定名在指定性别下的总对数似然与平均 NLL（教师强制，含 EOS 步）。 */
+/** v1：给定名在指定性别下的总对数似然与平均 NLL（教师强制，含 EOS 步）。 */
 async function totalLogProb(given, gid) {
   const H = state.core.meta.hidden;
   const ids = [...given].map((ch) => state.core.charIndex.get(ch));
@@ -123,7 +126,37 @@ async function totalLogProb(given, gid) {
     const logits = out.logits.data;
     let maxL = -Infinity;
     for (let j = 0; j < logits.length; j++) if (logits[j] > maxL) maxL = logits[j];
-    // 目标字符的 log_softmax：logp(t) = logit[t] - max - log(Σ exp(logit-max))
+    let z = 0;
+    for (let j = 0; j < logits.length; j++) z += Math.exp(logits[j] - maxL);
+    total += logits[nxt] - maxL - Math.log(z);
+    hBuf = out.h_new.data;
+    cur = nxt;
+  }
+  return { total, avgNll: -total / (ids.length + 1) };
+}
+
+/** 拼音版：对「带姓氏全名」算 NLL（table-free：拼音通道全 0，gp 按名用字位置）。 */
+async function totalLogProbPinyin(full, surname, gid) {
+  const H = state.core.meta.hidden;
+  const ids = [...full].map((ch) => state.core.charIndex.get(ch));
+  const sLen = surname.length;
+  let hBuf = new Float32Array(H);
+  let cur = state.core.meta.bos_id;
+  let total = 0;
+
+  const targets = [...ids, state.core.meta.eos_id];
+  for (let p = 0; p < targets.length; p++) {
+    const nxt = targets[p];
+    let gp;
+    if (p === 0) gp = 0;
+    else {
+      const i = p - 1; // 当前输入字在 full 中的下标
+      gp = i < sLen ? 0 : Math.min(i - sLen + 1, 5);
+    }
+    const out = await state.step(gid, cur, hBuf, 0, 0, 0.0, gp);
+    const logits = out.logits.data;
+    let maxL = -Infinity;
+    for (let j = 0; j < logits.length; j++) if (logits[j] > maxL) maxL = logits[j];
     let z = 0;
     for (let j = 0; j < logits.length; j++) z += Math.exp(logits[j] - maxL);
     total += logits[nxt] - maxL - Math.log(z);
@@ -166,7 +199,14 @@ async function rateName() {
   state.running = true;
   els.rateBtn.disabled = true;
   try {
-    const [m, f] = await Promise.all([totalLogProb(given, 0), totalLogProb(given, 1)]);
+    const isPinyin = state.core.meta.kind === "pinyin";
+    const full = surname + given;
+    const [m, f] = isPinyin
+      ? await Promise.all([
+          totalLogProbPinyin(full, surname, 0),
+          totalLogProbPinyin(full, surname, 1),
+        ])
+      : await Promise.all([totalLogProb(given, 0), totalLogProb(given, 1)]);
     // P(g|name) ∝ P(name|g)，均匀先验；softmax 前减最大值防溢出
     const mx = Math.max(m.total, f.total);
     const pM = Math.exp(m.total - mx) / (Math.exp(m.total - mx) + Math.exp(f.total - mx));
@@ -176,7 +216,9 @@ async function rateName() {
     const score = Math.max(0, Math.round(state.core.calibration.A - state.core.calibration.B * matched.avgNll));
 
     els.rateResult.hidden = false;
-    els.status.textContent = `姓氏「${surname}」不参与打分 · 仅评估名字「${given}」`;
+    els.status.textContent = isPinyin
+      ? `对全名「${full}」评分（含姓氏）`
+      : `姓氏「${surname}」不参与打分 · 仅评估名字「${given}」`;
     animateScore(score);
     const [band, desc] = scoreBand(score);
     els.scoreBand.replaceChildren(band, Object.assign(document.createElement("small"), { textContent: desc }));
@@ -196,6 +238,21 @@ async function rateName() {
 }
 
 /* ---------- 事件绑定 ---------- */
+
+if (els.modelVer) {
+  els.modelVer.addEventListener("click", (ev) => {
+    const btn = ev.target.closest("button");
+    if (!btn) return;
+    els.modelVer.querySelectorAll("button").forEach((b) => b.classList.remove("on"));
+    btn.classList.add("on");
+    const dir = MODEL_DIRS[btn.dataset.v] ?? "assets";
+    if (dir !== state.assets) {
+      state.assets = dir;
+      els.rateResult.hidden = true;
+      loadAll();
+    }
+  });
+}
 
 els.rateBtn.addEventListener("click", rateName);
 els.rateInput.addEventListener("keydown", (ev) => ev.key === "Enter" && rateName());

@@ -8,7 +8,6 @@
 """
 import csv
 import json
-import re
 from collections import Counter, defaultdict
 
 from pypinyin import pinyin, Style
@@ -90,30 +89,6 @@ def main():
 
     json.dump(pinyin_map, open(OUT, "w", encoding="utf-8"),
               ensure_ascii=False, indent=1)
-
-    # 姓氏用字专门逻辑：姓氏读音独立成表，处理 单shàn/仇qiú 等罕见异读，
-    # 与名用字读音按位置分别取用（解决同字姓/名异读冲突）。
-    SUR_OVERRIDE = json.load(open("surname_override.json", encoding="utf-8"))
-    surnames = sorted({r[1] for r in rows if r and r[1]})
-    surname_pinyin = {}
-    for sn in surnames:
-        seq = []
-        for ch in sn:
-            if ch in SUR_OVERRIDE:
-                rd = SUR_OVERRIDE[ch]; d = 1.0
-            elif ch in pinyin_map:
-                rd = pinyin_map[ch]["reading"]; d = pinyin_map[ch]["d"]
-            else:
-                rd = pinyin(ch, style=Style.TONE3)[0][0]; d = 1.0
-            mm = re.match(r"^([a-züv]+?)([0-9]?)$", rd)
-            if not mm:
-                continue
-            seq.append({"ch": ch, "syl": mm.group(1),
-                        "tone": int(mm.group(2) or 0), "d": d})
-        surname_pinyin[sn] = seq
-    json.dump(surname_pinyin, open("surname_pinyin.json", "w", encoding="utf-8"),
-              ensure_ascii=False, indent=1)
-    print("姓氏读音表: %d 个姓氏 -> surname_pinyin.json" % len(surname_pinyin))
 
     # ---- 统计 ----
     chars = list(pinyin_map)

@@ -97,14 +97,34 @@ export async function loadCore({
   };
 }
 
-/** 单步推理：x(int64 [1,1]) / g(int64 [1]) / h(f32 [1,1,H]) -> logits + h_new */
+/** 单步推理封装，按 meta.kind 自动选择签名。
+ *  v1:     step(gid, x, hBuf)                      -> logits + h_new
+ *  pinyin: step(gid, x, hBuf, px, pt, pd, gp)      -> logits + h_new
+ *          （拼音增强版推理时 px/pt/pd 全 0，gp = 已输入名用字数）
+ */
 export function makeStepper(core) {
+  const { Tensor } = core.ort;
+  const H = core.meta.hidden;
+
+  if (core.meta.kind === "pinyin") {
+    return function step(gid, x, hBuf, px = 0, pt = 0, pd = 0.0, gp = 0) {
+      return core.session.run({
+        x: new Tensor("int64", BigInt64Array.from([BigInt(x)]), [1, 1]),
+        g: new Tensor("int64", BigInt64Array.from([BigInt(gid)]), [1]),
+        px: new Tensor("int64", BigInt64Array.from([BigInt(px)]), [1, 1]),
+        pt: new Tensor("int64", BigInt64Array.from([BigInt(pt)]), [1, 1]),
+        pd: new Tensor("float32", Float32Array.from([pd]), [1, 1]),
+        gp: new Tensor("int64", BigInt64Array.from([BigInt(gp)]), [1, 1]),
+        h: new Tensor("float32", hBuf, [1, 1, H]),
+      });
+    };
+  }
+
   return function step(gid, x, hBuf) {
-    const { Tensor } = core.ort;
     return core.session.run({
       x: new Tensor("int64", BigInt64Array.from([BigInt(x)]), [1, 1]),
       g: new Tensor("int64", BigInt64Array.from([BigInt(gid)]), [1]),
-      h: new Tensor("float32", hBuf, [1, 1, core.meta.hidden]),
+      h: new Tensor("float32", hBuf, [1, 1, H]),
     });
   };
 }

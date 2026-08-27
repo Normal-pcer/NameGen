@@ -29,12 +29,16 @@ const els = {
   toast: $("toast"),
   loadwrap: $("loadwrap"),
   loadfill: $("loadfill"),
+  modelVer: $("modelVer"),
 };
+
+const MODEL_DIRS = { v1: "assets", pinyin: "assets-pinyin" };
 
 const state = {
   core: null,
   step: null,
   running: false,
+  assets: "assets",   // 当前模型资源目录：assets(v1) / assets-pinyin
 };
 
 /* ---------- 工具 ---------- */
@@ -102,13 +106,23 @@ function segmented(el) {
     },
   };
 }
-for (const group of [els.gender, els.lenMode, els.scope]) {
+for (const group of [els.gender, els.lenMode, els.scope, els.modelVer]) {
   group.addEventListener("click", (ev) => {
     const btn = ev.target.closest("button");
     if (!btn) return;
     group.querySelectorAll("button").forEach((b) => b.classList.remove("on"));
     btn.classList.add("on");
     if (group === els.scope) surnameCache.clear();
+    if (group === els.modelVer) {
+      const dir = MODEL_DIRS[btn.dataset.v] ?? "assets";
+      if (dir !== state.assets) {
+        state.assets = dir;
+        els.results.innerHTML = "";
+        els.emptyHint.classList.remove("hide");
+        els.copyAll.hidden = true;
+        loadAll();
+      }
+    }
   });
 }
 
@@ -131,6 +145,7 @@ function onFileProgress(name, received, total) {
 async function loadAll() {
   try {
     state.core = await loadCore({
+      assets: state.assets,
       onStage: setStatus,
       onProgress: onFileProgress,
     });
@@ -241,6 +256,64 @@ async function sampleGiven(gid, opts, rand) {
   return chars.join("");
 }
 
+/**
+ * 拼音增强版：table-free 生成。姓氏按频次采样后作上下文（gp=0）喂入，
+ * 再自回归续写名；每步 gp = 已生成的名用字数（0=姓字上下文,1=第1名用字...）。
+ * 与 genname/tool.py 的 generate_given_pinyin 完全对齐。
+ */
+async function sampleGivenPinyin(gid, opts, rand, surname) {
+  const V = state.core.meta.vocab_size;
+  const H = state.core.meta.hidden;
+  const { eos_id: eosId } = state.core.meta;
+
+  let hBuf = new Float32Array(H);
+  let lastIdx = state.core.meta.bos_id;
+  for (const c of surname) {
+    if (!state.core.charIndex.has(c)) continue;
+    const ci = state.core.charIndex.get(c);
+    const out = await state.step(gid, ci, hBuf, 0, 0, 0.0, 0);
+    hBuf = out.h_new.data;
+    lastIdx = ci;
+  }
+
+  const chars = [];
+  const maxSteps = opts.fixedLen ?? 2;
+  for (let i = 0; i < maxSteps; i++) {
+    if (opts.fixedLen != null && chars.length >= opts.fixedLen) break;
+    const out = await state.step(gid, lastIdx, hBuf, 0, 0, 0.0, chars.length);
+    hBuf = out.h_new.data;
+    const logits = out.logits.data.slice();
+
+    for (let j = 0; j < V; j++) logits[j] /= opts.temp;
+    if (opts.fixedLen != null) logits[eosId] = -Infinity;
+
+    const k = Math.min(opts.topk, V);
+    const sorted = Array.from(logits).sort((a, b) => b - a);
+    const thr = sorted[k - 1];
+    for (let j = 0; j < V; j++) if (logits[j] < thr) logits[j] = -Infinity;
+
+    let maxL = -Infinity;
+    for (let j = 0; j < V; j++) if (logits[j] > maxL) maxL = logits[j];
+    let sum = 0;
+    const probs = new Float64Array(V);
+    for (let j = 0; j < V; j++) {
+      if (logits[j] === -Infinity) continue;
+      probs[j] = Math.exp(logits[j] - maxL);
+      sum += probs[j];
+    }
+    let r = rand() * sum;
+    let idx = V - 1;
+    for (let j = 0; j < V; j++) {
+      r -= probs[j];
+      if (r <= 0) { idx = j; break; }
+    }
+    if (idx === eosId) break;
+    chars.push(state.core.vocab[idx]);
+    lastIdx = idx;
+  }
+  return chars.join("");
+}
+
 /* ---------- 生成流程 ---------- */
 
 function readParams() {
@@ -274,11 +347,18 @@ async function generate() {
     while (names.length < p.count && attempts < maxAttempts) {
       attempts++;
       const surname = pickSurname(p.rand, p.scopeLimit);
-      const given = await sampleGiven(
-        p.gid,
-        { temp: p.temp, topk: p.topk, fixedLen: p.fixedLen },
-        p.rand
-      );
+      const given = state.core.meta.kind === "pinyin"
+        ? await sampleGivenPinyin(
+            p.gid,
+            { temp: p.temp, topk: p.topk, fixedLen: p.fixedLen },
+            p.rand,
+            surname
+          )
+        : await sampleGiven(
+            p.gid,
+            { temp: p.temp, topk: p.topk, fixedLen: p.fixedLen },
+            p.rand
+          );
       const full = surname + given;
       if (!full || seen.has(full)) continue;
       seen.add(full);

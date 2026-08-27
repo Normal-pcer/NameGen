@@ -1,14 +1,20 @@
-"""将 name_model.pt 导出为网页静态资源：单步 ONNX 图 + 词表/姓氏分布 JSON。
+"""将姓名模型导出为网页静态资源：单步 ONNX 图 + 词表/姓氏分布 JSON。
 
-产物写入 web/assets/：
-  model.onnx      单步推理图 (x, g, h) -> (logits, h_new)，采样循环由前端 JS 实现
-  vocab.json      下标即 token id 的字符数组
-  surnames.json   姓氏频次分布 [[姓, 次数], ...]
-  meta.json       结构元信息（BOS/EOS id、词表大小等）
+用法：
+  python export_web_model.py                      # 默认导出 v1 -> web/assets/
+  python export_web_model.py --kind pinyin       # 导出拼音增强版 -> web/assets-pinyin/
+  python export_web_model.py --model name_model_pinyin.pt --kind pinyin \
+                             --out web/assets-pinyin
 
-用法：python export_web_model.py [--model name_model.pt]
+v1 产物（web/assets/）：
+  model.onnx      单步推理图 (x, g, h) -> (logits, h_new)
+  vocab.json / surnames.json / meta.json
+拼音版产物（web/assets-pinyin/）：
+  model.onnx      单步推理图 (x, g, px, pt, pd, gp, h) -> (logits, h_new)
+                  （推理时 px/pt/pd 全 0，gp = 已输入名用字数，table-free）
+  vocab.json / surnames.json / meta.json(kind="pinyin")
+前端 core.js 按 meta.kind 选择对应的 step 封装与采样逻辑。
 """
-
 import argparse
 import datetime
 import json
@@ -19,7 +25,7 @@ import numpy as np
 import torch
 import torch.nn as nn
 
-from genname.model import EOS, BOS, GENDER_ID, NameModel
+from genname.model import EOS, BOS, GENDER_ID, NameModel, PinyinNameModel
 
 
 class StepWrapper(nn.Module):
@@ -39,28 +45,41 @@ class StepWrapper(nn.Module):
         return self.model.out(h_new), h_new
 
 
-def export_onnx(wrapper, char2idx, hidden, path):
+class PinyinStepWrapper(nn.Module):
+    """拼音增强模型的单步封装：输入含拼音通道与位置 gp，推理时拼音通道置 0。"""
+
+    def __init__(self, model: PinyinNameModel):
+        super().__init__()
+        self.model = model
+
+    @torch.no_grad()
+    def forward(self, x, g, px, pt, pd, gp, h):
+        e = self.model._embed(x, px, pt, pd, g, gp)
+        h_new, _ = self.model.gru(e, h)
+        return self.model.out(h_new), h_new
+
+
+def export_onnx(wrapper, char2idx, hidden, path, input_names, output_names):
     args = (
         torch.tensor([[char2idx[BOS]]], dtype=torch.int64),
         torch.tensor([GENDER_ID["男"]], dtype=torch.int64),
+        torch.tensor([[0]], dtype=torch.int64),   # px（占位，推理为 0）
+        torch.tensor([[0]], dtype=torch.int64),   # pt（占位，推理为 0）
+        torch.zeros(1, 1),                        # pd（占位，推理为 0）
+        torch.tensor([[0]], dtype=torch.int64),   # gp（占位）
         torch.zeros(1, 1, hidden),
     )
-    common = dict(
-        input_names=["x", "g", "h"],
-        output_names=["logits", "h_new"],
-        opset_version=17,
-    )
+    common = dict(input_names=input_names, output_names=output_names, opset_version=17)
     try:
         torch.onnx.export(wrapper, args, path, dynamo=False, **common)
         print("ONNX 导出完成（legacy TorchScript 路径）")
-    except Exception as exc:  # noqa: BLE001 - 新版 torch 可能移除 legacy 路径
+    except Exception as exc:  # noqa: BLE001
         print(f"legacy 导出失败（{type(exc).__name__}: {exc}），改用 dynamo 路径", file=sys.stderr)
         torch.onnx.export(wrapper, args, path, dynamo=True, **common)
         print("ONNX 导出完成（dynamo 路径）")
 
 
-def verify_parity(wrapper, char2idx, path):
-    """逐步对比 PyTorch 与 onnxruntime 输出，确保数值一致。"""
+def verify_parity_v1(wrapper, char2idx, path):
     import onnxruntime as ort
 
     sess = ort.InferenceSession(path, providers=["CPUExecutionProvider"])
@@ -90,7 +109,45 @@ def verify_parity(wrapper, char2idx, path):
         raise SystemExit("数值误差超阈值，导出结果不可信")
 
 
-def dump_assets(art, out_dir):
+def verify_parity_pinyin(wrapper, char2idx, path):
+    import onnxruntime as ort
+
+    sess = ort.InferenceSession(path, providers=["CPUExecutionProvider"])
+    worst = 0.0
+    H = wrapper.model.gru.hidden_size
+    for gender, gid in GENDER_ID.items():
+        x = torch.tensor([[char2idx[BOS]]], dtype=torch.int64)
+        g = torch.tensor([gid], dtype=torch.int64)
+        h = torch.zeros(1, 1, H)
+        z = torch.zeros(1, 1, dtype=torch.int64)
+        zf = torch.zeros(1, 1)
+        gp = torch.tensor([[0]], dtype=torch.int64)
+        for _ in range(4):
+            logits_t, h_t = wrapper(x, g, z, z, zf, gp, h)
+            logits_o, h_o = sess.run(
+                None,
+                {
+                    "x": x.numpy().astype(np.int64),
+                    "g": g.numpy().astype(np.int64),
+                    "px": z.numpy().astype(np.int64),
+                    "pt": z.numpy().astype(np.int64),
+                    "pd": zf.numpy().astype(np.float32),
+                    "gp": gp.numpy().astype(np.int64),
+                    "h": h.numpy(),
+                },
+            )
+            worst = max(worst, float(np.max(np.abs(logits_t.numpy() - logits_o))))
+            nxt = int(torch.argmax(logits_t[0, 0]))
+            if nxt == char2idx[EOS]:
+                break
+            x = torch.tensor([[nxt]], dtype=torch.int64)
+            h = h_t
+    print(f"PyTorch↔ONNX 最大绝对误差: {worst:.3e}")
+    if worst >= 1e-4:
+        raise SystemExit("数值误差超阈值，导出结果不可信")
+
+
+def dump_assets(art, out_dir, kind=None):
     char2idx = art["char2idx"]
     idx2char = {int(k): v for k, v in art["idx2char"].items()}
     vocab_size = len(char2idx)
@@ -112,6 +169,7 @@ def dump_assets(art, out_dir):
         "bos_id": int(char2idx[BOS]),
         "eos_id": int(char2idx[EOS]),
         "val_ppl": (art.get("meta") or {}).get("val_ppl"),
+        "kind": kind or "v1",
     }
 
     payloads = {
@@ -130,32 +188,55 @@ def dump_assets(art, out_dir):
     print(
         f"词表 {vocab_size} 字符，姓氏 {len(art['surname_dist'])} 个"
         f"（总样本 {total_surname}），BOS={meta['bos_id']} EOS={meta['eos_id']}"
+        + (f"，kind={kind}" if kind else "")
     )
     return written
 
 
 def main():
-    global args  # noqa: PLW0603 - dump_assets 读取命令行参数
-    parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--model", default="name_model.pt", help="模型 checkpoint 路径")
-    parser.add_argument("--out", default=None, help="输出目录（默认 web/assets）")
-    args = parser.parse_args()
+    global args
+    ap = argparse.ArgumentParser(description=__doc__)
+    ap.add_argument("--model", default="name_model.pt", help="模型 checkpoint 路径")
+    ap.add_argument("--out", default=None, help="输出目录（默认 web/assets 或 web/assets-pinyin）")
+    ap.add_argument("--kind", choices=["v1", "pinyin"], default="v1", help="导出哪种模型")
+    args = ap.parse_args()
 
     root = os.path.dirname(os.path.abspath(__file__))
-    out_dir = args.out or os.path.join(root, "web", "assets")
+    if args.out:
+        out_dir = args.out
+    else:
+        out_dir = os.path.join(root, "web", "assets-pinyin" if args.kind == "pinyin" else "assets")
     os.makedirs(out_dir, exist_ok=True)
 
-    art = torch.load(args.model, weights_only=False, map_location="cpu")
+    art = torch.load(args.model, map_location="cpu", weights_only=False)
     cfg = art["config"]
-    model = NameModel(len(art["char2idx"]), **cfg)
-    model.load_state_dict(art["state_dict"])
-    model.eval()
-    wrapper = StepWrapper(model)
 
-    path_onnx = os.path.join(out_dir, "model.onnx")
-    export_onnx(wrapper, art["char2idx"], cfg["hidden"], path_onnx)
-    verify_parity(wrapper, art["char2idx"], path_onnx)
-    json_paths = dump_assets(art, out_dir)
+    if args.kind == "pinyin":
+        model = PinyinNameModel(
+            len(art["char2idx"]), cfg["n_syl"], cfg["n_tone"],
+            embed=cfg["embed"], hidden=cfg["hidden"],
+            syl_embed=cfg["syi_embed"], tone_embed=cfg["tone_embed"],
+            pos_dim=cfg.get("pos_dim", 24), pos_max=cfg.get("pos_max", 5),
+            channel_dropout=0.0,
+        )
+        model.load_state_dict(art["state_dict"])
+        model.eval()
+        wrapper = PinyinStepWrapper(model)
+        input_names = ["x", "g", "px", "pt", "pd", "gp", "h"]
+        path_onnx = os.path.join(out_dir, "model.onnx")
+        export_onnx(wrapper, art["char2idx"], cfg["hidden"], path_onnx, input_names, ["logits", "h_new"])
+        verify_parity_pinyin(wrapper, art["char2idx"], path_onnx)
+    else:
+        model = NameModel(len(art["char2idx"]), **cfg)
+        model.load_state_dict(art["state_dict"])
+        model.eval()
+        wrapper = StepWrapper(model)
+        input_names = ["x", "g", "h"]
+        path_onnx = os.path.join(out_dir, "model.onnx")
+        export_onnx(wrapper, art["char2idx"], cfg["hidden"], path_onnx, input_names, ["logits", "h_new"])
+        verify_parity_v1(wrapper, art["char2idx"], path_onnx)
+
+    json_paths = dump_assets(art, out_dir, kind=args.kind)
 
     print("\n生成文件：")
     for p in [path_onnx] + json_paths:

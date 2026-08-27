@@ -24,3 +24,6 @@ node_modules/
 # IDE
 .idea/
 .vscode/
+
+# 训练日志（可再生成）
+*.log

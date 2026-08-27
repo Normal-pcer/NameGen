@@ -1,19 +1,18 @@
 """为网页版「名字流行度打分」导出校准参数。
 
-做法：
-  1. 用 GRU 对 clean.csv 全量行计算 名字部分 的平均负对数似然（含 EOS，
-     教师强制，按 (长度+1) 归一化）。姓氏不参与分析。
-     校准集合为全量行：同名不同姓是不同的人，其重复出现正是流行度证据。
-  2. 拟合线性映射 score = A - B * avgNLL：
-     单调（NLL 越低越典型 → 分数越高），并让绝大多数样本落在 0~100。
-     分数本身不承载绝对语义，仅保证相对次序正确。
-  3. 顺带在语料上评估「性别识别」：P(g|name) ∝ P(name|g)，均匀先验。
+v1（默认 / --kind v1）：
+  对 名字部分 计算平均 NLL（姓氏不参与），线性映射到 0~100。
+拼音版（--kind pinyin）：
+  对 带姓氏的全名 计算平均 NLL（table-free：拼音通道全 0，gp 按名用字位置），
+  同样线性映射到 0~100；更符合「含姓氏全名」的评估意图。
 
-产物：web/assets/calibration.json
+产物：web/assets/calibration.json 或 web/assets-pinyin/calibration.json
 
-用法：python export_score_calibration.py [--model name_model.pt] [--csv clean.csv]
+用法：
+  python export_score_calibration.py --kind v1
+  python export_score_calibration.py --kind pinyin --model name_model_pinyin.pt \
+         --out web/assets-pinyin
 """
-
 import argparse
 import csv
 import json
@@ -23,13 +22,13 @@ import numpy as np
 import torch
 import torch.nn.functional as F
 
-from genname.model import GENDER_ID, NameModel
+from genname.model import GENDER_ID, NameModel, PinyinNameModel, BOS, EOS
 from genname.surnames import COMPOUND
 
 
 @torch.no_grad()
 def batch_nll(model, char2idx, samples, batch_size=2048):
-    """samples: [(given_str, gid), ...] -> 每条的平均 NLL（含 EOS 步）。"""
+    """samples: [(given_str, gid), ...] -> 每条的平均 NLL（含 EOS 步，仅名）。"""
     bos, eos = char2idx["<BOS>"], char2idx["<EOS>"]
     order = sorted(range(len(samples)), key=lambda i: len(samples[i][0]))
 
@@ -47,9 +46,50 @@ def batch_nll(model, char2idx, samples, batch_size=2048):
             lengths[r] = len(s) + 1
         g = torch.tensor([samples[i][1] for i in idxs], dtype=torch.int64)
 
-        logits = model(x, g, lengths)  # [B, T, V]
+        logits = model(x, g, lengths)
         logp = F.log_softmax(logits, dim=-1)
-        step_nll = -logp.gather(-1, y.unsqueeze(-1)).squeeze(-1)  # [B, T]
+        step_nll = -logp.gather(-1, y.unsqueeze(-1)).squeeze(-1)
+        mask = torch.arange(maxlen).unsqueeze(0) < lengths.unsqueeze(1)
+        nll_sum = (step_nll * mask).sum(1)
+        rows = (nll_sum / lengths.float()).numpy()
+        for r, i in enumerate(idxs):
+            out[i] = float(rows[r])
+    return np.array(out)
+
+
+@torch.no_grad()
+def batch_nll_pinyin(model, char2idx, samples, pos_max=5, batch_size=2048):
+    """samples: [(fullname, surname, gid), ...] -> 每条全名的平均 NLL（含 EOS 步）。
+    table-free：拼音通道全 0；gp 按名用字位置（姓字=0，第 k 名用字=k）。
+    """
+    bos, eos = char2idx[BOS], char2idx[EOS]
+    order = sorted(range(len(samples)), key=lambda i: len(samples[i][0]))
+    out = [None] * len(samples)
+    for start in range(0, len(order), batch_size):
+        idxs = order[start:start + batch_size]
+        seqs = [samples[i][0] for i in idxs]
+        surs = [samples[i][1] for i in idxs]
+        maxlen = max(len(s) for s in seqs) + 1
+        B = len(idxs)
+        x = torch.zeros(B, maxlen + 1, dtype=torch.int64)
+        y = torch.zeros(B, maxlen, dtype=torch.int64)
+        px = torch.zeros(B, maxlen + 1, dtype=torch.int64)
+        pt = torch.zeros(B, maxlen + 1, dtype=torch.int64)
+        pd = torch.zeros(B, maxlen + 1)
+        gp = torch.zeros(B, maxlen + 1, dtype=torch.int64)
+        lengths = torch.zeros(B, dtype=torch.int64)
+        for r, s in enumerate(seqs):
+            s_len = len(surs[r])
+            ids = [char2idx[c] for c in s]
+            x[r, : len(s) + 1] = torch.tensor([bos] + ids)
+            y[r, : len(s) + 1] = torch.tensor(ids + [eos])
+            for i, _c in enumerate(s):
+                gp[r, i + 1] = 0 if i < s_len else min(i - s_len + 1, pos_max)
+            lengths[r] = len(s) + 1
+        g = torch.tensor([samples[i][2] for i in idxs], dtype=torch.int64)
+        logits = model(x, g, px, pt, pd, lengths, gp)[0]
+        logp = F.log_softmax(logits, dim=-1)
+        step_nll = -logp.gather(-1, y.unsqueeze(-1)).squeeze(-1)
         mask = torch.arange(maxlen).unsqueeze(0) < lengths.unsqueeze(1)
         nll_sum = (step_nll * mask).sum(1)
         rows = (nll_sum / lengths.float()).numpy()
@@ -59,7 +99,6 @@ def batch_nll(model, char2idx, samples, batch_size=2048):
 
 
 def fit_linear(nll):
-    """score = A - B*nll，使 NLL 的 p02 -> 95 分、p98 -> 5 分。"""
     lo, hi = np.quantile(nll, [0.02, 0.98])
     b = 90.0 / (hi - lo)
     a = 95.0 + b * lo
@@ -70,34 +109,53 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--model", default="name_model.pt")
     parser.add_argument("--csv", default="clean.csv")
-    parser.add_argument(
-        "--out",
-        default=None,
-        help="输出目录（默认 web/assets；自定义语料可用 web/assets-xxx 配合 ?assets=xxx）",
-    )
+    parser.add_argument("--out", default=None)
+    parser.add_argument("--kind", choices=["v1", "pinyin"], default="v1")
     args = parser.parse_args()
 
     root = os.path.dirname(os.path.abspath(__file__))
-    out_dir = args.out or os.path.join(root, "web", "assets")
+    out_dir = args.out or os.path.join(
+        root, "web", "assets-pinyin" if args.kind == "pinyin" else "assets"
+    )
     os.makedirs(out_dir, exist_ok=True)
-    art = torch.load(args.model, weights_only=False, map_location="cpu")
+
+    art = torch.load(args.model, map_location="cpu", weights_only=False)
     cfg = art["config"]
-    model = NameModel(len(art["char2idx"]), **cfg)
-    model.load_state_dict(art["state_dict"])
-    model.eval()
-    char2idx = art["char2idx"]
+    is_pinyin = (art.get("meta") or {}).get("kind", "").startswith("pinyin")
 
     rows = list(csv.reader(open(args.csv, encoding="utf-8-sig")))[1:]
-    samples = [(r[2], GENDER_ID[r[3]]) for r in rows if r and r[0]]
-    skipped = sum(
-        1 for given, _ in samples if any(c not in char2idx for c in given)
-    )
-    samples = [(s, g) for s, g in samples if all(c in char2idx for c in s)]
-    print(f"样本 {len(samples)} 行（跳过含未收录字符 {skipped} 行）")
+    char2idx = art["char2idx"]
 
-    nll_true = batch_nll(model, char2idx, samples)
+    if is_pinyin:
+        model = PinyinNameModel(
+            len(char2idx), cfg["n_syl"], cfg["n_tone"],
+            embed=cfg["embed"], hidden=cfg["hidden"],
+            syl_embed=cfg["syi_embed"], tone_embed=cfg["tone_embed"],
+            pos_dim=cfg.get("pos_dim", 24), pos_max=cfg.get("pos_max", 5),
+            channel_dropout=0.0,
+        )
+        model.load_state_dict(art["state_dict"])
+        model.eval()
+        samples = [(r[0], (r[1] if r[1] else r[0][0]), GENDER_ID[r[3]])
+                   for r in rows if r and r[0] and r[3] in ("男", "女")]
+        skipped = sum(1 for fn, sur, _ in samples if any(c not in char2idx for c in fn))
+        samples = [(fn, sur, g) for fn, sur, g in samples if all(c in char2idx for c in fn)]
+        nll_true = batch_nll_pinyin(model, char2idx, samples)
+        nll_as_male = batch_nll_pinyin(model, char2idx, [(fn, sur, 0) for fn, sur, _ in samples])
+        nll_as_female = batch_nll_pinyin(model, char2idx, [(fn, sur, 1) for fn, sur, _ in samples])
+        print("拼音版：对「带姓氏全名」计算 NLL（%d 行，跳过 %d 含未收录字）" % (len(samples), skipped))
+    else:
+        model = NameModel(len(char2idx), **cfg)
+        model.load_state_dict(art["state_dict"])
+        model.eval()
+        samples = [(r[2], GENDER_ID[r[3]]) for r in rows if r and r[0]]
+        skipped = sum(1 for given, _ in samples if any(c not in char2idx for c in given))
+        samples = [(s, g) for s, g in samples if all(c in char2idx for c in s)]
+        print("v1：对「名字部分」计算 NLL（%d 行，跳过 %d 含未收录字）" % (len(samples), skipped))
+        nll_true = batch_nll(model, char2idx, samples)
+        nll_as_male = batch_nll(model, char2idx, [(s, 0) for s, _ in samples])
+        nll_as_female = batch_nll(model, char2idx, [(s, 1) for s, _ in samples])
 
-    # ---- 线性映射校准 ----
     a, b = fit_linear(nll_true)
     scores = a - b * nll_true
     pct_in_range = float(np.mean((scores >= 0) & (scores <= 100)))
@@ -108,12 +166,7 @@ def main():
         v = float(np.quantile(nll_true, q))
         print(f"  NLL p{q * 100:4.1f} = {v:.3f} -> score {a - b * v:6.1f}")
 
-    # ---- 性别识别评估（语料内自评，偏乐观）----
-    # 同一名字在两性别下的总似然之比与平均 NLL 之比较等价（长度相同），
-    # 故直接比较 avgNLL 即得 P(g|name) 的 argmax。
-    nll_as_male = batch_nll(model, char2idx, [(s, 0) for s, _ in samples])
-    nll_as_female = batch_nll(model, char2idx, [(s, 1) for s, _ in samples])
-    is_male = np.array([g == 0 for _, g in samples])
+    is_male = np.array([g == 0 for _, _, g in samples]) if is_pinyin else np.array([g == 0 for _, g in samples])
     acc = float(np.mean((nll_as_male <= nll_as_female) == is_male))
     print(f"\n性别识别准确率（语料内自评，偏乐观）: {acc:.1%}")
 
@@ -125,6 +178,8 @@ def main():
         "pctInRange": round(pct_in_range, 4),
         "genderAccuracyInSample": round(acc, 4),
         "compoundSurnames": COMPOUND,
+        "kind": "pinyin" if is_pinyin else "v1",
+        "scoresFullName": is_pinyin,
     }
     out_path = os.path.join(out_dir, "calibration.json")
     with open(out_path, "w", encoding="utf-8") as f:

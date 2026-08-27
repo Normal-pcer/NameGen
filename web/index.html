@@ -36,14 +36,24 @@
         </div>
         <div class="field">
           <span class="label">名字长度</span>
-          <div class="segmented" id="lenMode" role="radiogroup">
-            <button type="button" data-v="fixed2" class="on">双字名</button>
-            <button type="button" data-v="auto">自动 1~2 字</button>
-          </div>
+        <div class="segmented" id="lenMode" role="radiogroup">
+          <button type="button" data-v="fixed2" class="on">双字名</button>
+          <button type="button" data-v="auto">自动 1~2 字</button>
         </div>
       </div>
+    </div>
 
-      <div class="row sliders">
+    <div class="row">
+      <div class="field">
+        <span class="label">模型版本</span>
+        <div class="segmented" id="modelVer" role="radiogroup">
+          <button type="button" data-v="v1" class="on">v1</button>
+          <button type="button" data-v="pinyin">v2</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="row sliders">
         <div class="field grow">
           <label class="label" for="temp">
             温度 <output id="tempVal">1.20</output><small class="hint">低→保守，高→多样</small>
