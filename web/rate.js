@@ -2,7 +2,7 @@
  * 名字打分页（独立于生成页）。
  *
  * URL 参数：
- *   ?corpus=影视明星   仅改文案主题（标题/提示语），底层仍是同一语料模型
+ *   ?corpus=word   仅改文案主题（标题/提示语），底层仍是同一语料模型
  *   ?assets=assets-xxx 换用其他语料导出目录（需含 model.onnx / vocab.json /
  *                      meta.json / calibration.json，可用 export 脚本对
  *                      其他数据集产出），实现真正的“多像某群体”
@@ -29,15 +29,18 @@ const els = {
   modelVer: $("modelVer"),
 };
 
-const state = { core: null, step: null, running: false, assets: "assets" };
+const state = { core: null, step: null, running: false, assets: "assets-pinyin" };
 const MODEL_DIRS = { v1: "assets", pinyin: "assets-pinyin" };
+
+// 加载序号：并发/快速切换时，只有最新一次加载生效，避免旧请求覆盖新状态。
+let loadSeq = 0;
 
 /* ---------- URL 参数 ---------- */
 
 function readParams() {
   const q = new URLSearchParams(location.search);
   const corpus = (q.get("corpus") || "训练集").trim().slice(0, 16) || "训练集";
-  let assets = "assets";
+  let assets = "assets-pinyin";
   const raw = (q.get("assets") || "").trim();
   if (/^[a-zA-Z0-9_-]+$/.test(raw)) assets = `assets-${raw}`;
   return { corpus, assets };
@@ -68,6 +71,7 @@ function onFileProgress(fname, received, total) {
 }
 
 async function loadAll() {
+  const my = ++loadSeq;
   const { corpus, assets } = readParams();
   state.assets = assets;
   applyCorpus(corpus);
@@ -79,6 +83,7 @@ async function loadAll() {
       onStage: (m) => (els.status.textContent = m),
       onProgress: onFileProgress,
     });
+    if (my !== loadSeq) return;
     state.step = makeStepper(state.core);
 
     els.loadfill.style.width = "100%";
@@ -90,6 +95,7 @@ async function loadAll() {
     els.rateBtn.disabled = false;
     els.rateBtn.textContent = "测 一 测";
   } catch (err) {
+    if (my !== loadSeq) return;
     console.error(err);
     els.status.textContent = `初始化失败：${err.message}（自定义语料目录可能尚未导出）`;
     els.status.className = "status err";
@@ -216,9 +222,7 @@ async function rateName() {
     const score = Math.max(0, Math.round(state.core.calibration.A - state.core.calibration.B * matched.avgNll));
 
     els.rateResult.hidden = false;
-    els.status.textContent = isPinyin
-      ? `对全名「${full}」评分（含姓氏）`
-      : `姓氏「${surname}」不参与打分 · 仅评估名字「${given}」`;
+    els.status.textContent = "";
     animateScore(score);
     const [band, desc] = scoreBand(score);
     els.scoreBand.replaceChildren(band, Object.assign(document.createElement("small"), { textContent: desc }));

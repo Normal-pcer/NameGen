@@ -10,6 +10,9 @@
 const ORT_URL =
   "https://cdn.jsdelivr.net/npm/onnxruntime-web@1.29.0/dist/ort.wasm.bundle.min.mjs";
 
+// 按资源目录缓存已加载的模型，切换版本时直接复用，避免重复下载/初始化导致的不稳定。
+const coreCache = new Map();
+
 async function fetchWithProgress(path, onProgress) {
   const res = await fetch(path);
   if (!res.ok) throw new Error(`${path}: HTTP ${res.status}`);
@@ -55,6 +58,8 @@ export async function loadCore({
   onStage,
   onProgress,
 }) {
+  if (coreCache.has(assets)) return coreCache.get(assets);
+
   const stage = (m) => onStage?.(m);
 
   stage("正在加载推理运行时…");
@@ -86,7 +91,7 @@ export async function loadCore({
     executionProviders: ["wasm"],
   });
 
-  return {
+  const core = {
     ort,
     session,
     meta: jsons["meta.json"],
@@ -95,6 +100,9 @@ export async function loadCore({
     calibration: jsons["calibration.json"] ?? null,
     charIndex: new Map(jsons["vocab.json"].chars.map((c, i) => [c, i])),
   };
+
+  coreCache.set(assets, core);
+  return core;
 }
 
 /** 单步推理封装，按 meta.kind 自动选择签名。

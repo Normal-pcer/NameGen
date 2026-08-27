@@ -1,7 +1,7 @@
 /*
  * GenName 网页版 —— 名字生成页。
  *
- * 模型：web/assets/model.onnx（单步 GRU 图，x/g/h -> logits/h_new）
+ * 模型：web/assets(-pinyin)/model.onnx（单步 GRU 图；v1: x/g/h -> logits/h_new，v2: 另含拼音通道+gp）
  * 采样逻辑与 genname/tool.py 保持一致：温度缩放 -> EOS 屏蔽（双字名模式）->
  * top-k 截断 -> softmax -> 多项式采样；姓氏按频次加权采样，批内去重。
  *
@@ -38,8 +38,11 @@ const state = {
   core: null,
   step: null,
   running: false,
-  assets: "assets",   // 当前模型资源目录：assets(v1) / assets-pinyin
+  assets: "assets-pinyin",   // 当前模型资源目录：assets(v1) / assets-pinyin(v2，默认)
 };
+
+// 加载序号：并发/快速切换时，只有最新一次加载生效，避免旧请求覆盖新状态。
+let loadSeq = 0;
 
 /* ---------- 工具 ---------- */
 
@@ -143,12 +146,14 @@ function onFileProgress(name, received, total) {
 }
 
 async function loadAll() {
+  const my = ++loadSeq;
   try {
     state.core = await loadCore({
       assets: state.assets,
       onStage: setStatus,
       onProgress: onFileProgress,
     });
+    if (my !== loadSeq) return;
     state.step = makeStepper(state.core);
 
     els.loadfill.style.width = "100%";
@@ -167,6 +172,7 @@ async function loadAll() {
     els.generate.disabled = false;
     els.generate.textContent = "生 成";
   } catch (err) {
+    if (my !== loadSeq) return;
     console.error(err);
     setStatus(`初始化失败：${err.message}（请通过 http 服务访问，勿直接打开文件）`, "err");
     els.loadfill.classList.remove("indeterminate");
