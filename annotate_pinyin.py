@@ -8,6 +8,7 @@
 """
 import csv
 import json
+import re
 from collections import Counter, defaultdict
 
 from pypinyin import pinyin, Style
@@ -18,7 +19,7 @@ OUT = "pinyin_map.json"
 
 def main():
     rows = list(csv.reader(open(SRC, encoding="utf-8-sig")))[1:]
-    names = [r[0] for r in rows if r and r[0]]  # 全名（姓+名）一起注音
+    names = [r[2] for r in rows if r and r[0] and r[2]]
 
     # 逐名标注（上下文消歧），按字聚合各读音出现次数
     per_char = defaultdict(Counter)  # char -> Counter(reading)
@@ -90,13 +91,37 @@ def main():
     json.dump(pinyin_map, open(OUT, "w", encoding="utf-8"),
               ensure_ascii=False, indent=1)
 
+    # 姓氏用字专门逻辑：姓氏读音独立成表，处理 单shàn/仇qiú 等罕见异读，
+    # 与名用字读音按位置分别取用（解决同字姓/名异读冲突）。
+    SUR_OVERRIDE = json.load(open("surname_override.json", encoding="utf-8"))
+    surnames = sorted({r[1] for r in rows if r and r[1]})
+    surname_pinyin = {}
+    for sn in surnames:
+        seq = []
+        for ch in sn:
+            if ch in SUR_OVERRIDE:
+                rd = SUR_OVERRIDE[ch]; d = 1.0
+            elif ch in pinyin_map:
+                rd = pinyin_map[ch]["reading"]; d = pinyin_map[ch]["d"]
+            else:
+                rd = pinyin(ch, style=Style.TONE3)[0][0]; d = 1.0
+            mm = re.match(r"^([a-züv]+?)([0-9]?)$", rd)
+            if not mm:
+                continue
+            seq.append({"ch": ch, "syl": mm.group(1),
+                        "tone": int(mm.group(2) or 0), "d": d})
+        surname_pinyin[sn] = seq
+    json.dump(surname_pinyin, open("surname_pinyin.json", "w", encoding="utf-8"),
+              ensure_ascii=False, indent=1)
+    print("姓氏读音表: %d 个姓氏 -> surname_pinyin.json" % len(surname_pinyin))
+
     # ---- 统计 ----
     chars = list(pinyin_map)
     n_het = sum(1 for c in chars if pinyin_map[c]["heteronym"])
     ds = [pinyin_map[c]["d"] for c in chars]
     band = lambda lo, hi: sum(1 for x in ds if lo <= x < hi)
     print("注音完成 -> %s" % OUT)
-    print("姓名用字去重数: %d   总标注字次: %d" % (len(chars), total_chars))
+    print("名用字去重数: %d   总标注字次: %d" % (len(chars), total_chars))
     print("其中多音字(候选>1): %d (%.1f%%)" % (n_het, 100 * n_het / len(chars)))
     print("置信度 d 分布:")
     print("  d>=0.999 (近乎确定): %d" % band(0.999, 1.01))
