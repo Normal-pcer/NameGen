@@ -9,11 +9,14 @@
 v1 产物（web/assets/）：
   model.onnx      单步推理图 (x, g, h) -> (logits, h_new)
   vocab.json / surnames.json / meta.json
-拼音版产物（web/assets-pinyin/）：
-  model.onnx      单步推理图 (x, g, px, pt, pd, gp, h) -> (logits, h_new)
-                  （推理时 px/pt/pd 全 0，gp = 已输入名用字数，table-free）
-  vocab.json / surnames.json / meta.json(kind="pinyin")
-前端 core.js 按 meta.kind 选择对应的 step 封装与采样逻辑。
+ 拼音版产物（web/assets-pinyin/）：
+   model.onnx      单步推理图 (x, g, px, pt, pd, gp, h) -> (logits, h_new)
+                   （推理端以 guided 模式把真实读音喂回：px/pt/pd 来自 pinyin_table.json，
+                   gp = 已输入名用字数；唤醒训练到的音律建模）
+   vocab.json / surnames.json / meta.json(kind="pinyin")
+   pinyin_table.json  字 -> [音节idx, 声调idx, d]，供推理端查表喂回
+   tones.json         字 -> 声调(1-4,0=未知)，供“避免同调连读”约束（v1/v2 共用）
+ 前端 core.js 按 meta.kind 选择对应的 step 封装与采样逻辑。
 """
 import argparse
 import datetime
@@ -26,6 +29,12 @@ import torch
 import torch.nn as nn
 
 from genname.model import EOS, BOS, GENDER_ID, NameModel, PinyinNameModel
+from train_pinyin_model import (  # 复用训练期的拼音索引构造，保证推理端喂回的索引与训练完全一致
+    build_surname_phonetic,
+    build_phonetic,
+    split_reading,
+    load_data,
+)
 
 
 class StepWrapper(nn.Module):
@@ -46,7 +55,7 @@ class StepWrapper(nn.Module):
 
 
 class PinyinStepWrapper(nn.Module):
-    """拼音增强模型的单步封装：输入含拼音通道与位置 gp，推理时拼音通道置 0。"""
+    """拼音增强模型的单步封装：输入含拼音通道与位置 gp，推理端以 guided 模式喂回真实读音。"""
 
     def __init__(self, model: PinyinNameModel):
         super().__init__()
@@ -147,7 +156,8 @@ def verify_parity_pinyin(wrapper, char2idx, path):
         raise SystemExit("数值误差超阈值，导出结果不可信")
 
 
-def dump_assets(art, out_dir, kind=None):
+def dump_assets(art, out_dir, kind=None, pinyin_map=None, surname_phonetic=None,
+                syllable2idx=None):
     char2idx = art["char2idx"]
     idx2char = {int(k): v for k, v in art["idx2char"].items()}
     vocab_size = len(char2idx)
@@ -177,6 +187,35 @@ def dump_assets(art, out_dir, kind=None):
         "surnames.json": {"surnames": [[s, int(c)] for s, c in art["surname_dist"]]},
         "meta.json": meta,
     }
+
+    # 每个字的声调（1-4，0=未知），用于生成端“避免同调连读”约束（v1/v2 都需要）。
+    if pinyin_map is not None and surname_phonetic is not None:
+
+        def tone_of(ch):
+            if ch in surname_phonetic:
+                return surname_phonetic[ch][1]
+            if ch in pinyin_map:
+                return split_reading(pinyin_map[ch]["reading"])[1]
+            return 0
+
+        tones = {ch: tone_of(ch) for ch in char2idx}
+        payloads["tones.json"] = {"tones": tones}
+
+    # 拼音增强版额外导出「字 -> [音节idx, 声调idx, d]」表，
+    # 使推理端以 guided 模式把真实读音喂回模型（唤醒训练到的音律建模）。
+    if kind == "pinyin" and syllable2idx is not None and pinyin_map is not None:
+
+        def phon_of(ch):
+            if ch in surname_phonetic:
+                sy, tn, d = surname_phonetic[ch]
+                return [syllable2idx.get(sy, 0), tn, d]
+            if ch in pinyin_map:
+                sy, tn = split_reading(pinyin_map[ch]["reading"])
+                return [syllable2idx.get(sy, 0), tn, pinyin_map[ch]["d"]]
+            return [0, 0, 0.0]
+
+        pinyin_table = {ch: phon_of(ch) for ch in char2idx}
+        payloads["pinyin_table.json"] = {"table": pinyin_table}
     written = []
     for name, payload in payloads.items():
         p = os.path.join(out_dir, name)
@@ -211,6 +250,13 @@ def main():
     art = torch.load(args.model, map_location="cpu", weights_only=False)
     cfg = art["config"]
 
+    # 复用训练期构造逻辑，得到与训练完全一致的拼音索引，供推理端 guided 模式使用。
+    pinyin_map = json.load(open("pinyin_map.json", encoding="utf-8"))
+    surname_override = json.load(open("surname_override.json", encoding="utf-8"))
+    surname_dist, _ = load_data("clean.csv")
+    surname_phonetic = build_surname_phonetic(surname_dist, pinyin_map, surname_override)
+    syllable2idx, _ = build_phonetic(pinyin_map, surname_phonetic)
+
     if args.kind == "pinyin":
         model = PinyinNameModel(
             len(art["char2idx"]), cfg["n_syl"], cfg["n_tone"],
@@ -236,7 +282,11 @@ def main():
         export_onnx(wrapper, art["char2idx"], cfg["hidden"], path_onnx, input_names, ["logits", "h_new"])
         verify_parity_v1(wrapper, art["char2idx"], path_onnx)
 
-    json_paths = dump_assets(art, out_dir, kind=args.kind)
+    json_paths = dump_assets(
+        art, out_dir, kind=args.kind,
+        pinyin_map=pinyin_map, surname_phonetic=surname_phonetic,
+        syllable2idx=syllable2idx,
+    )
 
     print("\n生成文件：")
     for p in [path_onnx] + json_paths:

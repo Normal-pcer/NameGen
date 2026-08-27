@@ -30,6 +30,7 @@ const els = {
   loadwrap: $("loadwrap"),
   loadfill: $("loadfill"),
   modelVer: $("modelVer"),
+  avoidTone: $("avoidTone"),
 };
 
 const MODEL_DIRS = { v1: "assets", pinyin: "assets-pinyin" };
@@ -76,6 +77,23 @@ function makeRng(seedText) {
 function setStatus(msg, cls = "") {
   els.status.textContent = msg;
   els.status.className = `status ${cls}`.trim();
+}
+
+// 声调查询与“避免同调连读”约束：禁止把序列延展成连续三个相同声调（覆盖全二声/全一声等蹩嘴情况）。
+function toneOf(ch) {
+  return state.core.tones.get(ch) ?? 0;
+}
+function forbidThreeSameTone(logits, V, runningTones) {
+  if (!els.avoidTone.checked) return;
+  const n = runningTones.length;
+  if (n < 2) return;
+  const a = runningTones[n - 1];
+  const b = runningTones[n - 2];
+  if (a !== 0 && a === b) {
+    for (let j = 0; j < V; j++) {
+      if (toneOf(state.core.vocab[j]) === a) logits[j] = -Infinity;
+    }
+  }
 }
 
 let toastTimer = null;
@@ -219,8 +237,9 @@ function pickSurname(rand, limit) {
  * 生成一个名（不含姓氏）。
  * fixedLen=2 时完全复刻 tool.py 的 given_len=2 行为：屏蔽 EOS、恰好输出 2 字；
  * fixedLen=null 时允许提前结束（自动 1~2 字）。
+ * surname 仅用于“避免同调连读”约束的初始化（把姓氏声调计入连读序列）。
  */
-async function sampleGiven(gid, opts, rand) {
+async function sampleGiven(gid, opts, rand, surname) {
   const V = state.core.meta.vocab_size;
   const H = state.core.meta.hidden;
   const { eos_id: eosId, bos_id: bosId } = state.core.meta;
@@ -229,6 +248,7 @@ async function sampleGiven(gid, opts, rand) {
   let cur = bosId;
   const chars = [];
   const maxSteps = opts.fixedLen ?? 2;
+  const runningTones = surname ? [...surname].map(toneOf) : [];
 
   for (let i = 0; i < maxSteps; i++) {
     if (opts.fixedLen != null && chars.length >= opts.fixedLen) break;
@@ -245,6 +265,8 @@ async function sampleGiven(gid, opts, rand) {
     const sorted = Array.from(logits).sort((a, b) => b - a);
     const thr = sorted[k - 1];
     for (let j = 0; j < V; j++) if (logits[j] < thr) logits[j] = -Infinity;
+
+    forbidThreeSameTone(logits, V, runningTones);
 
     // softmax + 多项式采样
     let maxL = -Infinity;
@@ -264,28 +286,33 @@ async function sampleGiven(gid, opts, rand) {
     }
 
     if (idx === eosId) break;
-    chars.push(state.core.vocab[idx]);
+    const ch = state.core.vocab[idx];
+    chars.push(ch);
+    runningTones.push(toneOf(ch));
     cur = idx;
   }
   return chars.join("");
 }
 
 /**
- * 拼音增强版：table-free 生成。姓氏按频次采样后作上下文（gp=0）喂入，
- * 再自回归续写名；每步 gp = 已生成的名用字数（0=姓字上下文,1=第1名用字...）。
- * 与 genname/tool.py 的 generate_given_pinyin 完全对齐。
+ * 拼音增强版：guided 生成。姓氏按频次采样后作上下文（gp=0）喂入，
+ * 再自回归续写名；每步把「真实读音」经 pinyin_table 喂回模型（px/pt/pd），
+ * 唤醒训练到的音律建模；gp = 已生成的名用字数（0=姓字上下文,1=第1名用字...）。
  */
 async function sampleGivenPinyin(gid, opts, rand, surname) {
   const V = state.core.meta.vocab_size;
   const H = state.core.meta.hidden;
   const { eos_id: eosId } = state.core.meta;
 
+  const phonOf = (ch) => state.core.pinyinTable?.get(ch) || [0, 0, 0.0];
   let hBuf = new Float32Array(H);
   let lastIdx = state.core.meta.bos_id;
+  const runningTones = [...surname].map(toneOf);
   for (const c of surname) {
     if (!state.core.charIndex.has(c)) continue;
     const ci = state.core.charIndex.get(c);
-    const out = await state.step(gid, ci, hBuf, 0, 0, 0.0, 0);
+    const [sy, to, d] = phonOf(c);
+    const out = await state.step(gid, ci, hBuf, sy, to, d, 0);
     hBuf = out.h_new.data;
     lastIdx = ci;
   }
@@ -294,7 +321,8 @@ async function sampleGivenPinyin(gid, opts, rand, surname) {
   const maxSteps = opts.fixedLen ?? 2;
   for (let i = 0; i < maxSteps; i++) {
     if (opts.fixedLen != null && chars.length >= opts.fixedLen) break;
-    const out = await state.step(gid, lastIdx, hBuf, 0, 0, 0.0, chars.length);
+    const [sy, to, d] = phonOf(state.core.vocab[lastIdx]);
+    const out = await state.step(gid, lastIdx, hBuf, sy, to, d, chars.length);
     hBuf = out.h_new.data;
     const logits = out.logits.data.slice();
 
@@ -305,6 +333,8 @@ async function sampleGivenPinyin(gid, opts, rand, surname) {
     const sorted = Array.from(logits).sort((a, b) => b - a);
     const thr = sorted[k - 1];
     for (let j = 0; j < V; j++) if (logits[j] < thr) logits[j] = -Infinity;
+
+    forbidThreeSameTone(logits, V, runningTones);
 
     let maxL = -Infinity;
     for (let j = 0; j < V; j++) if (logits[j] > maxL) maxL = logits[j];
@@ -322,7 +352,9 @@ async function sampleGivenPinyin(gid, opts, rand, surname) {
       if (r <= 0) { idx = j; break; }
     }
     if (idx === eosId) break;
-    chars.push(state.core.vocab[idx]);
+    const ch = state.core.vocab[idx];
+    chars.push(ch);
+    runningTones.push(toneOf(ch));
     lastIdx = idx;
   }
   return chars.join("");
@@ -371,7 +403,8 @@ async function generate() {
         : await sampleGiven(
             p.gid,
             { temp: p.temp, topk: p.topk, fixedLen: p.fixedLen },
-            p.rand
+            p.rand,
+            surname
           );
       const full = surname + given;
       if (!full || seen.has(full)) continue;
