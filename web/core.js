@@ -183,15 +183,17 @@ export async function clearModelCache() {
 }
 
 /** 单步推理封装，按 meta.kind 自动选择签名。
- *  v1:     step(gid, x, hBuf)                      -> logits + h_new
- *  pinyin: step(gid, x, hBuf, px, pt, pd, gp)      -> logits + h_new
- *          （拼音增强版推理时 px/pt/pd 全 0，gp = 已输入名用字数）
+ *  v1:            step(gid, x, hBuf)                          -> logits + h_new
+ *  pinyin:        step(gid, x, hBuf, px, pt, pd, gp)          -> logits + h_new
+ *                 （v2 推理时 px/pt/pd 全 0，gp = 已输入名用字数）
+ *  pinyin-v2_1:   step(gid, x, hBuf, px, pt, pd, gp)          -> logits + syl + tone + h_new
+ *                 （v2.1 推理时拼音由模型自预测：px/pt 来自上一步辅头，pd=1）
  */
 export function makeStepper(core) {
   const { Tensor } = core.ort;
   const H = core.meta.hidden;
 
-  if (core.meta.kind === "pinyin") {
+  if (core.meta.kind === "pinyin" || core.meta.kind === "pinyin-v2_1") {
     return function step(gid, x, hBuf, px = 0, pt = 0, pd = 0.0, gp = 0) {
       return core.session.run({
         x: new Tensor("int64", BigInt64Array.from([BigInt(x)]), [1, 1]),
@@ -212,4 +214,17 @@ export function makeStepper(core) {
       h: new Tensor("float32", hBuf, [1, 1, H]),
     });
   };
+}
+
+/** 取一维概率数组的 argmax（用于 v2.1 自预测拼音辅头）。 */
+export function argmax(arr) {
+  let best = 0;
+  let bv = arr[0];
+  for (let i = 1; i < arr.length; i++) {
+    if (arr[i] > bv) {
+      bv = arr[i];
+      best = i;
+    }
+  }
+  return best;
 }

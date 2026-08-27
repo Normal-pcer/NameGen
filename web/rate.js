@@ -8,7 +8,7 @@
  *                      其他数据集产出），实现真正的“多像某群体”
  */
 
-import { loadCore, makeStepper, clearModelCache } from "./core.js";
+import { loadCore, makeStepper, clearModelCache, argmax } from "./core.js";
 
 const $ = (id) => document.getElementById(id);
 const els = {
@@ -30,7 +30,7 @@ const els = {
 };
 
 const state = { core: null, step: null, running: false, assets: "assets-pinyin" };
-const MODEL_DIRS = { v1: "assets", pinyin: "assets-pinyin" };
+const MODEL_DIRS = { v1: "assets", pinyin: "assets-pinyin", "pinyin-v2_1": "assets-pinyin-v2_1" };
 
 // 加载序号：并发/快速切换时，只有最新一次加载生效，避免旧请求覆盖新状态。
 let loadSeq = 0;
@@ -172,6 +172,41 @@ async function totalLogProbPinyin(full, surname, gid) {
   return { total, avgNll: -total / (ids.length + 1) };
 }
 
+/** v2.1：对「带姓氏全名」算 NLL，拼音上下文由模型自预测（零查表）。
+ *  与 generate_v2_1.py 的 score() 完全对齐。 */
+async function totalLogProbPinyinV21(full, surname, gid) {
+  const H = state.core.meta.hidden;
+  const posMax = state.core.meta.pos_max;
+  const ids = [...full].map((ch) => state.core.charIndex.get(ch));
+  let hBuf = new Float32Array(H);
+  let out = await state.step(gid, state.core.meta.bos_id, hBuf, 0, 0, 1.0, 0);
+  hBuf = out.h_new.data;
+  let npx = argmax(out.syl.data);
+  let npt = argmax(out.tone.data);
+  let cl = out.logits.data;
+  let total = 0;
+
+  const accumulate = (nxt) => {
+    let maxL = -Infinity;
+    for (let j = 0; j < cl.length; j++) if (cl[j] > maxL) maxL = cl[j];
+    let z = 0;
+    for (let j = 0; j < cl.length; j++) z += Math.exp(cl[j] - maxL);
+    total += cl[nxt] - maxL - Math.log(z);
+  };
+
+  for (let i = 0; i < ids.length; i++) {
+    accumulate(ids[i]);
+    if (i === ids.length - 1) break;
+    out = await state.step(gid, ids[i], hBuf, npx, npt, 1.0, Math.min(i + 1, posMax), hBuf);
+    hBuf = out.h_new.data;
+    npx = argmax(out.syl.data);
+    npt = argmax(out.tone.data);
+    cl = out.logits.data;
+  }
+  accumulate(state.core.meta.eos_id);
+  return { total, avgNll: -total / (ids.length + 1) };
+}
+
 function scoreBand(score) {
   if (score >= 80) return ["大众流行", "用字组合高度贴合语料主流"];
   if (score >= 60) return ["偏流行", "比较常见的风格"];
@@ -205,14 +240,24 @@ async function rateName() {
   state.running = true;
   els.rateBtn.disabled = true;
   try {
-    const isPinyin = state.core.meta.kind === "pinyin";
+    const kind = state.core.meta.kind;
+    const isPinyin = kind === "pinyin";
+    const isV21 = kind === "pinyin-v2_1";
     const full = surname + given;
-    const [m, f] = isPinyin
-      ? await Promise.all([
-          totalLogProbPinyin(full, surname, 0),
-          totalLogProbPinyin(full, surname, 1),
-        ])
-      : await Promise.all([totalLogProb(given, 0), totalLogProb(given, 1)]);
+    let m, f;
+    if (isV21) {
+      [m, f] = await Promise.all([
+        totalLogProbPinyinV21(full, surname, 0),
+        totalLogProbPinyinV21(full, surname, 1),
+      ]);
+    } else if (isPinyin) {
+      [m, f] = await Promise.all([
+        totalLogProbPinyin(full, surname, 0),
+        totalLogProbPinyin(full, surname, 1),
+      ]);
+    } else {
+      [m, f] = await Promise.all([totalLogProb(given, 0), totalLogProb(given, 1)]);
+    }
     // P(g|name) ∝ P(name|g)，均匀先验；softmax 前减最大值防溢出
     const mx = Math.max(m.total, f.total);
     const pM = Math.exp(m.total - mx) / (Math.exp(m.total - mx) + Math.exp(f.total - mx));

@@ -1,0 +1,1 @@
+{"generated_at":"2026-08-28T00:13:20","source":"name_model_v2_1.pt","vocab_size":3319,"embed":128,"hidden":128,"n_genders":2,"bos_id":0,"eos_id":1,"val_ppl":78.42874139551814,"kind":"pinyin-v2_1","pos_max":6}

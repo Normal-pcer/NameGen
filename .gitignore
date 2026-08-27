@@ -1,6 +1,7 @@
 # 训练数据（版权原因不入库）
 raw.csv
 clean.csv
+clean_v2_1.csv
 
 # 临时/可再生成文件
 *.spec
