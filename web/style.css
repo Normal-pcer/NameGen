@@ -249,6 +249,22 @@ button.ghost:hover { border-color: var(--accent); color: var(--accent); }
   animation: pop 0.25s ease-out both;
 }
 .results li:hover { border-color: var(--accent); transform: translateY(-1px); }
+.results li .rname { display: block; }
+.results li .copybtn {
+  appearance: none;
+  border: 1px solid var(--line);
+  background: #faf7f0;
+  color: var(--ink-2);
+  font-family: "PingFang SC", "Microsoft YaHei", sans-serif;
+  font-size: 11px;
+  letter-spacing: 1px;
+  padding: 3px 14px;
+  margin-top: 9px;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: border-color 0.15s, color 0.15s;
+}
+.results li .copybtn:hover { border-color: var(--accent); color: var(--accent); }
 .results li small {
   display: block;
   font-family: "PingFang SC", "Microsoft YaHei", sans-serif;
