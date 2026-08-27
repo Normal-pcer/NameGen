@@ -384,10 +384,11 @@
   "n": 446
  },
  "冠": {
-  "reading": "guan1",
-  "d": 0.9933,
+  "reading": "guan4",
+  "d": 1.0,
   "heteronym": true,
-  "n": 298
+  "n": 298,
+  "overridden": true
  },
  "儒": {
   "reading": "ru2",
@@ -799,9 +800,10 @@
  },
  "乐": {
   "reading": "le4",
-  "d": 0.9896,
+  "d": 0.5,
   "heteronym": true,
-  "n": 957
+  "n": 957,
+  "overridden": true
  },
  "许": {
   "reading": "xu3",
@@ -1848,10 +1850,11 @@
   "n": 67
  },
  "少": {
-  "reading": "shao3",
-  "d": 0.9855,
+  "reading": "shao4",
+  "d": 1.0,
   "heteronym": true,
-  "n": 138
+  "n": 138,
+  "overridden": true
  },
  "雄": {
   "reading": "xiong2",
@@ -2223,7 +2226,8 @@
   "reading": "zhao1",
   "d": 1.0,
   "heteronym": true,
-  "n": 115
+  "n": 115,
+  "overridden": true
  },
  "锐": {
   "reading": "rui4",
@@ -2511,7 +2515,8 @@
   "reading": "geng1",
   "d": 1.0,
   "heteronym": true,
-  "n": 3
+  "n": 3,
+  "overridden": true
  },
  "生": {
   "reading": "sheng1",
@@ -4431,7 +4436,8 @@
   "reading": "qiao2",
   "d": 1.0,
   "heteronym": true,
-  "n": 11
+  "n": 11,
+  "overridden": true
  },
  "焘": {
   "reading": "dao4",
@@ -4530,10 +4536,11 @@
   "n": 77
  },
  "重": {
-  "reading": "zhong4",
-  "d": 0.9375,
+  "reading": "chong2",
+  "d": 0.5,
   "heteronym": true,
-  "n": 32
+  "n": 32,
+  "overridden": true
  },
  "年": {
   "reading": "nian2",
@@ -6561,7 +6568,8 @@
   "reading": "han2",
   "d": 1.0,
   "heteronym": true,
-  "n": 9
+  "n": 9,
+  "overridden": true
  },
  "叙": {
   "reading": "xu4",
@@ -7179,7 +7187,8 @@
   "reading": "liao3",
   "d": 1.0,
   "heteronym": true,
-  "n": 3
+  "n": 3,
+  "overridden": true
  },
  "溶": {
   "reading": "rong2",
@@ -7257,7 +7266,8 @@
   "reading": "chang2",
   "d": 1.0,
   "heteronym": true,
-  "n": 75
+  "n": 75,
+  "overridden": true
  },
  "水": {
   "reading": "shui3",
@@ -7302,10 +7312,11 @@
   "n": 52
  },
  "都": {
-  "reading": "dou1",
-  "d": 0.9,
+  "reading": "du1",
+  "d": 1.0,
   "heteronym": true,
-  "n": 10
+  "n": 10,
+  "overridden": true
  },
  "堉": {
   "reading": "yu4",
@@ -9129,7 +9140,8 @@
   "reading": "shuai4",
   "d": 1.0,
   "heteronym": true,
-  "n": 7
+  "n": 7,
+  "overridden": true
  },
  "汭": {
   "reading": "rui4",
@@ -9541,9 +9553,10 @@
  },
  "佛": {
   "reading": "fo2",
-  "d": 0.5,
+  "d": 1.0,
   "heteronym": true,
-  "n": 2
+  "n": 2,
+  "overridden": true
  },
  "性": {
   "reading": "xing4",
@@ -11907,7 +11920,8 @@
   "reading": "ge3",
   "d": 1.0,
   "heteronym": true,
-  "n": 7
+  "n": 7,
+  "overridden": true
  },
  "衣": {
   "reading": "yi1",
