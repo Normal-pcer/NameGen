@@ -167,10 +167,13 @@ async function rateName() {
   els.rateBtn.disabled = true;
   try {
     const [m, f] = await Promise.all([totalLogProb(given, 0), totalLogProb(given, 1)]);
-    const score = Math.max(0, Math.round(state.core.calibration.A - state.core.calibration.B * m.avgNll));
     // P(g|name) ∝ P(name|g)，均匀先验；softmax 前减最大值防溢出
     const mx = Math.max(m.total, f.total);
     const pM = Math.exp(m.total - mx) / (Math.exp(m.total - mx) + Math.exp(f.total - mx));
+    // 分数按检测出的性别取对应模型的似然（校准参数 A/B 即按性别匹配似然拟合），
+    // 而非始终用男模型，避免女名被系统性压低。
+    const matched = pM >= 0.5 ? m : f;
+    const score = Math.max(0, Math.round(state.core.calibration.A - state.core.calibration.B * matched.avgNll));
 
     els.rateResult.hidden = false;
     els.status.textContent = `姓氏「${surname}」不参与打分 · 仅评估名字「${given}」`;
