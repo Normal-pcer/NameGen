@@ -58,6 +58,22 @@ def main():
             "n": n,
         }
 
+    # 修正：姓名用字几乎都是满声调。若 pypinyin 把主导读音误标成轻声(无数字)，
+    # 则优先改用其带调候选并视为确定读音(d=1.0)；纯轻声字(无带调候选)则 d=0 退回无读音。
+    def has_tone(rd):
+        return any(ch.isdigit() for ch in rd)
+
+    for ch, m in pinyin_map.items():
+        if not has_tone(m["reading"]):
+            cands = pinyin(ch, style=Style.TONE3, heteronym=True)[0]
+            toned = [c for c in cands if has_tone(c)]
+            if toned:
+                m["reading"] = toned[0]
+                m["d"] = 1.0
+                m["heteronym"] = len(cands) > 1
+            else:
+                m["d"] = 0.0  # 纯轻声字，不提供读音
+
     json.dump(pinyin_map, open(OUT, "w", encoding="utf-8"),
               ensure_ascii=False, indent=1)
 

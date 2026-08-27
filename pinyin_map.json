@@ -432,8 +432,8 @@
   "n": 6
  },
  "子": {
-  "reading": "zi",
-  "d": 0.9981,
+  "reading": "zi3",
+  "d": 1.0,
   "heteronym": true,
   "n": 3688
  },
@@ -7176,8 +7176,8 @@
   "n": 56
  },
  "了": {
-  "reading": "le",
-  "d": 0.6667,
+  "reading": "liao3",
+  "d": 1.0,
   "heteronym": true,
   "n": 3
  },
@@ -11142,7 +11142,7 @@
   "n": 3
  },
  "卜": {
-  "reading": "bo",
+  "reading": "bu3",
   "d": 1.0,
   "heteronym": true,
   "n": 12
@@ -13795,7 +13795,7 @@
  },
  "垯": {
   "reading": "da",
-  "d": 1.0,
+  "d": 0.0,
   "heteronym": false,
   "n": 1
  },
@@ -14808,7 +14808,7 @@
   "n": 4
  },
  "么": {
-  "reading": "me",
+  "reading": "yao1",
   "d": 1.0,
   "heteronym": true,
   "n": 1
@@ -16842,7 +16842,7 @@
   "n": 1
  },
  "呢": {
-  "reading": "ne",
+  "reading": "ni2",
   "d": 1.0,
   "heteronym": true,
   "n": 1
@@ -18186,7 +18186,7 @@
   "n": 1
  },
  "的": {
-  "reading": "de",
+  "reading": "di1",
   "d": 1.0,
   "heteronym": true,
   "n": 1
